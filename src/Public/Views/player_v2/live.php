@@ -20,10 +20,10 @@ $assetsPath = $baseUrl . 'assets/';
           <div class="p-4 border-bottom">
             <div class="d-flex align-items-center justify-content-between mb-3">
               <h5 class="card-title mb-0 fw-bold">
-                <i class="icon-base bx bx-category me-2 text-primary"></i>Categories
+                <i class="icon-base bx bx-category me-2 text-primary"></i>Categorias
               </h5>
               <span class="badge bg-label-primary rounded-pill px-2" id="live-channel-count-badge">
-                <?= (int)($totalLiveCount ?? 0) ?> Channels
+                <?= (int)($totalLiveCount ?? 0) ?> Canais
               </span>
             </div>
             <div class="input-group input-group-merge">
@@ -32,7 +32,7 @@ $assetsPath = $baseUrl . 'assets/';
                 type="text"
                 id="live-category-search"
                 class="form-control border-0 bg-body-secondary"
-                placeholder="Search categories..." />
+                placeholder="Buscar categorias..." />
             </div>
           </div>
 
@@ -44,7 +44,7 @@ $assetsPath = $baseUrl . 'assets/';
                 data-category-id="all">
                 <div class="d-flex align-items-center">
                   <i class="icon-base bx bx-grid-alt me-2 text-primary"></i>
-                  <span class="fw-medium">All Channels</span>
+                  <span class="fw-medium">Todos os Canais</span>
                 </div>
                 <span class="badge bg-label-secondary rounded-pill"><?= (int)($totalLiveCount ?? 0) ?></span>
               </a>
@@ -73,7 +73,7 @@ $assetsPath = $baseUrl . 'assets/';
                       <span class="text-truncate fw-medium"><?= htmlspecialchars($cat['clean_name'] ?? $cat['name'] ?? 'Category') ?></span>
 
                       <?php if (!empty($cat['is_custom'])): ?>
-                        <i class="icon-base bx bxs-badge-check text-info ms-1" title="Template Custom Name"></i>
+                        <i class="icon-base bx bxs-badge-check text-info ms-1" title="Nome do Modelo Personalizado"></i>
                       <?php endif; ?>
                     </div>
                     <?php if (isset($cat['stream_count'])): ?>
@@ -100,7 +100,7 @@ $assetsPath = $baseUrl . 'assets/';
                   type="button"
                   class="btn btn-sm btn-icon btn-label-secondary rounded d-lg-none"
                   id="btn-toggle-categories"
-                  title="Toggle Categories">
+                  title="Alternar Categorias">
                   <i class="icon-base bx bx-menu"></i>
                 </button>
 
@@ -109,29 +109,29 @@ $assetsPath = $baseUrl . 'assets/';
                   class="btn btn-sm btn-label-secondary rounded d-flex align-items-center gap-1"
                   id="btn-live-favorites">
                   <i class="icon-base bx bx-star"></i>
-                  <span>Favorites</span>
+                  <span>Favoritos</span>
                 </button>
 
                 <div class="input-group input-group-sm w-auto">
                   <span class="input-group-text bg-body border-0"><i class="icon-base bx bx-sort"></i></span>
                   <select class="form-select border-0 bg-body shadow-none" id="live-sort-select">
-                    <option value="default" selected>Default</option>
-                    <option value="alpha_az">Name A-Z</option>
-                    <option value="alpha_za">Name Z-A</option>
-                    <option value="lang_ar">Arabic First</option>
-                    <option value="lang_en">English First</option>
+                    <option value="default" selected>Padrão</option>
+                    <option value="alpha_az">Nome A-Z</option>
+                    <option value="alpha_za">Nome Z-A</option>
+                    <option value="lang_ar">Árabe Primeiro</option>
+                    <option value="lang_en">Inglês Primeiro</option>
                   </select>
                 </div>
 
                 <!-- Column density selector -->
-                <div class="btn-group btn-group-sm d-none d-sm-inline-flex" role="group" aria-label="Grid Density">
-                  <button type="button" class="btn btn-label-secondary" data-grid-cols="3" title="3 Columns">3</button>
-                  <button type="button" class="btn btn-label-secondary active" data-grid-cols="4" title="4 Columns">4</button>
-                  <button type="button" class="btn btn-label-secondary" data-grid-cols="6" title="6 Columns">6</button>
+                <div class="btn-group btn-group-sm d-none d-sm-inline-flex" role="group" aria-label="Densidade da Grade">
+                  <button type="button" class="btn btn-label-secondary" data-grid-cols="3" title="3 Colunas">3</button>
+                  <button type="button" class="btn btn-label-secondary active" data-grid-cols="4" title="4 Colunas">4</button>
+                  <button type="button" class="btn btn-label-secondary" data-grid-cols="6" title="6 Colunas">6</button>
                 </div>
 
                 <!-- Items per page limit -->
-                <div class="btn-group btn-group-sm d-none d-md-inline-flex" role="group" aria-label="Show Limit">
+                <div class="btn-group btn-group-sm d-none d-md-inline-flex" role="group" aria-label="Limite de Exibição">
                   <button type="button" class="btn btn-label-secondary" data-show-limit="30">30</button>
                   <button type="button" class="btn btn-label-secondary active" data-show-limit="60">60</button>
                   <button type="button" class="btn btn-label-secondary" data-show-limit="120">120</button>
@@ -147,7 +147,7 @@ $assetsPath = $baseUrl . 'assets/';
                     type="text"
                     id="live-channel-search"
                     class="form-control border-0 bg-body"
-                    placeholder="Filter channels..." />
+                    placeholder="Filtrar canais..." />
                 </div>
               </div>
             </div>
@@ -181,10 +181,10 @@ $assetsPath = $baseUrl . 'assets/';
               type="button"
               class="btn btn-sm btn-icon btn-label-secondary rounded"
               id="btn-back-live"
-              title="Back to channel grid">
+              title="Voltar à grade de canais">
               <i class="icon-base bx bx-arrow-back"></i>
             </button>
-            <h6 class="mb-0 fw-bold text-truncate">Channel List</h6>
+            <h6 class="mb-0 fw-bold text-truncate">Lista de Canais</h6>
           </div>
           <div class="p-3 border-bottom">
             <div class="input-group input-group-sm input-group-merge">
@@ -193,7 +193,7 @@ $assetsPath = $baseUrl . 'assets/';
                 type="text"
                 id="live-player-search"
                 class="form-control border-0 bg-body-secondary"
-                placeholder="Search channels..." />
+                placeholder="Buscar canais..." />
             </div>
           </div>
           <div class="p-2 overflow-y-auto" id="live-player-channel-list">
@@ -212,28 +212,28 @@ $assetsPath = $baseUrl . 'assets/';
                 alt=""
                 class="rounded p-1 bg-body border flex-shrink-0 channel-logo-sm d-none" />
               <div class="min-w-0">
-                <h5 class="mb-0 fw-bold text-truncate" id="live-player-ch-name">Live Stream</h5>
-                <small class="text-body-secondary text-truncate d-block" id="live-player-epg-text">Connecting live broadcast...</small>
+                <h5 class="mb-0 fw-bold text-truncate" id="live-player-ch-name">Transmissão ao Vivo</h5>
+                <small class="text-body-secondary text-truncate d-block" id="live-player-epg-text">Conectando à transmissão ao vivo...</small>
               </div>
             </div>
 
             <div class="d-flex align-items-center gap-2">
               <span class="badge bg-danger rounded-pill px-3 py-1">
-                <span class="live-badge-dot me-1"></span> LIVE
+                <span class="live-badge-dot me-1"></span> AO VIVO
               </span>
               <button
                 type="button"
                 class="btn btn-sm btn-label-secondary d-flex align-items-center gap-1"
                 id="btn-live-player-fav"
-                title="Favorite">
+                title="Favorito">
                 <i class="icon-base bx bx-star"></i>
-                <span class="d-none d-sm-inline">Favorite</span>
+                <span class="d-none d-sm-inline">Favorito</span>
               </button>
               <button
                 type="button"
                 class="btn btn-sm btn-icon btn-label-secondary"
                 id="btn-live-fullscreen"
-                title="Fullscreen">
+                title="Tela Cheia">
                 <i class="icon-base bx bx-fullscreen"></i>
               </button>
             </div>
@@ -254,22 +254,22 @@ $assetsPath = $baseUrl . 'assets/';
               <div class="avatar avatar-xl rounded-circle bg-label-primary mb-3">
                 <i class="icon-base bx bx-tv fs-1"></i>
               </div>
-              <h5 class="text-white mb-1">Select a channel to start watching</h5>
-              <p class="text-white-50 mb-0">Choose from the quick list on the left or return to the grid.</p>
+              <h5 class="text-white mb-1">Selecione um canal para começar a assistir</h5>
+              <p class="text-white-50 mb-0">Escolha da lista rápida à esquerda ou volte para a grade.</p>
             </div>
 
             <!-- Stream Status / Auto-Recovery Overlay -->
             <div id="live-stream-status" class="position-absolute top-0 start-0 w-100 h-100 d-none flex-column align-items-center justify-content-center text-center p-4 bg-black bg-opacity-75" style="z-index: 10;">
               <div id="live-status-spinner" class="spinner-border text-primary mb-3" role="status" style="width: 3rem; height: 3rem;">
-                <span class="visually-hidden">Loading...</span>
+                <span class="visually-hidden">Carregando...</span>
               </div>
               <div id="live-status-icon" class="avatar avatar-xl rounded-circle bg-label-danger mb-3 d-none">
                 <i class="icon-base bx bx-wifi-off fs-1"></i>
               </div>
-              <h5 class="text-white mb-2" id="live-status-title">Reconnecting Stream...</h5>
+              <h5 class="text-white mb-2" id="live-status-title">Reconectando ao stream...</h5>
               <p class="text-white-50 mb-3 small" id="live-status-desc" style="max-width: 420px;">The external server temporarily closed the connection. Restoring playback automatically...</p>
               <button type="button" class="btn btn-primary d-none shadow-sm" id="btn-live-retry-stream">
-                <i class="icon-base bx bx-refresh me-1"></i> Retry Connection
+                <i class="icon-base bx bx-refresh me-1"></i> Tentar Conexão Novamente
               </button>
             </div>
           </div>
@@ -278,10 +278,10 @@ $assetsPath = $baseUrl . 'assets/';
           <div class="p-4 border-top bg-body">
             <div class="d-flex align-items-center justify-content-between mb-2">
               <div class="d-flex align-items-center gap-2">
-                <span class="badge bg-label-primary px-2 py-1">NOW PLAYING</span>
-                <h6 class="mb-0 fw-bold" id="epg-current-program">No Programme Information Available</h6>
+                <span class="badge bg-label-primary px-2 py-1">REPRODUZINDO AGORA</span>
+                <h6 class="mb-0 fw-bold" id="epg-current-program">Nenhuma informação de programa disponível</h6>
               </div>
-              <span class="badge bg-label-secondary" id="live-epg-badge">Live Broadcast</span>
+              <span class="badge bg-label-secondary" id="live-epg-badge">Transmissão ao Vivo</span>
             </div>
 
             <!-- Progress Bar -->

@@ -58,10 +58,27 @@ loja-revenda/
 ├─ config.sample.php  # modelo de configuração (copie para config.php)
 ├─ schema.sql         # tabelas MySQL da loja
 ├─ .htaccess          # protege config/schema
-├─ src/               # Db, Auth, PanelApi, Store, helpers
+├─ src/               # Db (MySQL e SQLite), Auth, PanelApi, Store, helpers
 ├─ views/             # telas responsivas em pt-BR (catálogo, carteira, admin...)
+├─ demo/              # modo demonstração SQLite (schema + seed)
 └─ cli/admin.php      # criar/listar admins da loja
 ```
+
+## 🧪 Modo demonstração (sem MySQL)
+
+A loja tem um **modo demo com SQLite** para avaliar tudo em 1 minuto, sem MySQL nem painel real:
+
+```bash
+php loja-revenda/demo/seed.php        # cria demo/demo.sqlite com produtos e contas
+php -S 0.0.0.0:8090 -t loja-revenda/  # sobe a loja em http://localhost:8090
+```
+
+Contas de demonstração:
+
+- **Revendedor:** `demo@loja.local` / `demo12345` (saldo R$ 150,00)
+- **Admin:** `admin@loja.local` / `admin12345`
+
+Sem um painel na URL configurada, os pedidos mostram "Falha na conexão" ao cumprir (com estorno automático) — para o fluxo completo, aponte `panel_url`/`panel_api_key` para um OrangeXCVM real ou use o `config.php` de teste com `driver => sqlite`. É o mesmo modo usado nas capturas de tela do README principal.
 
 ## Roteiro de evolução (v2)
 

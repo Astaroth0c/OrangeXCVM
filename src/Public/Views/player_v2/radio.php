@@ -20,10 +20,10 @@ $assetsPath = $baseUrl . 'assets/';
           <div class="p-4 border-bottom">
             <div class="d-flex align-items-center justify-content-between mb-3">
               <h5 class="card-title mb-0 fw-bold">
-                <i class="icon-base bx bx-category me-2 text-primary"></i>Categories
+                <i class="icon-base bx bx-category me-2 text-primary"></i>Categorias
               </h5>
               <span class="badge bg-label-primary rounded-pill px-2" id="radio-total-count-badge">
-                <?= (int)($totalRadioCount ?? 0) ?> Stations
+                <?= (int)($totalRadioCount ?? 0) ?> Estações
               </span>
             </div>
             <div class="input-group input-group-merge">
@@ -32,7 +32,7 @@ $assetsPath = $baseUrl . 'assets/';
                 type="text"
                 id="radio-category-search"
                 class="form-control border-0 bg-body-secondary"
-                placeholder="Search categories..." />
+                placeholder="Buscar categorias..." />
             </div>
           </div>
 
@@ -44,7 +44,7 @@ $assetsPath = $baseUrl . 'assets/';
                 data-radio-category-id="all">
                 <div class="d-flex align-items-center">
                   <i class="icon-base bx bx-broadcast me-2 text-primary"></i>
-                  <span class="fw-medium">All Stations</span>
+                  <span class="fw-medium">Todas as Estações</span>
                 </div>
                 <span class="badge bg-label-secondary rounded-pill"><?= (int)($totalRadioCount ?? 0) ?></span>
               </a>
@@ -73,7 +73,7 @@ $assetsPath = $baseUrl . 'assets/';
                       <span class="text-truncate fw-medium"><?= htmlspecialchars($cat['clean_name'] ?? $cat['name'] ?? 'Category') ?></span>
 
                       <?php if (!empty($cat['is_custom'])): ?>
-                        <i class="icon-base bx bxs-badge-check text-info ms-1" title="Template Custom Name"></i>
+                        <i class="icon-base bx bxs-badge-check text-info ms-1" title="Nome do Modelo Personalizado"></i>
                       <?php endif; ?>
                     </div>
                     <?php if (isset($cat['stream_count'])): ?>
@@ -100,7 +100,7 @@ $assetsPath = $baseUrl . 'assets/';
                   type="button"
                   class="btn btn-sm btn-icon btn-label-secondary rounded d-lg-none"
                   id="btn-toggle-radio-categories"
-                  title="Toggle Categories">
+                  title="Alternar Categorias">
                   <i class="icon-base bx bx-menu"></i>
                 </button>
 
@@ -109,29 +109,29 @@ $assetsPath = $baseUrl . 'assets/';
                   class="btn btn-sm btn-label-secondary rounded d-flex align-items-center gap-1"
                   id="btn-radio-favorites">
                   <i class="icon-base bx bx-star"></i>
-                  <span>Favorites</span>
+                  <span>Favoritos</span>
                 </button>
 
                 <!-- Sort dropdown -->
                 <div class="input-group input-group-sm w-auto">
                   <span class="input-group-text bg-body border-0"><i class="icon-base bx bx-sort"></i></span>
                   <select class="form-select border-0 bg-body shadow-none" id="radio-sort-select">
-                    <option value="default" selected>Default</option>
-                    <option value="alpha_az">Title A-Z</option>
-                    <option value="alpha_za">Title Z-A</option>
+                    <option value="default" selected>Padrão</option>
+                    <option value="alpha_az">Título A-Z</option>
+                    <option value="alpha_za">Título Z-A</option>
                   </select>
                 </div>
 
                 <!-- Column density selector -->
-                <div class="btn-group btn-group-sm d-none d-sm-inline-flex" role="group" aria-label="Grid Density">
-                  <button type="button" class="btn btn-label-secondary" data-radio-grid-cols="2" title="2 Columns">2</button>
-                  <button type="button" class="btn btn-label-secondary active" data-radio-grid-cols="3" title="3 Columns">3</button>
-                  <button type="button" class="btn btn-label-secondary" data-radio-grid-cols="4" title="4 Columns">4</button>
-                  <button type="button" class="btn btn-label-secondary" data-radio-grid-cols="6" title="6 Columns">6</button>
+                <div class="btn-group btn-group-sm d-none d-sm-inline-flex" role="group" aria-label="Densidade da Grade">
+                  <button type="button" class="btn btn-label-secondary" data-radio-grid-cols="2" title="2 Colunas">2</button>
+                  <button type="button" class="btn btn-label-secondary active" data-radio-grid-cols="3" title="3 Colunas">3</button>
+                  <button type="button" class="btn btn-label-secondary" data-radio-grid-cols="4" title="4 Colunas">4</button>
+                  <button type="button" class="btn btn-label-secondary" data-radio-grid-cols="6" title="6 Colunas">6</button>
                 </div>
 
                 <!-- Items per page limit -->
-                <div class="btn-group btn-group-sm d-none d-md-inline-flex" role="group" aria-label="Show Limit">
+                <div class="btn-group btn-group-sm d-none d-md-inline-flex" role="group" aria-label="Limite de Exibição">
                   <button type="button" class="btn btn-label-secondary" data-radio-show-limit="12">12</button>
                   <button type="button" class="btn btn-label-secondary" data-radio-show-limit="24">24</button>
                   <button type="button" class="btn btn-label-secondary active" data-radio-show-limit="48">48</button>
@@ -143,7 +143,7 @@ $assetsPath = $baseUrl . 'assets/';
               <!-- Right controls (Radio Search & Count) -->
               <div class="d-flex align-items-center gap-2 flex-grow-1 flex-md-grow-0">
                 <span class="badge bg-label-primary px-2" id="radio-count-badge">
-                  <?= count($initialStations ?? []) ?> Stations
+                  <?= count($initialStations ?? []) ?> Estações
                 </span>
                 <div class="input-group input-group-merge input-group-sm">
                   <span class="input-group-text border-0 bg-body"><i class="icon-base bx bx-search text-body-secondary"></i></span>
@@ -151,7 +151,7 @@ $assetsPath = $baseUrl . 'assets/';
                     type="text"
                     id="radio-search"
                     class="form-control border-0 bg-body"
-                    placeholder="Search stations..." />
+                    placeholder="Buscar canais..." />
                 </div>
               </div>
             </div>
@@ -184,10 +184,10 @@ $assetsPath = $baseUrl . 'assets/';
               type="button"
               class="btn btn-sm btn-icon btn-label-secondary rounded"
               id="btn-back-radio"
-              title="Back to stations grid">
+              title="Voltar à grade de canais">
               <i class="icon-base bx bx-arrow-back"></i>
             </button>
-            <h6 class="mb-0 fw-bold text-truncate">Station List</h6>
+            <h6 class="mb-0 fw-bold text-truncate">Lista de Estações</h6>
           </div>
           <div class="p-3 border-bottom">
             <div class="input-group input-group-sm input-group-merge">
@@ -196,7 +196,7 @@ $assetsPath = $baseUrl . 'assets/';
                 type="text"
                 id="radio-mini-zap-search"
                 class="form-control border-0 bg-body-secondary"
-                placeholder="Search stations..." />
+                placeholder="Buscar canais..." />
             </div>
           </div>
           <div class="p-2 overflow-y-auto" id="radio-mini-zap-list">
@@ -215,14 +215,14 @@ $assetsPath = $baseUrl . 'assets/';
                 alt=""
                 class="rounded p-1 bg-body border flex-shrink-0 channel-logo-sm d-none" />
               <div class="min-w-0">
-                <h5 class="mb-0 fw-bold text-truncate" id="radio-player-station-name">Radio Broadcast</h5>
-                <small class="text-body-secondary text-truncate d-block">Live Audiophile Stream</small>
+                <h5 class="mb-0 fw-bold text-truncate" id="radio-player-station-name">Transmissão de Rádio</h5>
+                <small class="text-body-secondary text-truncate d-block">Stream Audiophile ao Vivo</small>
               </div>
             </div>
 
             <div class="d-flex align-items-center gap-2">
               <span class="badge bg-danger rounded-pill px-3 py-1">
-                <span class="live-badge-dot me-1"></span> ON AIR
+                <span class="live-badge-dot me-1"></span> AO AR
               </span>
               <span class="badge bg-label-primary rounded-pill px-3 py-1">
                 128 kbps HQ
@@ -231,17 +231,17 @@ $assetsPath = $baseUrl . 'assets/';
                 type="button"
                 class="btn btn-sm btn-label-secondary d-flex align-items-center gap-1"
                 id="btn-radio-player-fav"
-                title="Favorite">
+                title="Favorito">
                 <i class="icon-base bx bx-star"></i>
-                <span class="d-none d-sm-inline">Favorite</span>
+                <span class="d-none d-sm-inline">Favorito</span>
               </button>
               <button
                 type="button"
                 class="btn btn-sm btn-label-primary d-flex align-items-center gap-1"
                 id="btn-radio-minimize"
-                title="Minimize player to bottom bar">
+                title="Minimizar player para a barra inferior">
                 <i class="icon-base bx bx-down-arrow-alt"></i>
-                <span class="d-none d-sm-inline">Minimize</span>
+                <span class="d-none d-sm-inline">Minimizar</span>
               </button>
             </div>
           </div>
@@ -277,7 +277,7 @@ $assetsPath = $baseUrl . 'assets/';
                 type="button"
                 class="btn btn-primary btn-icon rounded-circle p-2"
                 id="btn-radio-play-pause"
-                title="Play / Pause">
+                title="Reproduzir / Pausar">
                 <i class="icon-base bx bx-play fs-4"></i>
               </button>
               <div class="d-flex align-items-center gap-2">
@@ -285,7 +285,7 @@ $assetsPath = $baseUrl . 'assets/';
                   type="button"
                   class="btn btn-sm btn-icon btn-label-secondary"
                   id="btn-radio-mute"
-                  title="Mute / Unmute">
+                  title="Mutar / Desmutar">
                   <i class="icon-base bx bx-volume-full"></i>
                 </button>
                 <input
@@ -301,7 +301,7 @@ $assetsPath = $baseUrl . 'assets/';
 
             <div class="d-flex align-items-center gap-2 text-body-secondary small">
               <i class="icon-base bx bx-podcast text-primary fs-5"></i>
-              <span>Stereo Sound &bull; Continuous Live Transmission</span>
+              <span>Som Estéreo &bull; Transmissão Contínua ao Vivo</span>
             </div>
           </div>
         </div>

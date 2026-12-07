@@ -163,7 +163,7 @@ if (!class_exists('XcNewuiMenuBuilder')) {
                 $rest .= $node;
             }
             if ($rest !== '') {
-                $html .= ($sections ? $this->sectionHeader('More') : '') . $rest;
+                $html .= ($sections ? $this->sectionHeader('Mais') : '') . $rest;
             }
 
             return $html;
@@ -256,9 +256,9 @@ $_menu = new XcNewuiMenuBuilder($rMobile, $rSettings, (string) $language, AdminH
  */
 $_menuSections = [
     ['title' => '',               'keys' => ['dashboard']],
-    ['title' => 'Users',          'keys' => ['lines', 'active_codes', 'mag', 'e2', 'reseller']],
-    ['title' => 'Catalog',        'keys' => ['content', 'vod', 'distribution', 'category_templates']],
-    ['title' => 'Infrastructure', 'keys' => ['servers', 'logs', 'management.service_setup', 'management.access_codes', 'management.security', 'management.tools', 'management.tickets']],
+    ['title' => 'Usuários',          'keys' => ['lines', 'active_codes', 'mag', 'e2', 'reseller']],
+    ['title' => 'Catálogo',        'keys' => ['content', 'vod', 'distribution', 'category_templates']],
+    ['title' => 'Infraestrutura', 'keys' => ['servers', 'logs', 'management.service_setup', 'management.access_codes', 'management.security', 'management.tools', 'management.tickets']],
 ];
 ?>
 <!-- Vertical menu -->

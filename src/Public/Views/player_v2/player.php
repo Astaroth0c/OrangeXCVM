@@ -39,15 +39,15 @@ $placeholderPoster = $assetsPath . 'img/placeholder-poster.png';
         <div class="col-12 col-lg-3 border-end cinema-sidebar-pane" id="cinema-sidebar">
           <!-- Sidebar Header & Back Link -->
           <div class="p-3 border-bottom d-flex align-items-center justify-content-between gap-2">
-            <a href="<?= htmlspecialchars($backLink) ?>" class="btn btn-sm btn-icon btn-label-secondary rounded" title="Return to details">
+            <a href="<?= htmlspecialchars($backLink) ?>" class="btn btn-sm btn-icon btn-label-secondary rounded" title="Retornar aos detalhes">
               <i class="icon-base bx bx-arrow-back"></i>
             </a>
             <div class="min-w-0 flex-grow-1">
               <h6 class="mb-0 fw-bold text-truncate">
                 <?php if ($isSeries): ?>
-                  <i class="icon-base bx bx-list-ul me-1 text-primary"></i>Episodes
+                  <i class="icon-base bx bx-list-ul me-1 text-primary"></i>Episódios
                 <?php else: ?>
-                  <i class="icon-base bx bx-film me-1 text-primary"></i>Related Movies
+                  <i class="icon-base bx bx-film me-1 text-primary"></i>Filmes Relacionados
                 <?php endif; ?>
               </h6>
             </div>
@@ -55,7 +55,7 @@ $placeholderPoster = $assetsPath . 'img/placeholder-poster.png';
               <?php if ($isSeries): ?>
                 <?= count($allEpisodes ?? []) ?> Ep
               <?php else: ?>
-                <?= count($relatedMovies ?? []) ?> Movies
+                <?= count($relatedMovies ?? []) ?> Filmes
               <?php endif; ?>
             </span>
           </div>
@@ -64,10 +64,10 @@ $placeholderPoster = $assetsPath . 'img/placeholder-poster.png';
           <?php if ($isSeries && !empty($seasons) && count($seasons) > 1): ?>
             <div class="px-3 pt-3">
               <select class="form-select form-select-sm border-0 bg-body-secondary fw-medium" id="cinema-season-select">
-                <option value="all">All Seasons (<?= count($allEpisodes ?? []) ?>)</option>
+                <option value="all">Todas as Temporadas (<?= count($allEpisodes ?? []) ?>)</option>
                 <?php foreach ($seasons as $sNum): ?>
                   <option value="<?= (int)$sNum ?>" <?= (int)$sNum === (int)$seasonNum ? 'selected' : '' ?>>
-                    Season <?= (int)$sNum ?>
+                    Temporada <?= (int)$sNum ?>
                   </option>
                 <?php endforeach; ?>
               </select>
@@ -123,7 +123,7 @@ $placeholderPoster = $assetsPath . 'img/placeholder-poster.png';
                       <div class="item-status-indicator d-flex align-items-center">
                         <?php if ($isActive): ?>
                           <div class="playing-bars me-1"><span></span><span></span><span></span></div>
-                          <span class="badge bg-primary px-1 py-0" style="font-size: 0.65rem;">PLAYING</span>
+                          <span class="badge bg-primary px-1 py-0" style="font-size: 0.65rem;">REPRODUZINDO</span>
                         <?php endif; ?>
                       </div>
                     </div>
@@ -177,7 +177,7 @@ $placeholderPoster = $assetsPath . 'img/placeholder-poster.png';
             <?php else: ?>
               <div class="text-center p-4 text-body-secondary small">
                 <i class="icon-base bx bx-info-circle fs-3 mb-2 d-block"></i>
-                No items found in this section.
+                Nenhum item encontrado nesta seção.
               </div>
             <?php endif; ?>
           </div>
@@ -230,9 +230,9 @@ $placeholderPoster = $assetsPath . 'img/placeholder-poster.png';
                   class="btn btn-sm btn-label-secondary d-flex align-items-center gap-1 <?= empty($prevEp) ? 'd-none' : '' ?>"
                   id="btn-cinema-prev"
                   data-target-stream-id="<?= (int)($prevEp['stream_id'] ?? 0) ?>"
-                  title="Previous Episode (P)">
+                  title="Episódio Anterior (P)">
                   <i class="icon-base bx bx-skip-previous"></i>
-                  <span class="d-none d-md-inline">Prev</span>
+                  <span class="d-none d-md-inline">Anterior</span>
                 </button>
 
                 <button
@@ -240,8 +240,8 @@ $placeholderPoster = $assetsPath . 'img/placeholder-poster.png';
                   class="btn btn-sm btn-primary d-flex align-items-center gap-1 shadow-sm <?= empty($nextEp) ? 'd-none' : '' ?>"
                   id="btn-cinema-next"
                   data-target-stream-id="<?= (int)($nextEp['stream_id'] ?? 0) ?>"
-                  title="Next Episode (N)">
-                  <span class="d-none d-md-inline">Next</span>
+                  title="Próximo Episódio (N)">
+                  <span class="d-none d-md-inline">Próximo</span>
                   <i class="icon-base bx bx-skip-next"></i>
                 </button>
               <?php endif; ?>
@@ -250,16 +250,16 @@ $placeholderPoster = $assetsPath . 'img/placeholder-poster.png';
                 type="button"
                 class="btn btn-sm btn-label-secondary d-flex align-items-center gap-1"
                 id="btn-cinema-fav"
-                title="Favorite">
+                title="Favorito">
                 <i class="icon-base bx bx-star"></i>
-                <span class="d-none d-sm-inline">Favorite</span>
+                <span class="d-none d-sm-inline">Favorito</span>
               </button>
 
               <button
                 type="button"
                 class="btn btn-sm btn-icon btn-label-secondary rounded"
                 id="btn-cinema-aspect"
-                title="Cycle Aspect Ratio">
+                title="Alternar Proporção">
                 <i class="icon-base bx bx-expand"></i>
               </button>
 
@@ -267,7 +267,7 @@ $placeholderPoster = $assetsPath . 'img/placeholder-poster.png';
                 type="button"
                 class="btn btn-sm btn-icon btn-label-secondary rounded"
                 id="btn-cinema-fullscreen"
-                title="Fullscreen (F)">
+                title="Tela Cheia (F)">
                 <i class="icon-base bx bx-fullscreen"></i>
               </button>
 
@@ -290,15 +290,15 @@ $placeholderPoster = $assetsPath . 'img/placeholder-poster.png';
             <!-- Cinema Stream Status / Auto-Recovery Overlay -->
             <div id="cinema-stream-status" class="position-absolute top-0 start-0 w-100 h-100 d-none flex-column align-items-center justify-content-center text-center p-4 bg-black bg-opacity-75" style="z-index: 10;">
               <div id="cinema-status-spinner" class="spinner-border text-primary mb-3" role="status" style="width: 3rem; height: 3rem;">
-                <span class="visually-hidden">Loading...</span>
+                <span class="visually-hidden">Carregando...</span>
               </div>
               <div id="cinema-status-icon" class="avatar avatar-xl rounded-circle bg-label-danger mb-3 d-none">
                 <i class="icon-base bx bx-wifi-off fs-1"></i>
               </div>
-              <h5 class="text-white mb-2" id="cinema-status-title">Reconnecting Video...</h5>
+              <h5 class="text-white mb-2" id="cinema-status-title">Reconectando o vídeo...</h5>
               <p class="text-white-50 mb-3 small" id="cinema-status-desc" style="max-width: 420px;">The external server temporarily closed the connection. Restoring playback automatically...</p>
               <button type="button" class="btn btn-primary d-none shadow-sm" id="btn-cinema-retry-stream">
-                <i class="icon-base bx bx-refresh me-1"></i> Retry Connection
+                <i class="icon-base bx bx-refresh me-1"></i> Tentar Conexão Novamente
               </button>
             </div>
           </div>
@@ -308,7 +308,7 @@ $placeholderPoster = $assetsPath . 'img/placeholder-poster.png';
             <div class="row g-3">
               <div class="col-12 col-md-8">
                 <div class="d-flex align-items-center gap-2 mb-2">
-                  <span class="badge bg-label-primary px-2 py-1">OVERVIEW</span>
+                  <span class="badge bg-label-primary px-2 py-1">VISÃO GERAL</span>
                   <?php if (!empty($rating)): ?>
                     <span class="badge bg-label-warning px-2 py-1">
                       <i class="icon-base bx bxs-star me-1"></i><?= htmlspecialchars($rating) ?>
@@ -328,21 +328,21 @@ $placeholderPoster = $assetsPath . 'img/placeholder-poster.png';
               <div class="col-12 col-md-4 border-start-md">
                 <?php if (!empty($genre)): ?>
                   <div class="mb-2">
-                    <small class="text-uppercase text-body-secondary fw-bold d-block mb-1">Genre</small>
+                    <small class="text-uppercase text-body-secondary fw-bold d-block mb-1">Gênero</small>
                     <span class="text-heading small"><?= htmlspecialchars($genre) ?></span>
                   </div>
                 <?php endif; ?>
 
                 <?php if (!empty($director)): ?>
                   <div class="mb-2">
-                    <small class="text-uppercase text-body-secondary fw-bold d-block mb-1">Director</small>
+                    <small class="text-uppercase text-body-secondary fw-bold d-block mb-1">Diretor</small>
                     <span class="text-heading small"><?= htmlspecialchars($director) ?></span>
                   </div>
                 <?php endif; ?>
 
                 <?php if (!empty($cast)): ?>
                   <div class="mb-2">
-                    <small class="text-uppercase text-body-secondary fw-bold d-block mb-1">Cast</small>
+                    <small class="text-uppercase text-body-secondary fw-bold d-block mb-1">Elenco</small>
                     <span class="text-heading small text-truncate d-block" title="<?= htmlspecialchars($cast) ?>"><?= htmlspecialchars($cast) ?></span>
                   </div>
                 <?php endif; ?>
@@ -354,17 +354,17 @@ $placeholderPoster = $assetsPath . 'img/placeholder-poster.png';
           <div class="px-4 py-2 border-top bg-body-tertiary">
             <div class="d-flex flex-wrap align-items-center gap-3 text-secondary small">
               <div class="fw-bold text-heading text-uppercase">
-                <i class="icon-base bx bx-command me-1"></i>Shortcuts:
+                <i class="icon-base bx bx-command me-1"></i>Atalhos:
               </div>
-              <div><kbd class="bg-body text-body border px-2 py-0">Space</kbd> Play/Pause</div>
-              <div><kbd class="bg-body text-body border px-2 py-0">&larr; / &rarr;</kbd> Seek &plusmn;10s</div>
+              <div><kbd class="bg-body text-body border px-2 py-0">Espaço</kbd> Reproduzir/Pausar</div>
+              <div><kbd class="bg-body text-body border px-2 py-0">&larr; / &rarr;</kbd> Avançar/Retroceder &plusmn;10s</div>
               <div><kbd class="bg-body text-body border px-2 py-0">&uarr; / &darr;</kbd> Vol &plusmn;10%</div>
-              <div><kbd class="bg-body text-body border px-2 py-0">F</kbd> Fullscreen</div>
-              <div><kbd class="bg-body text-body border px-2 py-0">M</kbd> Mute</div>
+              <div><kbd class="bg-body text-body border px-2 py-0">F</kbd> Tela Cheia</div>
+              <div><kbd class="bg-body text-body border px-2 py-0">M</kbd> Mudo</div>
               <?php if ($isSeries): ?>
-                <div><kbd class="bg-body text-body border px-2 py-0">N</kbd> / <kbd class="bg-body text-body border px-2 py-0">P</kbd> Next/Prev Ep</div>
+                <div><kbd class="bg-body text-body border px-2 py-0">N</kbd> / <kbd class="bg-body text-body border px-2 py-0">P</kbd> Próx/Ep Ant</div>
               <?php endif; ?>
-              <div><kbd class="bg-body text-body border px-2 py-0">Esc</kbd> Back</div>
+              <div><kbd class="bg-body text-body border px-2 py-0">Esc</kbd> Voltar</div>
             </div>
           </div>
 

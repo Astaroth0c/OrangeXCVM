@@ -43,6 +43,28 @@ Para quem preferir outros idiomas, os originais continuam disponíveis: **Config
 
 Tudo o mais permanece idêntico ao XC_VM upstream; o código de streaming, APIs e banco de dados não foram alterados, o que mantém compatibilidade com atualizações futuras do projeto original.
 
+## 🖼️ Capturas de tela
+
+Interface real do OrangeXCVM renderizada com o pacote pt-BR (capturas do modo demonstração):
+
+| Painel administrativo | Tooltip auto-explicativo |
+| --- | --- |
+| ![Painel administrativo em pt-BR](docs/images/admin-dashboard.png) | ![Tooltip do menu em pt-BR](docs/images/admin-tooltip.png) |
+
+| Tela de login | Loja — catálogo |
+| --- | --- |
+| ![Login do painel](docs/images/admin-login.png) | ![Catálogo da OrangeLoja](docs/images/loja-catalogo.png) |
+
+| Loja — painel do revendedor | Loja — pedido cumprido |
+| --- | --- |
+| ![Painel do revendedor](docs/images/loja-revendedor.png) | ![Pedido cumprido com credenciais](docs/images/loja-pedido.png) |
+
+| Loja — administração | |
+| --- | --- |
+| ![Administração da loja](docs/images/loja-admin.png) | |
+
+As capturas do painel usam dados de demonstração (valores zerados onde a API real alimenta números). A OrangeLoja foi fotografada no **modo demo SQLite** (`loja-revenda/demo/`) — o pedido #1 foi criado de ponta a ponta: compra com saldo → API do painel → credenciais geradas.
+
 ## 📚 Documentação
 
 - [`docs/pt-br/`](docs/pt-br/) — guias essenciais em português (instalação, idiomas, loja de revenda).

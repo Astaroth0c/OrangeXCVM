@@ -6,7 +6,7 @@ loja_header($title, $reseller);
 $statusBadge = ['fulfilled' => 'ok', 'paid' => 'warn', 'pending_payment' => 'warn', 'failed' => 'err', 'cancelled' => 'err'][$order['status']] ?? 'warn';
 ?>
 <h1>Pedido #<?= (int) $order['id'] ?></h1>
-<p><span class="badge <?= $statusBadge ?>" title="Situação atual do pedido"><?= e(\OrangeLoja\order_status($order['status'])) ?></span></p>
+<p><span class="badge <?= $statusBadge ?>" title="Situação atual do pedido"><?= e(order_status($order['status'])) ?></span></p>
 
 <div class="card" style="max-width:560px">
   <h2><?= e($order['product_name']) ?></h2>

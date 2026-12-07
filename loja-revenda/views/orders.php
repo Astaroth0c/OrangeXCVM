@@ -15,7 +15,7 @@ loja_header($title, $reseller);
     <td>#<?= (int) $o['id'] ?></td>
     <td><?= e($o['product_name']) ?></td>
     <td><?= money((float) $o['amount']) ?></td>
-    <td><?= e(\OrangeLoja\order_status($o['status'])) ?></td>
+    <td><?= e(order_status($o['status'])) ?></td>
     <td><?= e(date('d/m/Y H:i', strtotime($o['created_at']))) ?></td>
     <td><a href="?r=pedido&amp;id=<?= (int) $o['id'] ?>" title="Ver detalhes e credenciais">detalhes</a></td>
   </tr>

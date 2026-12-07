@@ -24,6 +24,7 @@ require_once __DIR__ . '/src/Store.php';
 require_once __DIR__ . '/src/helpers.php';
 
 use OrangeLoja\Auth;
+use OrangeLoja\Db;
 use OrangeLoja\Store;
 
 Auth::boot();
@@ -34,7 +35,10 @@ $isPost = ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST';
 
 function view(string $name, array $vars = []): void
 {
+    // contexto de sessão disponível para todas as views (layout usa)
+    $vars += ['reseller' => Auth::reseller(), 'admin' => Auth::admin()];
     extract($vars, EXTR_SKIP);
+    require_once __DIR__ . '/views/_layout.php'; // loja_header()/loja_footer()
     require __DIR__ . '/views/' . $name . '.php';
     exit;
 }

@@ -88,7 +88,7 @@ if (!class_exists('XcResellerMenuBuilder')) {
                 $rest .= $node;
             }
             if ($rest !== '') {
-                $html .= ($sections ? $this->sectionHeader('More') : '') . $rest;
+                $html .= ($sections ? $this->sectionHeader('Mais') : '') . $rest;
             }
 
             return $html;
@@ -210,10 +210,10 @@ $_resellerMenu = new XcResellerMenuBuilder($rMobile, $rSettings, (string) $langu
  */
 $_resellerMenuSections = [
     ['title' => '',                     'keys' => ['dashboard']],
-    ['title' => 'clients',              'keys' => ['user_lines', 'mag_devices', 'enigma_devices', 'active_codes', 'sub_resellers']],
-    ['title' => 'content',              'keys' => ['streams', 'created_channels', 'movies', 'episodes', 'radios', 'tv_guide']],
-    ['title' => 'category_templates',   'keys' => ['category_templates']],
-    ['title' => 'tickets_and_logs',     'keys' => ['tickets', 'logs']],
+    ['title' => 'Clientes',              'keys' => ['user_lines', 'mag_devices', 'enigma_devices', 'active_codes', 'sub_resellers']],
+    ['title' => 'Conteúdo',              'keys' => ['streams', 'created_channels', 'movies', 'episodes', 'radios', 'tv_guide']],
+    ['title' => 'Modelos de Categoria',   'keys' => ['category_templates']],
+    ['title' => 'Tickets e Logs',     'keys' => ['tickets', 'logs']],
 ];
 ?>
 <!-- Vertical menu -->

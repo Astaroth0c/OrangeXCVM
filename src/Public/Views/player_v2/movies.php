@@ -17,10 +17,10 @@ $assetsPath = $baseUrl . 'assets/';
           <div class="p-4 border-bottom">
             <div class="d-flex align-items-center justify-content-between mb-3">
               <h5 class="card-title mb-0 fw-bold">
-                <i class="icon-base bx bx-category me-2 text-primary"></i>Categories
+                <i class="icon-base bx bx-category me-2 text-primary"></i>Categorias
               </h5>
               <span class="badge bg-label-primary rounded-pill px-2" id="movies-total-count-badge">
-                <?= (int)($totalMoviesCount ?? 0) ?> Movies
+                <?= (int)($totalMoviesCount ?? 0) ?> Filmes
               </span>
             </div>
             <div class="input-group input-group-merge">
@@ -29,7 +29,7 @@ $assetsPath = $baseUrl . 'assets/';
                 type="text"
                 id="movie-category-search"
                 class="form-control border-0 bg-body-secondary"
-                placeholder="Search categories..." />
+                placeholder="Buscar categorias..." />
             </div>
           </div>
 
@@ -41,7 +41,7 @@ $assetsPath = $baseUrl . 'assets/';
                 data-movie-category-id="all">
                 <div class="d-flex align-items-center">
                   <i class="icon-base bx bx-grid-alt me-2 text-primary"></i>
-                  <span class="fw-medium">All Movies</span>
+                  <span class="fw-medium">Todos os Filmes</span>
                 </div>
                 <span class="badge bg-label-secondary rounded-pill"><?= (int)($totalMoviesCount ?? 0) ?></span>
               </a>
@@ -52,7 +52,7 @@ $assetsPath = $baseUrl . 'assets/';
                 data-movie-category-id="popular">
                 <div class="d-flex align-items-center">
                   <i class="icon-base bx bxs-flame text-danger me-2"></i>
-                  <span class="fw-medium">Popular Movies</span>
+                  <span class="fw-medium">Filmes Populares</span>
                 </div>
                 <span class="badge bg-label-danger rounded-pill"><i class="icon-base bx bx-trending-up"></i></span>
               </a>
@@ -81,7 +81,7 @@ $assetsPath = $baseUrl . 'assets/';
                       <span class="text-truncate fw-medium"><?= htmlspecialchars($cat['clean_name'] ?? $cat['name'] ?? 'Category') ?></span>
 
                       <?php if (!empty($cat['is_custom'])): ?>
-                        <i class="icon-base bx bxs-badge-check text-info ms-1" title="Template Custom Name"></i>
+                        <i class="icon-base bx bxs-badge-check text-info ms-1" title="Nome do Modelo Personalizado"></i>
                       <?php endif; ?>
                     </div>
                     <?php if (isset($cat['stream_count'])): ?>
@@ -108,7 +108,7 @@ $assetsPath = $baseUrl . 'assets/';
                   type="button"
                   class="btn btn-sm btn-icon btn-label-secondary rounded d-lg-none"
                   id="btn-toggle-movie-categories"
-                  title="Toggle Categories">
+                  title="Alternar Categorias">
                   <i class="icon-base bx bx-menu"></i>
                 </button>
 
@@ -117,31 +117,31 @@ $assetsPath = $baseUrl . 'assets/';
                   class="btn btn-sm btn-label-secondary rounded d-flex align-items-center gap-1"
                   id="btn-movie-favorites">
                   <i class="icon-base bx bx-star"></i>
-                  <span>Favorites</span>
+                  <span>Favoritos</span>
                 </button>
 
                 <!-- Sort dropdown -->
                 <div class="input-group input-group-sm w-auto">
                   <span class="input-group-text bg-body border-0"><i class="icon-base bx bx-sort"></i></span>
                   <select class="form-select border-0 bg-body shadow-none" id="movie-sort-select">
-                    <option value="default" selected>Default</option>
-                    <option value="rating_desc">Highest Rated</option>
-                    <option value="year_desc">Newest Year</option>
-                    <option value="year_asc">Oldest Year</option>
-                    <option value="alpha_az">Title A-Z</option>
-                    <option value="alpha_za">Title Z-A</option>
+                    <option value="default" selected>Padrão</option>
+                    <option value="rating_desc">Mais Avaliados</option>
+                    <option value="year_desc">Ano Mais Recente</option>
+                    <option value="year_asc">Ano Mais Antigo</option>
+                    <option value="alpha_az">Título A-Z</option>
+                    <option value="alpha_za">Título Z-A</option>
                   </select>
                 </div>
 
                 <!-- Column density selector -->
-                <div class="btn-group btn-group-sm d-none d-sm-inline-flex" role="group" aria-label="Grid Density">
-                  <button type="button" class="btn btn-label-secondary" data-movie-grid-cols="3" title="3 Columns">3</button>
-                  <button type="button" class="btn btn-label-secondary active" data-movie-grid-cols="4" title="4 Columns">4</button>
-                  <button type="button" class="btn btn-label-secondary" data-movie-grid-cols="6" title="6 Columns">6</button>
+                <div class="btn-group btn-group-sm d-none d-sm-inline-flex" role="group" aria-label="Densidade da Grade">
+                  <button type="button" class="btn btn-label-secondary" data-movie-grid-cols="3" title="3 Colunas">3</button>
+                  <button type="button" class="btn btn-label-secondary active" data-movie-grid-cols="4" title="4 Colunas">4</button>
+                  <button type="button" class="btn btn-label-secondary" data-movie-grid-cols="6" title="6 Colunas">6</button>
                 </div>
 
                 <!-- Items per page limit -->
-                <div class="btn-group btn-group-sm d-none d-md-inline-flex" role="group" aria-label="Show Limit">
+                <div class="btn-group btn-group-sm d-none d-md-inline-flex" role="group" aria-label="Limite de Exibição">
                   <button type="button" class="btn btn-label-secondary" data-movie-show-limit="12">12</button>
                   <button type="button" class="btn btn-label-secondary" data-movie-show-limit="24">24</button>
                   <button type="button" class="btn btn-label-secondary active" data-movie-show-limit="48">48</button>
@@ -153,7 +153,7 @@ $assetsPath = $baseUrl . 'assets/';
               <!-- Right controls (Movie Search & Count) -->
               <div class="d-flex align-items-center gap-2 flex-grow-1 flex-md-grow-0">
                 <span class="badge bg-label-primary px-2" id="movies-count-badge">
-                  <?= count($initialMovies ?? []) ?> Movies
+                  <?= count($initialMovies ?? []) ?> Filmes
                 </span>
                 <div class="input-group input-group-merge input-group-sm">
                   <span class="input-group-text border-0 bg-body"><i class="icon-base bx bx-search text-body-secondary"></i></span>
@@ -161,7 +161,7 @@ $assetsPath = $baseUrl . 'assets/';
                     type="text"
                     id="movie-search"
                     class="form-control border-0 bg-body"
-                    placeholder="Search movies..." />
+                    placeholder="Buscar filmes..." />
                 </div>
               </div>
             </div>

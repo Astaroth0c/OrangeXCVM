@@ -65,7 +65,7 @@ $heroBackdrop = $backdropUrl ?: $posterUrl;
     <li class="breadcrumb-item">
       <a href="<?= $baseUrl ?>movies" class="d-flex align-items-center gap-1 text-secondary">
         <i class="icon-base bx bx-film fs-6"></i>
-        <span>Movies</span>
+        <span>Filmes</span>
       </a>
     </li>
     <li class="breadcrumb-item active text-truncate" aria-current="page">
@@ -139,7 +139,7 @@ $heroBackdrop = $backdropUrl ?: $posterUrl;
         <!-- Presenting Breadcrumb -->
         <?php if (!empty($categoryNames)): ?>
           <div class="d-flex align-items-center gap-2 mb-2">
-            <span class="badge bg-label-danger text-uppercase fw-bold">Now Presenting</span>
+            <span class="badge bg-label-danger text-uppercase fw-bold">Agora Exibindo</span>
             <i class="icon-base bx bx-chevron-right text-secondary"></i>
             <span class="text-secondary small fw-medium"><?= htmlspecialchars(implode(' &bull; ', $categoryNames)) ?></span>
           </div>
@@ -210,7 +210,7 @@ $heroBackdrop = $backdropUrl ?: $posterUrl;
         <!-- Synopsis / Plot -->
         <div class="mb-4">
           <h6 class="text-uppercase fw-bold text-secondary tracking-wider small mb-2">
-            <i class="icon-base bx bx-align-left me-1"></i> Synopsis
+            <i class="icon-base bx bx-align-left me-1"></i> Sinopse
           </h6>
           <p class="lead fs-6 text-body lh-base mb-0">
             <?= nl2br(htmlspecialchars($plot)) ?>
@@ -224,7 +224,7 @@ $heroBackdrop = $backdropUrl ?: $posterUrl;
               <i class="icon-base bx bx-video fs-4"></i>
             </div>
             <div>
-              <span class="text-uppercase text-secondary fw-bold small d-block">Director</span>
+              <span class="text-uppercase text-secondary fw-bold small d-block">Diretor</span>
               <span class="fw-bold text-heading fs-6"><?= htmlspecialchars($director) ?></span>
             </div>
           </div>
@@ -234,10 +234,10 @@ $heroBackdrop = $backdropUrl ?: $posterUrl;
         <div class="d-flex flex-wrap align-items-center gap-3 mt-4">
           <!-- Play Now (Navigates to dedicated theater player) -->
           <a
-            href="<?= $baseUrl ?>player?type=movie&id=<?= (int)$movie['id'] ?>"
+            href="<?= $baseUrl ?>player?type=filme&id=<?= (int)$movie['id'] ?>"
             class="btn btn-primary btn-lg d-inline-flex align-items-center gap-2 shadow px-4 py-3">
             <i class="icon-base bx bx-play fs-3"></i>
-            <span class="fw-bold text-uppercase">Play Now</span>
+            <span class="fw-bold text-uppercase">Assistir Agora</span>
           </a>
 
           <!-- Trailer Button (Opens modal) -->
@@ -260,7 +260,7 @@ $heroBackdrop = $backdropUrl ?: $posterUrl;
             data-id="<?= (int)$movie['id'] ?>"
             data-title="<?= htmlspecialchars($title) ?>">
             <i class="icon-base bx bx-star fs-4" id="fav-icon"></i>
-            <span class="fw-bold text-uppercase" id="fav-label">Favorite</span>
+            <span class="fw-bold text-uppercase" id="fav-label">Favorito</span>
           </button>
 
           <!-- Back to Catalog -->
@@ -268,7 +268,7 @@ $heroBackdrop = $backdropUrl ?: $posterUrl;
             href="<?= $baseUrl ?>movies"
             class="btn btn-label-secondary btn-lg d-inline-flex align-items-center gap-2 px-4 py-3">
             <i class="icon-base bx bx-arrow-back fs-4"></i>
-            <span class="fw-bold text-uppercase">Back</span>
+            <span class="fw-bold text-uppercase">Voltar</span>
           </a>
         </div>
       </div>
@@ -281,7 +281,7 @@ $heroBackdrop = $backdropUrl ?: $posterUrl;
   <div class="card border-0 shadow-sm mb-4">
     <div class="card-header py-3 px-4 d-flex align-items-center gap-2">
       <i class="icon-base bx bx-group text-primary fs-5"></i>
-      <h6 class="card-title mb-0 fw-bold text-uppercase small">Cast & Crew</h6>
+      <h6 class="card-title mb-0 fw-bold text-uppercase small">Elenco e Equipe</h6>
     </div>
     <div class="card-body p-4 pt-2">
       <div class="movie-cast-scroll">
@@ -293,7 +293,7 @@ $heroBackdrop = $backdropUrl ?: $posterUrl;
             <div class="fw-bold text-truncate text-heading small" title="<?= htmlspecialchars($director) ?>">
               <?= htmlspecialchars($director) ?>
             </div>
-            <span class="badge bg-label-danger text-uppercase x-small">Director</span>
+            <span class="badge bg-label-danger text-uppercase x-small">Diretor</span>
           </div>
         <?php endif; ?>
 
@@ -305,7 +305,7 @@ $heroBackdrop = $backdropUrl ?: $posterUrl;
             <div class="fw-semibold text-truncate text-heading small" title="<?= htmlspecialchars($actorName) ?>">
               <?= htmlspecialchars($actorName) ?>
             </div>
-            <span class="text-secondary text-uppercase x-small d-block">Actor</span>
+            <span class="text-secondary text-uppercase x-small d-block">Ator</span>
           </div>
         <?php endforeach; ?>
       </div>
@@ -318,7 +318,7 @@ $heroBackdrop = $backdropUrl ?: $posterUrl;
   <div class="card border-0 shadow-sm mb-4">
     <div class="card-header py-3 px-4 d-flex align-items-center gap-2">
       <i class="icon-base bx bx-images text-primary fs-5"></i>
-      <h6 class="card-title mb-0 fw-bold text-uppercase small">Backdrop Gallery</h6>
+      <h6 class="card-title mb-0 fw-bold text-uppercase small">Galeria de Fundos</h6>
     </div>
     <div class="card-body p-4 pt-2">
       <div class="movie-gallery-scroll">
@@ -331,7 +331,7 @@ $heroBackdrop = $backdropUrl ?: $posterUrl;
             title="View Full Backdrop <?= $index + 1 ?>">
             <img
               src="<?= htmlspecialchars($bdImg) ?>"
-              alt="Backdrop <?= $index + 1 ?>"
+              alt="Fundo <?= $index + 1 ?>"
               loading="lazy"
               onerror="this.parentElement.remove();" />
           </a>
@@ -346,7 +346,7 @@ $heroBackdrop = $backdropUrl ?: $posterUrl;
   <div class="card border-0 shadow-sm mb-4">
     <div class="card-header py-3 px-4 d-flex align-items-center gap-2">
       <i class="icon-base bx bx-chip text-primary fs-5"></i>
-      <h6 class="card-title mb-0 fw-bold text-uppercase small">Technical Specifications</h6>
+      <h6 class="card-title mb-0 fw-bold text-uppercase small">Especificações Técnicas</h6>
     </div>
     <div class="card-body p-4 pt-2">
       <div class="row g-4">
@@ -356,12 +356,12 @@ $heroBackdrop = $backdropUrl ?: $posterUrl;
             <div class="movie-spec-card h-100">
               <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom">
                 <i class="icon-base bx bx-tv text-primary fs-5"></i>
-                <h6 class="mb-0 fw-bold text-uppercase small text-primary">Video Stream</h6>
+                <h6 class="mb-0 fw-bold text-uppercase small text-primary">Stream de Vídeo</h6>
               </div>
               <div class="row g-3">
                 <?php if ($videoResolution): ?>
                   <div class="col-6">
-                    <span class="movie-info-cell-label d-block">Resolution</span>
+                    <span class="movie-info-cell-label d-block">Resolução</span>
                     <span class="movie-info-cell-value"><?= htmlspecialchars($videoResolution) ?></span>
                   </div>
                 <?php endif; ?>
@@ -375,35 +375,35 @@ $heroBackdrop = $backdropUrl ?: $posterUrl;
 
                 <?php if ($videoFps): ?>
                   <div class="col-6">
-                    <span class="movie-info-cell-label d-block">Frame Rate</span>
+                    <span class="movie-info-cell-label d-block">Taxa de Quadros</span>
                     <span class="movie-info-cell-value"><?= htmlspecialchars($videoFps) ?></span>
                   </div>
                 <?php endif; ?>
 
                 <?php if ($videoBitrate): ?>
                   <div class="col-6">
-                    <span class="movie-info-cell-label d-block">Bitrate</span>
+                    <span class="movie-info-cell-label d-block">Taxa de Bits</span>
                     <span class="movie-info-cell-value"><?= htmlspecialchars($videoBitrate) ?></span>
                   </div>
                 <?php endif; ?>
 
                 <?php if ($videoPixFmt): ?>
                   <div class="col-6">
-                    <span class="movie-info-cell-label d-block">Pixel Format</span>
+                    <span class="movie-info-cell-label d-block">Formato de Pixel</span>
                     <span class="movie-info-cell-value"><?= htmlspecialchars($videoPixFmt) ?></span>
                   </div>
                 <?php endif; ?>
 
                 <?php if ($videoColorSpace): ?>
                   <div class="col-6">
-                    <span class="movie-info-cell-label d-block">Color Space</span>
+                    <span class="movie-info-cell-label d-block">Espaço de Cor</span>
                     <span class="movie-info-cell-value"><?= htmlspecialchars($videoColorSpace) ?></span>
                   </div>
                 <?php endif; ?>
 
                 <?php if ($videoProfile): ?>
                   <div class="col-12">
-                    <span class="movie-info-cell-label d-block">Profile</span>
+                    <span class="movie-info-cell-label d-block">Perfil</span>
                     <span class="movie-info-cell-value"><?= htmlspecialchars($videoProfile) ?></span>
                   </div>
                 <?php endif; ?>
@@ -418,7 +418,7 @@ $heroBackdrop = $backdropUrl ?: $posterUrl;
             <div class="movie-spec-card h-100">
               <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom">
                 <i class="icon-base bx bx-volume-full text-success fs-5"></i>
-                <h6 class="mb-0 fw-bold text-uppercase small text-success">Audio Stream</h6>
+                <h6 class="mb-0 fw-bold text-uppercase small text-success">Stream de Áudio</h6>
               </div>
               <div class="row g-3">
                 <?php if ($audioCodec): ?>
@@ -430,35 +430,35 @@ $heroBackdrop = $backdropUrl ?: $posterUrl;
 
                 <?php if ($audioChannelsLabel): ?>
                   <div class="col-6">
-                    <span class="movie-info-cell-label d-block">Channels</span>
+                    <span class="movie-info-cell-label d-block">Canais</span>
                     <span class="movie-info-cell-value"><?= htmlspecialchars($audioChannelsLabel) ?></span>
                   </div>
                 <?php endif; ?>
 
                 <?php if ($audioSampleRate): ?>
                   <div class="col-6">
-                    <span class="movie-info-cell-label d-block">Sample Rate</span>
+                    <span class="movie-info-cell-label d-block">Taxa de Amostragem</span>
                     <span class="movie-info-cell-value"><?= htmlspecialchars($audioSampleRate) ?></span>
                   </div>
                 <?php endif; ?>
 
                 <?php if ($audioBitrate): ?>
                   <div class="col-6">
-                    <span class="movie-info-cell-label d-block">Bitrate</span>
+                    <span class="movie-info-cell-label d-block">Taxa de Bits</span>
                     <span class="movie-info-cell-value"><?= htmlspecialchars($audioBitrate) ?></span>
                   </div>
                 <?php endif; ?>
 
                 <?php if ($audioLayout): ?>
                   <div class="col-6">
-                    <span class="movie-info-cell-label d-block">Channel Layout</span>
+                    <span class="movie-info-cell-label d-block">Layout de Canal</span>
                     <span class="movie-info-cell-value"><?= htmlspecialchars($audioLayout) ?></span>
                   </div>
                 <?php endif; ?>
 
                 <?php if ($audioSampleFmt): ?>
                   <div class="col-6">
-                    <span class="movie-info-cell-label d-block">Sample Format</span>
+                    <span class="movie-info-cell-label d-block">Formato de Amostragem</span>
                     <span class="movie-info-cell-value"><?= htmlspecialchars($audioSampleFmt) ?></span>
                   </div>
                 <?php endif; ?>
@@ -475,14 +475,14 @@ $heroBackdrop = $backdropUrl ?: $posterUrl;
 <div class="card border-0 shadow-sm mb-4">
   <div class="card-header py-3 px-4 d-flex align-items-center gap-2">
     <i class="icon-base bx bx-info-circle text-primary fs-5"></i>
-    <h6 class="card-title mb-0 fw-bold text-uppercase small">Movie Information</h6>
+    <h6 class="card-title mb-0 fw-bold text-uppercase small">Informações do Filme</h6>
   </div>
   <div class="card-body p-4 pt-2">
     <div class="row g-3">
       <?php if ($durationMin): ?>
         <div class="col-6 col-md-4 col-xl-3">
           <div class="movie-info-cell">
-            <span class="movie-info-cell-label d-block">Runtime</span>
+            <span class="movie-info-cell-label d-block">Duração</span>
             <span class="movie-info-cell-value"><?= $durationMin ?> min</span>
           </div>
         </div>
@@ -491,7 +491,7 @@ $heroBackdrop = $backdropUrl ?: $posterUrl;
       <?php if ($releaseDate): ?>
         <div class="col-6 col-md-4 col-xl-3">
           <div class="movie-info-cell">
-            <span class="movie-info-cell-label d-block">Release Date</span>
+            <span class="movie-info-cell-label d-block">Data de Lançamento</span>
             <span class="movie-info-cell-value"><?= htmlspecialchars($releaseDate) ?></span>
           </div>
         </div>
@@ -500,7 +500,7 @@ $heroBackdrop = $backdropUrl ?: $posterUrl;
       <?php if ($genre): ?>
         <div class="col-6 col-md-4 col-xl-3">
           <div class="movie-info-cell">
-            <span class="movie-info-cell-label d-block">Genre</span>
+            <span class="movie-info-cell-label d-block">Gênero</span>
             <span class="movie-info-cell-value"><?= htmlspecialchars($genre) ?></span>
           </div>
         </div>
@@ -509,7 +509,7 @@ $heroBackdrop = $backdropUrl ?: $posterUrl;
       <?php if ($country): ?>
         <div class="col-6 col-md-4 col-xl-3">
           <div class="movie-info-cell">
-            <span class="movie-info-cell-label d-block">Country</span>
+            <span class="movie-info-cell-label d-block">País</span>
             <span class="movie-info-cell-value"><?= htmlspecialchars($country) ?></span>
           </div>
         </div>
@@ -527,7 +527,7 @@ $heroBackdrop = $backdropUrl ?: $posterUrl;
       <?php if ($age): ?>
         <div class="col-6 col-md-4 col-xl-3">
           <div class="movie-info-cell">
-            <span class="movie-info-cell-label d-block">Age Rating</span>
+            <span class="movie-info-cell-label d-block">Classificação Etária</span>
             <span class="movie-info-cell-value"><?= htmlspecialchars($age) ?>+</span>
           </div>
         </div>
@@ -536,7 +536,7 @@ $heroBackdrop = $backdropUrl ?: $posterUrl;
       <?php if ($tmdbId): ?>
         <div class="col-6 col-md-4 col-xl-3">
           <div class="movie-info-cell">
-            <span class="movie-info-cell-label d-block">TMDB ID</span>
+            <span class="movie-info-cell-label d-block">ID TMDB</span>
             <a
               href="https://www.themoviedb.org/movie/<?= htmlspecialchars((string)$tmdbId) ?>"
               target="_blank"
@@ -550,7 +550,7 @@ $heroBackdrop = $backdropUrl ?: $posterUrl;
 
       <div class="col-6 col-md-4 col-xl-3">
         <div class="movie-info-cell">
-          <span class="movie-info-cell-label d-block">Stream ID</span>
+          <span class="movie-info-cell-label d-block">ID Stream</span>
           <span class="movie-info-cell-value">#<?= (int)$movie['id'] ?></span>
         </div>
       </div>
@@ -558,7 +558,7 @@ $heroBackdrop = $backdropUrl ?: $posterUrl;
       <?php if (!empty($movie['added'])): ?>
         <div class="col-6 col-md-4 col-xl-3">
           <div class="movie-info-cell">
-            <span class="movie-info-cell-label d-block">Added On</span>
+            <span class="movie-info-cell-label d-block">Adicionado Em</span>
             <span class="movie-info-cell-value"><?= date('M d, Y', (int)$movie['added']) ?></span>
           </div>
         </div>
@@ -567,7 +567,7 @@ $heroBackdrop = $backdropUrl ?: $posterUrl;
       <?php if ($ratingFormatted): ?>
         <div class="col-6 col-md-4 col-xl-3">
           <div class="movie-info-cell">
-            <span class="movie-info-cell-label d-block">Rating</span>
+            <span class="movie-info-cell-label d-block">Avaliação</span>
             <span class="movie-info-cell-value text-warning">
               <i class="icon-base bx bxs-star me-1"></i><?= $ratingFormatted ?> <span class="text-secondary small">/ 10</span>
             </span>
@@ -584,7 +584,7 @@ $heroBackdrop = $backdropUrl ?: $posterUrl;
     <div class="card-header py-3 px-4 d-flex align-items-center justify-content-between">
       <div class="d-flex align-items-center gap-2">
         <i class="icon-base bx bx-film text-primary fs-5"></i>
-        <h6 class="card-title mb-0 fw-bold text-uppercase small">Users Also Watched</h6>
+        <h6 class="card-title mb-0 fw-bold text-uppercase small">Usuários Também Assistiram</h6>
       </div>
     </div>
     <div class="card-body p-4 pt-2">
@@ -599,7 +599,7 @@ $heroBackdrop = $backdropUrl ?: $posterUrl;
                   class="card-img-top object-fit-cover media-poster-ratio"
                   loading="lazy"
                   onerror="this.src='<?= $baseUrl ?>assets/img/pages/profile-banner.png';" />
-                <a href="<?= $baseUrl ?>movie?id=<?= $sim['id'] ?>" class="play-hover-overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center text-white text-decoration-none z-2" title="Watch Movie">
+                <a href="<?= $baseUrl ?>movie?id=<?= $sim['id'] ?>" class="play-hover-overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center text-white text-decoration-none z-2" title="Assistir Filme">
                   <div class="avatar avatar-md rounded-circle bg-primary d-flex align-items-center justify-content-center shadow-lg">
                     <i class="icon-base bx bx-play fs-4 text-white"></i>
                   </div>
@@ -639,9 +639,9 @@ $heroBackdrop = $backdropUrl ?: $posterUrl;
         <div class="modal-header border-0 py-2 px-3">
           <h6 class="modal-title text-white d-flex align-items-center gap-2" id="trailerModalLabel">
             <i class="icon-base bx bxl-youtube text-danger fs-4"></i>
-            <span><?= htmlspecialchars($title) ?> &mdash; Official Trailer</span>
+            <span><?= htmlspecialchars($title) ?> &mdash; Trailer Oficial</span>
           </h6>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
         </div>
         <div class="modal-body p-0">
           <div class="trailer-iframe-wrap">

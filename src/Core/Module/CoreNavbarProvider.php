@@ -302,10 +302,10 @@ class CoreNavbarProvider implements NavbarProviderInterface {
 			->label('manage_episodes')->permissions(['episodes'])->order(30));
 		NavbarRegistry::add((new NavbarItem('vod.series.mass'))
 			->parent('vod.series')->url('series_mass')
-			->label('', 'Mass Edit Series')->permissions(['mass_sedits'])->order(40));
+			->label('', 'Edição em Massa de Séries')->permissions(['mass_sedits'])->order(40));
 		NavbarRegistry::add((new NavbarItem('vod.series.episodes_mass'))
 			->parent('vod.series')->url('episodes_mass')
-			->label('', 'Mass Edit Episodes')->permissions(['mass_sedits'])->order(50));
+			->label('', 'Edição em Massa de Episódios')->permissions(['mass_sedits'])->order(50));
 	}
 
 	// ── Distribution (Bouquets / Suppliers / Recordings / Guide) ──
@@ -319,7 +319,7 @@ class CoreNavbarProvider implements NavbarProviderInterface {
 	 */
 	private static function _distribution(): void {
 		NavbarRegistry::add((new NavbarItem('distribution'))
-			->url('#')->label('', 'Distribution')
+			->url('#')->label('', 'Distribuição')
 			->icon('fas fa-sitemap')->order(420));
 
 		// Bouquets
@@ -430,13 +430,13 @@ class CoreNavbarProvider implements NavbarProviderInterface {
 			->label('stream_errors')->permissions(['stream_errors'])->order(10));
 		NavbarRegistry::add((new NavbarItem('logs.streams.rank'))
 			->parent('logs.streams')->url('stream_rank')
-			->label('', 'Stream Rank')->permissions(['streams'])->order(20));
+			->label('', 'Ranking de Streams')->permissions(['streams'])->order(20));
 		NavbarRegistry::add((new NavbarItem('logs.streams.ondemand'))
 			->parent('logs.streams')->url('ondemand')
-			->label('', 'On-Demand Scanner')->permissions(['streams'])->order(30));
+			->label('', 'Scanner On-Demand')->permissions(['streams'])->order(30));
 		NavbarRegistry::add((new NavbarItem('logs.streams.restream'))
 			->parent('logs.streams')->url('restream_logs')
-			->label('', 'Restream Detection')->permissions(['restream_logs'])->order(40));
+			->label('', 'Detecção de Restream')->permissions(['restream_logs'])->order(40));
 		NavbarRegistry::add((new NavbarItem('logs.streams.vod_import'))
 			->parent('logs.streams')->url('vod_import_logs')
 			->label('vod_import_logs')->permissions(['import_movies', 'import_episodes'])->order(50));
@@ -447,19 +447,19 @@ class CoreNavbarProvider implements NavbarProviderInterface {
 			->label('logs_group_system')->permissions(['panel_logs', 'login_logs', 'admin_audit', 'streams', 'episodes', 'series'])->order(30));
 		NavbarRegistry::add((new NavbarItem('logs.system.panel'))
 			->parent('logs.system')->url('panel_logs')
-			->label('', 'Panel Errors')->permissions(['panel_logs'])->order(10));
+			->label('', 'Erros do Painel')->permissions(['panel_logs'])->order(10));
 		NavbarRegistry::add((new NavbarItem('logs.system.syslog'))
 			->parent('logs.system')->url('mysql_syslog')
-			->label('', 'System Logs')->permissions(['panel_logs'])->order(20));
+			->label('', 'Logs do Sistema')->permissions(['panel_logs'])->order(20));
 		NavbarRegistry::add((new NavbarItem('logs.system.login'))
 			->parent('logs.system')->url('login_logs')
-			->label('', 'Login Logs')->permissions(['login_logs'])->order(30));
+			->label('', 'Logs de Login')->permissions(['login_logs'])->order(30));
 		NavbarRegistry::add((new NavbarItem('logs.system.admin'))
 			->parent('logs.system')->url('admin_actions')
-			->label('', 'Admin Actions')->permissions(['admin_audit'])->order(35));
+			->label('', 'Ações de Administrador')->permissions(['admin_audit'])->order(35));
 		NavbarRegistry::add((new NavbarItem('logs.system.queue'))
 			->parent('logs.system')->url('queue')
-			->label('', 'Encoding Queue')->permissions(['streams', 'episodes', 'series'])->order(40));
+			->label('', 'Fila de Codificação')->permissions(['streams', 'episodes', 'series'])->order(40));
 
 		// Users
 		NavbarRegistry::add((new NavbarItem('logs.users'))
@@ -476,7 +476,7 @@ class CoreNavbarProvider implements NavbarProviderInterface {
 			->label('mag_event_logs')->permissions(['manage_events'])->order(30));
 		NavbarRegistry::add((new NavbarItem('logs.users.vod_theft'))
 			->parent('logs.users')->url('theft_detection')
-			->label('', 'VOD Theft Detection')->permissions(['movies'])->order(40));
+			->label('', 'Detecção de Furto de VOD')->permissions(['movies'])->order(40));
 	}
 
 	// ── Management ────────────────────────────────────────────────
@@ -518,7 +518,7 @@ class CoreNavbarProvider implements NavbarProviderInterface {
 		// Access codes
 		NavbarRegistry::add((new NavbarItem('management.access_codes'))
 			->url('#')->icon('fas fa-key')
-			->label('', 'Access Codes')->permissions(['add_code'])->order(610));
+			->label('', 'Códigos de Acesso')->permissions(['add_code'])->order(610));
 		NavbarRegistry::add((new NavbarItem('management.access_codes.add'))
 			->parent('management.access_codes')->url('code')
 			->label('add_access_codes')->permissions(['add_code'])->order(10));
@@ -529,7 +529,7 @@ class CoreNavbarProvider implements NavbarProviderInterface {
 		// Security
 		NavbarRegistry::add((new NavbarItem('management.security'))
 			->url('#')->icon('fas fa-shield-alt')
-			->label('', 'Security')->permissions(['block_asns', 'block_ips', 'block_isps', 'block_uas', 'add_hmac', 'rtmp', 'manage_mag'])->order(620));
+			->label('', 'Segurança')->permissions(['block_asns', 'block_ips', 'block_isps', 'block_uas', 'add_hmac', 'rtmp', 'manage_mag'])->order(620));
 		NavbarRegistry::add((new NavbarItem('management.security.asns'))
 			->parent('management.security')->url('asns')
 			->label('blocked_asns')->permissions(['block_asns'])->order(10));
@@ -569,7 +569,7 @@ class CoreNavbarProvider implements NavbarProviderInterface {
 			->label('quick_tools')->permissions(['quick_tools'])->order(40));
 		NavbarRegistry::add((new NavbarItem('management.tools.rtmp_monitor'))
 			->parent('management.tools')->url('rtmp_monitor')
-			->label('', 'RTMP Monitor')->permissions(['rtmp'])->order(50));
+			->label('', 'Monitor RTMP')->permissions(['rtmp'])->order(50));
 		NavbarRegistry::add((new NavbarItem('management.tools.stream_tools'))
 			->parent('management.tools')->url('stream_tools')
 			->label('stream_tools')->permissions(['stream_tools'])->order(60));
@@ -638,7 +638,7 @@ class CoreNavbarProvider implements NavbarProviderInterface {
 
 		NavbarRegistry::add((new NavbarItem('profile.modules'))
 			->parent('profile')->url('modules')
-			->label('', 'Modules')->permissions(['settings'])->order(50));
+			->label('', 'Módulos')->permissions(['settings'])->order(50));
 
 		// Reserved slot 100–980 for module-provided profile links.
 

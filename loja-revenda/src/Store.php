@@ -73,7 +73,9 @@ class Store
         $pdo = Db::get();
         $pdo->beginTransaction();
         try {
-            $row = Db::one('SELECT balance FROM loja_resellers WHERE id = ? FOR UPDATE', [$resellerId]);
+            // FOR UPDATE é exclusivo do MySQL; no SQLite o BEGIN IMMEDIATE já serializa
+            $forUpdate = Db::driver() === 'mysql' ? ' FOR UPDATE' : '';
+            $row = Db::one("SELECT balance FROM loja_resellers WHERE id = ?{$forUpdate}", [$resellerId]);
             if ($row === null || (float) $row['balance'] < $amount) {
                 $pdo->rollBack();
                 return false;
@@ -161,8 +163,8 @@ class Store
 
         if ($res['ok']) {
             Db::run(
-                "UPDATE loja_orders SET status = 'fulfilled', panel_line_id = ?, panel_result = ?, fulfilled_at = NOW(), username = ?, password = ? WHERE id = ?",
-                [$res['line_id'], $resultJson, $res['username'], $res['password'], $orderId]
+                "UPDATE loja_orders SET status = 'fulfilled', panel_line_id = ?, panel_result = ?, fulfilled_at = ?, username = ?, password = ? WHERE id = ?",
+                [$res['line_id'], $resultJson, date('Y-m-d H:i:s'), $res['username'], $res['password'], $orderId]
             );
             return [true, 'Pedido #' . $orderId . ' cumprido com sucesso no painel.'];
         }

@@ -20,8 +20,8 @@ $serverName = SettingsManager::get('server_name') ?: 'XC_VM';
             </div>
             <div>
               <div class="d-flex align-items-center gap-2 flex-wrap">
-                <h4 class="mb-0 fw-bold text-heading">My Starred & Favorites Vault</h4>
-                <span class="badge bg-primary rounded-pill px-3 py-1" id="fav-header-badge">0 Items</span>
+                <h4 class="mb-0 fw-bold text-heading">Meu Repositório de Favoritos</h4>
+                <span class="badge bg-primary rounded-pill px-3 py-1" id="fav-header-badge">0 Itens</span>
               </div>
               <p class="text-body-secondary mb-0 mt-1">
                 Your personalized collection of bookmarked Live Channels, Movies, TV Series, and Radio Stations.
@@ -31,7 +31,7 @@ $serverName = SettingsManager::get('server_name') ?: 'XC_VM';
 
           <div class="d-flex align-items-center gap-2 flex-shrink-0">
             <button type="button" class="btn btn-outline-danger btn-sm" id="btn-clear-all-favs" style="display: none;">
-              <i class="icon-base bx bx-trash me-1"></i> Clear All Favorites
+              <i class="icon-base bx bx-trash me-1"></i> Limpar Todos os Favoritos
             </button>
           </div>
         </div>
@@ -47,31 +47,31 @@ $serverName = SettingsManager::get('server_name') ?: 'XC_VM';
       <ul class="nav nav-pills flex-column flex-sm-row gap-sm-0 gap-2" role="tablist" id="favorites-nav-tabs">
         <li class="nav-item" role="presentation">
           <button type="button" class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-fav-all" role="tab">
-            <i class="icon-base bx bx-grid-alt icon-sm me-1"></i> All Favorites
+            <i class="icon-base bx bx-grid-alt icon-sm me-1"></i> Todos os Favoritos
             <span class="badge bg-primary ms-1" id="fav-count-all">0</span>
           </button>
         </li>
         <li class="nav-item" role="presentation">
           <button type="button" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-fav-live" role="tab">
-            <i class="icon-base bx bx-broadcast icon-sm me-1 text-primary"></i> Live TV
+            <i class="icon-base bx bx-broadcast icon-sm me-1 text-primary"></i> TV ao Vivo
             <span class="badge bg-label-primary ms-1" id="fav-count-live">0</span>
           </button>
         </li>
         <li class="nav-item" role="presentation">
           <button type="button" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-fav-movies" role="tab">
-            <i class="icon-base bx bx-film icon-sm me-1 text-success"></i> Movies
+            <i class="icon-base bx bx-film icon-sm me-1 text-success"></i> Filmes
             <span class="badge bg-label-success ms-1" id="fav-count-movies">0</span>
           </button>
         </li>
         <li class="nav-item" role="presentation">
           <button type="button" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-fav-series" role="tab">
-            <i class="icon-base bx bx-movie-play icon-sm me-1 text-warning"></i> TV Series
+            <i class="icon-base bx bx-movie-play icon-sm me-1 text-warning"></i> Séries de TV
             <span class="badge bg-label-warning ms-1" id="fav-count-series">0</span>
           </button>
         </li>
         <li class="nav-item" role="presentation">
           <button type="button" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-fav-radio" role="tab">
-            <i class="icon-base bx bx-radio icon-sm me-1 text-info"></i> Radio
+            <i class="icon-base bx bx-radio icon-sm me-1 text-info"></i> Rádio
             <span class="badge bg-label-info ms-1" id="fav-count-radio">0</span>
           </button>
         </li>
@@ -86,9 +86,9 @@ $serverName = SettingsManager::get('server_name') ?: 'XC_VM';
   <!-- Loading Placeholder -->
   <div class="text-center py-6" id="fav-loading-state">
     <div class="spinner-border text-primary mb-3" role="status">
-      <span class="visually-hidden">Loading Favorites...</span>
+      <span class="visually-hidden">Carregando favoritos...</span>
     </div>
-    <h6 class="text-body-secondary">Synchronizing your saved favorites...</h6>
+    <h6 class="text-body-secondary">Sincronizando seus favoritos salvos...</h6>
   </div>
 
   <!-- Tab 1: All Favorites -->

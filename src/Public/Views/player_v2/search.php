@@ -20,15 +20,15 @@ $serverName = SettingsManager::get('server_name') ?: 'XC_VM';
                 <i class="icon-base bx bx-search-alt fs-2 text-primary"></i>
               </div>
               <div>
-                <h4 class="mb-0 fw-bold text-heading">Global Search Engine</h4>
-                <p class="text-body-secondary mb-0">Search across Live TV, Movies, TV Series, Episodes & Radio</p>
+                <h4 class="mb-0 fw-bold text-heading">Mecanismo de Busca Global</h4>
+                <p class="text-body-secondary mb-0">Buscar em TV ao Vivo, Filmes, Séries, Episódios & Rádio</p>
               </div>
             </div>
             <?php if (!empty($query)): ?>
               <div class="d-flex align-items-center gap-2 mt-3 flex-wrap">
-                <span class="text-body-secondary">Showing results for:</span>
+                <span class="text-body-secondary">Resultados para:</span>
                 <span class="badge bg-label-primary fs-6 px-3 py-1 fw-bold">"<?= htmlspecialchars($query) ?>"</span>
-                <span class="badge bg-primary rounded-pill px-3 py-1"><?= number_format($total) ?> Total Matches</span>
+                <span class="badge bg-primary rounded-pill px-3 py-1"><?= number_format($total) ?> Correspondências no total</span>
               </div>
             <?php endif; ?>
           </div>
@@ -41,11 +41,11 @@ $serverName = SettingsManager::get('server_name') ?: 'XC_VM';
                   type="text"
                   name="q"
                   class="form-control"
-                  placeholder="Search anything (e.g. Breaking, News, Action...)"
+                  placeholder="Buscar qualquer coisa (ex: Breaking, News, Action...)"
                   value="<?= htmlspecialchars($query) ?>"
                   autofocus
                   required />
-                <button class="btn btn-primary" type="submit">Search</button>
+                <button class="btn btn-primary" type="submit">Buscar</button>
               </div>
             </form>
           </div>
@@ -62,7 +62,7 @@ $serverName = SettingsManager::get('server_name') ?: 'XC_VM';
       <div class="avatar avatar-xl bg-label-primary rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center">
         <i class="icon-base bx bx-search-alt fs-1 text-primary"></i>
       </div>
-      <h5 class="fw-bold mb-2">Search the Entire Catalog</h5>
+      <h5 class="fw-bold mb-2">Buscar todo o catálogo</h5>
       <p class="text-body-secondary max-w-500 mx-auto mb-4">
         Type a keyword in the box above to find live channels, movies, entire TV series, individual episodes, or radio stations instantly.
       </p>
@@ -75,12 +75,12 @@ $serverName = SettingsManager::get('server_name') ?: 'XC_VM';
       <div class="avatar avatar-xl bg-label-secondary rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center">
         <i class="icon-base bx bx-ghost fs-1 text-secondary"></i>
       </div>
-      <h5 class="fw-bold mb-2">No Matches Found</h5>
+      <h5 class="fw-bold mb-2">Nenhuma correspondência encontrada</h5>
       <p class="text-body-secondary max-w-500 mx-auto mb-4">
         No channels, movies, series, episodes, or radio stations matched your query <strong>"<?= htmlspecialchars($query) ?>"</strong>.
       </p>
       <a href="<?= $baseUrl ?>index" class="btn btn-outline-primary">
-        <i class="icon-base bx bx-home-alt me-1"></i> Return to Dashboard
+        <i class="icon-base bx bx-home-alt me-1"></i> Voltar ao painel
       </a>
     </div>
   </div>
@@ -93,14 +93,14 @@ $serverName = SettingsManager::get('server_name') ?: 'XC_VM';
         <ul class="nav nav-pills flex-column flex-sm-row gap-sm-0 gap-2 search-type-tabs" role="tablist">
           <li class="nav-item" role="presentation">
             <button type="button" class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-search-all" role="tab">
-              <i class="icon-base bx bx-grid-alt icon-sm me-1"></i> All Results
+              <i class="icon-base bx bx-grid-alt icon-sm me-1"></i> Todos os resultados
               <span class="badge bg-primary ms-1"><?= $total ?></span>
             </button>
           </li>
           <?php if ($counts['live'] > 0): ?>
             <li class="nav-item" role="presentation">
               <button type="button" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-search-live" role="tab">
-                <i class="icon-base bx bx-broadcast icon-sm me-1 text-primary"></i> Live TV
+                <i class="icon-base bx bx-broadcast icon-sm me-1 text-primary"></i> TV ao Vivo
                 <span class="badge bg-label-primary ms-1"><?= $counts['live'] ?></span>
               </button>
             </li>
@@ -108,7 +108,7 @@ $serverName = SettingsManager::get('server_name') ?: 'XC_VM';
           <?php if ($counts['movies'] > 0): ?>
             <li class="nav-item" role="presentation">
               <button type="button" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-search-movies" role="tab">
-                <i class="icon-base bx bx-film icon-sm me-1 text-success"></i> Movies
+                <i class="icon-base bx bx-film icon-sm me-1 text-success"></i> Filmes
                 <span class="badge bg-label-success ms-1"><?= $counts['movies'] ?></span>
               </button>
             </li>
@@ -116,7 +116,7 @@ $serverName = SettingsManager::get('server_name') ?: 'XC_VM';
           <?php if ($counts['series'] > 0): ?>
             <li class="nav-item" role="presentation">
               <button type="button" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-search-series" role="tab">
-                <i class="icon-base bx bx-movie-play icon-sm me-1 text-warning"></i> TV Series
+                <i class="icon-base bx bx-movie-play icon-sm me-1 text-warning"></i> Séries de TV
                 <span class="badge bg-label-warning ms-1"><?= $counts['series'] ?></span>
               </button>
             </li>
@@ -124,7 +124,7 @@ $serverName = SettingsManager::get('server_name') ?: 'XC_VM';
           <?php if ($counts['episodes'] > 0): ?>
             <li class="nav-item" role="presentation">
               <button type="button" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-search-episodes" role="tab">
-                <i class="icon-base bx bx-play-circle icon-sm me-1 text-danger"></i> Episodes
+                <i class="icon-base bx bx-play-circle icon-sm me-1 text-danger"></i> Episódios
                 <span class="badge bg-label-danger ms-1"><?= $counts['episodes'] ?></span>
               </button>
             </li>
@@ -132,7 +132,7 @@ $serverName = SettingsManager::get('server_name') ?: 'XC_VM';
           <?php if ($counts['radio'] > 0): ?>
             <li class="nav-item" role="presentation">
               <button type="button" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-search-radio" role="tab">
-                <i class="icon-base bx bx-radio icon-sm me-1 text-info"></i> Radio
+                <i class="icon-base bx bx-radio icon-sm me-1 text-info"></i> Rádio
                 <span class="badge bg-label-info ms-1"><?= $counts['radio'] ?></span>
               </button>
             </li>
@@ -155,10 +155,10 @@ $serverName = SettingsManager::get('server_name') ?: 'XC_VM';
         <div class="mb-6">
           <div class="d-flex align-items-center justify-content-between mb-3 border-bottom pb-2">
             <h5 class="mb-0 fw-bold d-flex align-items-center gap-2">
-              <i class="icon-base bx bx-broadcast text-primary"></i> Live TV Channels
+              <i class="icon-base bx bx-broadcast text-primary"></i> Canais de TV ao Vivo
               <span class="badge bg-label-primary rounded-pill"><?= count($results['live']) ?></span>
             </h5>
-            <a href="<?= $baseUrl ?>live" class="btn btn-sm btn-link text-decoration-none">Go to Live Grid &rarr;</a>
+            <a href="<?= $baseUrl ?>live" class="btn btn-sm btn-link text-decoration-none">Ir para grade ao vivo &rarr;</a>
           </div>
           <div class="row g-3">
             <?php foreach ($results['live'] as $item): ?>
@@ -180,7 +180,7 @@ $serverName = SettingsManager::get('server_name') ?: 'XC_VM';
                       </h6>
                       <small class="badge bg-label-secondary text-truncate d-inline-block max-w-150"><?= htmlspecialchars($item['category']) ?></small>
                     </div>
-                    <a href="<?= $baseUrl ?><?= $item['play_url'] ?>" class="btn btn-sm btn-icon btn-primary flex-shrink-0" title="Watch Live">
+                    <a href="<?= $baseUrl ?><?= $item['play_url'] ?>" class="btn btn-sm btn-icon btn-primary flex-shrink-0" title="Assistir ao Vivo">
                       <i class="icon-base bx bx-play"></i>
                     </a>
                   </div>
@@ -196,10 +196,10 @@ $serverName = SettingsManager::get('server_name') ?: 'XC_VM';
         <div class="mb-6">
           <div class="d-flex align-items-center justify-content-between mb-3 border-bottom pb-2">
             <h5 class="mb-0 fw-bold d-flex align-items-center gap-2">
-              <i class="icon-base bx bx-film text-success"></i> Feature Films & Movies
+              <i class="icon-base bx bx-film text-success"></i> Filmes & Filmes em Destaque
               <span class="badge bg-label-success rounded-pill"><?= count($results['movies']) ?></span>
             </h5>
-            <a href="<?= $baseUrl ?>movies" class="btn btn-sm btn-link text-decoration-none">Go to Movies &rarr;</a>
+            <a href="<?= $baseUrl ?>movies" class="btn btn-sm btn-link text-decoration-none">Ir para Filmes &rarr;</a>
           </div>
           <div class="row g-3">
             <?php foreach ($results['movies'] as $item): ?>
@@ -231,9 +231,9 @@ $serverName = SettingsManager::get('server_name') ?: 'XC_VM';
                     </div>
                     <div class="d-flex gap-2 mt-2">
                       <a href="<?= $baseUrl ?><?= $item['play_url'] ?>" class="btn btn-sm btn-primary w-100">
-                        <i class="icon-base bx bx-play me-1"></i> Watch
+                        <i class="icon-base bx bx-play me-1"></i> Assistir
                       </a>
-                      <a href="<?= $baseUrl ?><?= $item['details_url'] ?>" class="btn btn-sm btn-icon btn-outline-secondary" title="Details">
+                      <a href="<?= $baseUrl ?><?= $item['details_url'] ?>" class="btn btn-sm btn-icon btn-outline-secondary" title="Detalhes">
                         <i class="icon-base bx bx-info-circle"></i>
                       </a>
                     </div>
@@ -250,10 +250,10 @@ $serverName = SettingsManager::get('server_name') ?: 'XC_VM';
         <div class="mb-6">
           <div class="d-flex align-items-center justify-content-between mb-3 border-bottom pb-2">
             <h5 class="mb-0 fw-bold d-flex align-items-center gap-2">
-              <i class="icon-base bx bx-movie-play text-warning"></i> TV Series & Shows
+              <i class="icon-base bx bx-movie-play text-warning"></i> Séries & Programas de TV
               <span class="badge bg-label-warning rounded-pill"><?= count($results['series']) ?></span>
             </h5>
-            <a href="<?= $baseUrl ?>series" class="btn btn-sm btn-link text-decoration-none">Go to TV Series &rarr;</a>
+            <a href="<?= $baseUrl ?>series" class="btn btn-sm btn-link text-decoration-none">Ir para Séries &rarr;</a>
           </div>
           <div class="row g-3">
             <?php foreach ($results['series'] as $item): ?>
@@ -284,7 +284,7 @@ $serverName = SettingsManager::get('server_name') ?: 'XC_VM';
                       <small class="text-body-secondary d-block mb-2 text-truncate"><?= htmlspecialchars($item['genre']) ?></small>
                     </div>
                     <a href="<?= $baseUrl ?><?= $item['details_url'] ?>" class="btn btn-sm btn-outline-primary w-100 mt-2">
-                      <i class="icon-base bx bx-show me-1"></i> View Series
+                      <i class="icon-base bx bx-show me-1"></i> Ver Série
                     </a>
                   </div>
                 </div>
@@ -299,7 +299,7 @@ $serverName = SettingsManager::get('server_name') ?: 'XC_VM';
         <div class="mb-6">
           <div class="d-flex align-items-center justify-content-between mb-3 border-bottom pb-2">
             <h5 class="mb-0 fw-bold d-flex align-items-center gap-2">
-              <i class="icon-base bx bx-play-circle text-danger"></i> Specific TV Episodes
+              <i class="icon-base bx bx-play-circle text-danger"></i> Episódios Específicos de TV
               <span class="badge bg-label-danger rounded-pill"><?= count($results['episodes']) ?></span>
             </h5>
           </div>
@@ -338,9 +338,9 @@ $serverName = SettingsManager::get('server_name') ?: 'XC_VM';
                     </div>
                     <div class="d-flex gap-2 mt-2">
                       <a href="<?= $baseUrl ?><?= $item['play_url'] ?>" class="btn btn-sm btn-primary w-100">
-                        <i class="icon-base bx bx-play me-1"></i> Play Episode
+                        <i class="icon-base bx bx-play me-1"></i> Assistir Episódio
                       </a>
-                      <a href="<?= $baseUrl ?><?= $item['series_url'] ?>" class="btn btn-sm btn-icon btn-outline-secondary" title="View Series Page">
+                      <a href="<?= $baseUrl ?><?= $item['series_url'] ?>" class="btn btn-sm btn-icon btn-outline-secondary" title="Ver página da série">
                         <i class="icon-base bx bx-layer"></i>
                       </a>
                     </div>
@@ -357,10 +357,10 @@ $serverName = SettingsManager::get('server_name') ?: 'XC_VM';
         <div class="mb-6">
           <div class="d-flex align-items-center justify-content-between mb-3 border-bottom pb-2">
             <h5 class="mb-0 fw-bold d-flex align-items-center gap-2">
-              <i class="icon-base bx bx-radio text-info"></i> Radio Stations & FM
+              <i class="icon-base bx bx-radio text-info"></i> Estações de Rádio & FM
               <span class="badge bg-label-info rounded-pill"><?= count($results['radio']) ?></span>
             </h5>
-            <a href="<?= $baseUrl ?>radio" class="btn btn-sm btn-link text-decoration-none">Go to Radio Studio &rarr;</a>
+            <a href="<?= $baseUrl ?>radio" class="btn btn-sm btn-link text-decoration-none">Ir para Estúdio de Rádio &rarr;</a>
           </div>
           <div class="row g-3">
             <?php foreach ($results['radio'] as $item): ?>
@@ -380,7 +380,7 @@ $serverName = SettingsManager::get('server_name') ?: 'XC_VM';
                       </h6>
                       <span class="badge bg-label-secondary small"><?= htmlspecialchars($item['category']) ?></span>
                     </div>
-                    <a href="<?= $baseUrl ?><?= $item['play_url'] ?>" class="btn btn-sm btn-icon btn-primary flex-shrink-0" title="Tune In">
+                    <a href="<?= $baseUrl ?><?= $item['play_url'] ?>" class="btn btn-sm btn-icon btn-primary flex-shrink-0" title="Sintonizar">
                       <i class="icon-base bx bx-play"></i>
                     </a>
                   </div>
@@ -417,7 +417,7 @@ $serverName = SettingsManager::get('server_name') ?: 'XC_VM';
                   </h6>
                   <small class="badge bg-label-secondary text-truncate d-inline-block max-w-150"><?= htmlspecialchars($item['category']) ?></small>
                 </div>
-                <a href="<?= $baseUrl ?><?= $item['play_url'] ?>" class="btn btn-sm btn-icon btn-primary flex-shrink-0" title="Watch Live">
+                <a href="<?= $baseUrl ?><?= $item['play_url'] ?>" class="btn btn-sm btn-icon btn-primary flex-shrink-0" title="Assistir ao Vivo">
                   <i class="icon-base bx bx-play"></i>
                 </a>
               </div>
@@ -461,9 +461,9 @@ $serverName = SettingsManager::get('server_name') ?: 'XC_VM';
                 </div>
                 <div class="d-flex gap-2 mt-2">
                   <a href="<?= $baseUrl ?><?= $item['play_url'] ?>" class="btn btn-sm btn-primary w-100">
-                    <i class="icon-base bx bx-play me-1"></i> Watch
+                    <i class="icon-base bx bx-play me-1"></i> Assistir
                   </a>
-                  <a href="<?= $baseUrl ?><?= $item['details_url'] ?>" class="btn btn-sm btn-icon btn-outline-secondary" title="Details">
+                  <a href="<?= $baseUrl ?><?= $item['details_url'] ?>" class="btn btn-sm btn-icon btn-outline-secondary" title="Detalhes">
                     <i class="icon-base bx bx-info-circle"></i>
                   </a>
                 </div>
@@ -507,7 +507,7 @@ $serverName = SettingsManager::get('server_name') ?: 'XC_VM';
                   <small class="text-body-secondary d-block mb-2 text-truncate"><?= htmlspecialchars($item['genre']) ?></small>
                 </div>
                 <a href="<?= $baseUrl ?><?= $item['details_url'] ?>" class="btn btn-sm btn-outline-primary w-100 mt-2">
-                  <i class="icon-base bx bx-show me-1"></i> View Series
+                  <i class="icon-base bx bx-show me-1"></i> Ver Série
                 </a>
               </div>
             </div>
@@ -555,9 +555,9 @@ $serverName = SettingsManager::get('server_name') ?: 'XC_VM';
                 </div>
                 <div class="d-flex gap-2 mt-2">
                   <a href="<?= $baseUrl ?><?= $item['play_url'] ?>" class="btn btn-sm btn-primary w-100">
-                    <i class="icon-base bx bx-play me-1"></i> Play Episode
+                    <i class="icon-base bx bx-play me-1"></i> Assistir Episódio
                   </a>
-                  <a href="<?= $baseUrl ?><?= $item['series_url'] ?>" class="btn btn-sm btn-icon btn-outline-secondary" title="View Series Page">
+                  <a href="<?= $baseUrl ?><?= $item['series_url'] ?>" class="btn btn-sm btn-icon btn-outline-secondary" title="Ver página da série">
                     <i class="icon-base bx bx-layer"></i>
                   </a>
                 </div>
@@ -590,7 +590,7 @@ $serverName = SettingsManager::get('server_name') ?: 'XC_VM';
                   </h6>
                   <span class="badge bg-label-secondary small"><?= htmlspecialchars($item['category']) ?></span>
                 </div>
-                <a href="<?= $baseUrl ?><?= $item['play_url'] ?>" class="btn btn-sm btn-icon btn-primary flex-shrink-0" title="Tune In">
+                <a href="<?= $baseUrl ?><?= $item['play_url'] ?>" class="btn btn-sm btn-icon btn-primary flex-shrink-0" title="Sintonizar">
                   <i class="icon-base bx bx-play"></i>
                 </a>
               </div>

@@ -22,7 +22,7 @@ $assetsPath = $baseUrl . 'assets/';
       name="viewport"
       content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
 
-    <title>Sign In - <?= htmlspecialchars($serverName) ?> Web Player</title>
+    <title>Entrar - <?= htmlspecialchars($serverName) ?> Web Player</title>
 
     <!-- Immediate Theme Application -->
     <script>
@@ -82,7 +82,7 @@ $assetsPath = $baseUrl . 'assets/';
               <a href="<?= $baseUrl ?>login" class="d-flex align-items-center gap-3 text-decoration-none">
                 <img class="login-brand-logo" src="/assets/admin/img/logo-topbar.png" alt="<?= htmlspecialchars($serverName) ?>" />
                 <div class="d-flex flex-column">
-                  <small class="text-body-secondary">Web Player</small>
+                  <small class="text-body-secondary">Player Web</small>
                 </div>
               </a>
 
@@ -94,28 +94,28 @@ $assetsPath = $baseUrl . 'assets/';
                   id="nav-theme"
                   data-bs-toggle="dropdown"
                   aria-expanded="false"
-                  title="Toggle Theme">
+                  title="Alternar Tema">
                   <i class="icon-base bx bx-moon icon-md theme-icon-active text-heading"></i>
-                  <span class="d-none ms-2" id="nav-theme-text">Toggle theme</span>
+                  <span class="d-none ms-2" id="nav-theme-text">Alternar tema</span>
                 </button>
                 <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 py-2" aria-labelledby="nav-theme">
-                  <li class="dropdown-header text-uppercase text-xs fw-semibold px-4 pt-1 pb-2">Theme</li>
+                  <li class="dropdown-header text-uppercase text-xs fw-semibold px-4 pt-1 pb-2">Tema</li>
                   <li>
                     <button type="button" class="dropdown-item d-flex align-items-center py-2 px-4" data-bs-theme-value="light">
                       <i class="icon-base bx bx-sun icon-md me-3 text-warning"></i>
-                      <span>Light</span>
+                      <span>Claro</span>
                     </button>
                   </li>
                   <li>
                     <button type="button" class="dropdown-item d-flex align-items-center py-2 px-4" data-bs-theme-value="dark">
                       <i class="icon-base bx bx-moon icon-md me-3 text-primary"></i>
-                      <span>Dark</span>
+                      <span>Escuro</span>
                     </button>
                   </li>
                   <li>
                     <button type="button" class="dropdown-item d-flex align-items-center py-2 px-4" data-bs-theme-value="system">
                       <i class="icon-base bx bx-desktop icon-md me-3 text-info"></i>
-                      <span>System</span>
+                      <span>Sistema</span>
                     </button>
                   </li>
                 </ul>
@@ -124,8 +124,8 @@ $assetsPath = $baseUrl . 'assets/';
 
             <!-- Header Title -->
             <div class="mb-4">
-              <h3 class="fw-bold mb-1 text-heading">Welcome Back <i class="icon-base bx bx-happy text-warning" aria-hidden="true"></i></h3>
-              <p class="text-body-secondary mb-0">Select your preferred login method to continue</p>
+              <h3 class="fw-bold mb-1 text-heading">Bem-vindo de volta <i class="icon-base bx bx-happy text-warning" aria-hidden="true"></i></h3>
+              <p class="text-body-secondary mb-0">Selecione seu método de login preferido para continuar</p>
             </div>
 
             <!-- Dynamic Alert Container for Errors and Notifications -->
@@ -134,7 +134,7 @@ $assetsPath = $baseUrl . 'assets/';
                 <div class="alert alert-danger alert-dismissible d-flex align-items-center gap-2 mb-4" role="alert">
                   <i class="icon-base bx bx-error-circle fs-4 flex-shrink-0"></i>
                   <div class="flex-grow-1"><?= htmlspecialchars($_ERROR_MSG) ?></div>
-                  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
                 </div>
               <?php endif; ?>
             </div>
@@ -150,7 +150,7 @@ $assetsPath = $baseUrl . 'assets/';
                   data-bs-target="#tab-account"
                   aria-controls="tab-account"
                   aria-selected="true">
-                  <i class="icon-base bx bx-user icon-sm me-2"></i> Account
+                  <i class="icon-base bx bx-user icon-sm me-2"></i> Conta
                 </button>
               </li>
               <li class="nav-item" role="presentation">
@@ -162,7 +162,7 @@ $assetsPath = $baseUrl . 'assets/';
                   data-bs-target="#tab-code"
                   aria-controls="tab-code"
                   aria-selected="false">
-                  <i class="icon-base bx bx-key icon-sm me-2"></i> Active Code
+                  <i class="icon-base bx bx-key icon-sm me-2"></i> Código Ativo
                 </button>
               </li>
               <li class="nav-item" role="presentation">
@@ -186,7 +186,7 @@ $assetsPath = $baseUrl . 'assets/';
                   data-bs-target="#tab-playlist"
                   aria-controls="tab-playlist"
                   aria-selected="false">
-                  <i class="icon-base bx bx-link-alt icon-sm me-1"></i> Playlist URL
+                  <i class="icon-base bx bx-link-alt icon-sm me-1"></i> URL da Playlist
                 </button>
               </li>
               <li class="nav-item" role="presentation">
@@ -198,7 +198,7 @@ $assetsPath = $baseUrl . 'assets/';
                   data-bs-target="#tab-saved"
                   aria-controls="tab-saved"
                   aria-selected="false">
-                  <i class="icon-base bx bx-group icon-sm me-1"></i> Saved <span class="badge bg-label-secondary ms-1" id="saved-count-badge">0</span>
+                  <i class="icon-base bx bx-group icon-sm me-1"></i> Salvo <span class="badge bg-label-secondary ms-1" id="saved-count-badge">0</span>
                 </button>
               </li>
             </ul>
@@ -212,7 +212,7 @@ $assetsPath = $baseUrl . 'assets/';
               <div class="tab-pane fade show active" id="tab-account" role="tabpanel">
                 <form id="formAuthentication" action="<?= $baseUrl ?>login" method="POST" novalidate>
                   <div class="mb-4">
-                    <label for="username" class="form-label fw-semibold">Subscriber Username</label>
+                    <label for="username" class="form-label fw-semibold">Nome de Usuário</label>
                     <div class="input-group">
                       <span class="input-group-text"><i class="icon-base bx bx-user"></i></span>
                       <input
@@ -220,7 +220,7 @@ $assetsPath = $baseUrl . 'assets/';
                         class="form-control"
                         id="username"
                         name="username"
-                        placeholder="Enter your subscriber username"
+                        placeholder="Digite seu nome de usuário assinante"
                         autocomplete="username"
                         required
                         autofocus />
@@ -229,7 +229,7 @@ $assetsPath = $baseUrl . 'assets/';
 
                   <div class="mb-4 form-password-toggle">
                     <div class="d-flex justify-content-between align-items-center">
-                      <label class="form-label fw-semibold" for="password">Password</label>
+                      <label class="form-label fw-semibold" for="password">Senha</label>
                     </div>
                     <div class="input-group input-group-merge">
                       <span class="input-group-text"><i class="icon-base bx bx-lock-alt"></i></span>
@@ -257,7 +257,7 @@ $assetsPath = $baseUrl . 'assets/';
 
                   <div class="mb-3">
                     <button class="btn btn-primary d-flex align-items-center justify-content-center gap-2 w-100 py-2 fw-semibold shadow-sm" type="submit" id="btn-submit-account">
-                      <i class="icon-base bx bx-log-in"></i> Sign In to Account
+                      <i class="icon-base bx bx-log-in"></i> Entrar na Conta
                     </button>
                   </div>
                 </form>
@@ -269,7 +269,7 @@ $assetsPath = $baseUrl . 'assets/';
               <div class="tab-pane fade" id="tab-code" role="tabpanel">
                 <form id="formActivationCode" novalidate>
                   <div class="mb-4">
-                    <label for="activation_code" class="form-label fw-semibold">Smart Activation Code</label>
+                    <label for="activation_code" class="form-label fw-semibold">Código de Ativação Inteligente</label>
                     <div class="input-group">
                       <span class="input-group-text"><i class="icon-base bx bx-key"></i></span>
                       <input
@@ -277,12 +277,12 @@ $assetsPath = $baseUrl . 'assets/';
                         class="form-control code-input-formatted fs-5"
                         id="activation_code"
                         name="activation_code"
-                        placeholder="ENTER CODE"
+                        placeholder="DIGITAR CÓDIGO"
                         maxlength="32"
                         autocomplete="off"
                         required />
-                      <button class="btn btn-outline-secondary" type="button" id="btn-paste-code" title="Paste from clipboard">
-                        <i class="icon-base bx bx-paste me-1"></i> Paste
+                      <button class="btn btn-outline-secondary" type="button" id="btn-paste-code" title="Colar da área de transferência">
+                        <i class="icon-base bx bx-paste me-1"></i> Colar
                       </button>
                     </div>
                     <div class="form-text small mt-2 text-body-secondary d-flex align-items-start gap-1">
@@ -309,7 +309,7 @@ $assetsPath = $baseUrl . 'assets/';
 
                   <div class="mb-3">
                     <button class="btn btn-primary d-flex align-items-center justify-content-center gap-2 w-100 py-2 fw-semibold shadow-sm" type="submit" id="btn-submit-code">
-                      <i class="icon-base bx bx-bolt-circle"></i> Activate & Launch Stream
+                      <i class="icon-base bx bx-bolt-circle"></i> Ativar & Iniciar Transmissão
                     </button>
                   </div>
                 </form>
@@ -321,7 +321,7 @@ $assetsPath = $baseUrl . 'assets/';
               <div class="tab-pane fade" id="tab-xtream" role="tabpanel">
                 <form id="formXtreamServer" novalidate>
                   <div class="mb-3">
-                    <label for="xtream-server" class="form-label fw-semibold">Server Host & Port</label>
+                    <label for="xtream-server" class="form-label fw-semibold">Host e Porta do Servidor</label>
                     <div class="input-group">
                       <span class="input-group-text"><i class="icon-base bx bx-server"></i></span>
                       <input
@@ -334,7 +334,7 @@ $assetsPath = $baseUrl . 'assets/';
                         required />
                     </div>
                     <div class="form-text small text-body-secondary mt-1">
-                      Enter server address with port (e.g. <code>http://domain.com:8080</code> or <code>104.243.37.202:80</code>).
+                      Digite o endereço do servidor com porta (ex: <code>http://domain.com:8080</code> or <code>104.243.37.202:80</code>).
                     </div>
                   </div>
 
@@ -347,7 +347,7 @@ $assetsPath = $baseUrl . 'assets/';
                         class="form-control"
                         id="xtream-username"
                         name="username"
-                        placeholder="Enter xtream username"
+                        placeholder="Digite o usuário xtream"
                         autocomplete="username"
                         required />
                     </div>
@@ -380,7 +380,7 @@ $assetsPath = $baseUrl . 'assets/';
 
                   <div class="mb-3">
                     <button class="btn btn-primary d-flex align-items-center justify-content-center gap-2 w-100 py-2 fw-semibold shadow-sm" type="submit" id="btn-submit-xtream">
-                      <i class="icon-base bx bx-link-external"></i> Connect & Launch Player
+                      <i class="icon-base bx bx-link-external"></i> Conectar e Iniciar Player
                     </button>
                   </div>
                 </form>
@@ -392,7 +392,7 @@ $assetsPath = $baseUrl . 'assets/';
               <div class="tab-pane fade" id="tab-playlist" role="tabpanel">
                 <form id="formPlaylistUrl" novalidate>
                   <div class="mb-3">
-                    <label for="playlist-url" class="form-label fw-semibold">M3U / Playlist URL</label>
+                    <label for="playlist-url" class="form-label fw-semibold">URL da Playlist M3U</label>
                     <div class="input-group">
                       <span class="input-group-text"><i class="icon-base bx bx-link-alt"></i></span>
                       <input
@@ -403,12 +403,12 @@ $assetsPath = $baseUrl . 'assets/';
                         placeholder="http://domain:port/get.php?username=...&password=..."
                         autocomplete="off"
                         required />
-                      <button class="btn btn-outline-secondary" type="button" id="btn-paste-playlist" title="Paste from clipboard">
-                        <i class="icon-base bx bx-paste me-1"></i> Paste
+                      <button class="btn btn-outline-secondary" type="button" id="btn-paste-playlist" title="Colar da área de transferência">
+                        <i class="icon-base bx bx-paste me-1"></i> Colar
                       </button>
                     </div>
                     <div class="form-text small text-body-secondary mt-1">
-                      Paste your M3U Plus or Xtream playlist URL (e.g. <code>104.243.37.202/player_api.php?username=...&password=...</code>).
+                      Cole sua URL de playlist M3U Plus ou Xtream (por ex. <code>104.243.37.202/player_api.php?username=...&password=...</code>).
                     </div>
                   </div>
 
@@ -416,19 +416,19 @@ $assetsPath = $baseUrl . 'assets/';
                   <div id="playlist-parsed-box" class="alert alert-label-primary p-3 rounded mb-3" style="display: none;">
                     <div class="d-flex align-items-center gap-2 mb-2">
                       <i class="icon-base bx bx-check-circle text-success fs-5"></i>
-                      <strong class="text-heading small">Extracted Credentials</strong>
+                      <strong class="text-heading small">Credenciais Extraídas</strong>
                     </div>
                     <div class="small font-monospace">
                       <div class="d-flex justify-content-between py-1 border-bottom border-primary-subtle">
-                        <span class="text-muted">Server:</span>
+                        <span class="text-muted">Servidor:</span>
                         <span class="fw-semibold text-truncate ms-2" id="parsed-server" style="max-width: 240px;">-</span>
                       </div>
                       <div class="d-flex justify-content-between py-1 border-bottom border-primary-subtle">
-                        <span class="text-muted">Username:</span>
+                        <span class="text-muted">Usuário:</span>
                         <span class="fw-semibold text-truncate ms-2" id="parsed-username">-</span>
                       </div>
                       <div class="d-flex justify-content-between py-1">
-                        <span class="text-muted">Password:</span>
+                        <span class="text-muted">Senha:</span>
                         <span class="fw-semibold text-truncate ms-2" id="parsed-password">&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</span>
                       </div>
                     </div>
@@ -445,7 +445,7 @@ $assetsPath = $baseUrl . 'assets/';
 
                   <div class="mb-3">
                     <button class="btn btn-primary d-flex align-items-center justify-content-center gap-2 w-100 py-2 fw-semibold shadow-sm" type="submit" id="btn-submit-playlist">
-                      <i class="icon-base bx bx-log-in-circle"></i> Parse & Launch Player
+                      <i class="icon-base bx bx-log-in-circle"></i> Analisar e Iniciar Player
                     </button>
                   </div>
                 </form>
@@ -456,9 +456,9 @@ $assetsPath = $baseUrl . 'assets/';
               ══════════════════════════════════════════════════════ -->
               <div class="tab-pane fade" id="tab-saved" role="tabpanel">
                 <div class="d-flex align-items-center justify-content-between mb-3">
-                  <span class="fw-semibold text-heading small">Available Profiles on this Device</span>
+                  <span class="fw-semibold text-heading small">Perfis Disponíveis neste Dispositivo</span>
                   <button type="button" class="btn btn-link btn-sm text-danger p-0 text-decoration-none" id="btn-clear-all-saved" style="display: none;">
-                    <i class="icon-base bx bx-trash me-1"></i> Clear All
+                    <i class="icon-base bx bx-trash me-1"></i> Limpar Tudo
                   </button>
                 </div>
 

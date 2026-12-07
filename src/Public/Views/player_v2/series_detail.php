@@ -36,7 +36,7 @@ $initialSeason = !empty($seasons[0]['season_number']) ? (int)$seasons[0]['season
     <li class="breadcrumb-item">
       <a href="<?= $baseUrl ?>series" class="d-flex align-items-center gap-1 text-secondary">
         <i class="icon-base bx bx-movie-play fs-6"></i>
-        <span>TV Series</span>
+        <span>Séries de TV</span>
       </a>
     </li>
     <li class="breadcrumb-item active text-truncate" aria-current="page">
@@ -89,7 +89,7 @@ $initialSeason = !empty($seasons[0]['season_number']) ? (int)$seasons[0]['season
         <!-- Format & TMDB Badges -->
         <div class="d-flex flex-wrap gap-2 justify-content-center mt-3">
           <span class="badge bg-label-info fw-bold px-3 py-2 text-uppercase">
-            <?= (int)($totalEpisodes ?? 0) ?> Episodes
+            <?= (int)($totalEpisodes ?? 0) ?> Episódios
           </span>
           <?php if ($tmdbId): ?>
             <a
@@ -108,7 +108,7 @@ $initialSeason = !empty($seasons[0]['season_number']) ? (int)$seasons[0]['season
         <!-- Presenting Breadcrumb -->
         <?php if (!empty($categoryNames)): ?>
           <div class="d-flex align-items-center gap-2 mb-2">
-            <span class="badge bg-label-danger text-uppercase fw-bold">Now Presenting</span>
+            <span class="badge bg-label-danger text-uppercase fw-bold">Agora Exibindo</span>
             <i class="icon-base bx bx-chevron-right text-secondary"></i>
             <span class="text-secondary small fw-medium"><?= htmlspecialchars(implode(' &bull; ', $categoryNames)) ?></span>
           </div>
@@ -151,19 +151,19 @@ $initialSeason = !empty($seasons[0]['season_number']) ? (int)$seasons[0]['season
 
           <span class="movie-meta-pill">
             <i class="icon-base bx bx-layer text-primary"></i>
-            <span><?= $seasonsCount ?> Seasons</span>
+            <span><?= $seasonsCount ?> Temporadas</span>
           </span>
 
           <span class="movie-meta-pill">
             <i class="icon-base bx bx-list-ul text-primary"></i>
-            <span><?= (int)($totalEpisodes ?? 0) ?> Episodes</span>
+            <span><?= (int)($totalEpisodes ?? 0) ?> Episódios</span>
           </span>
         </div>
 
         <!-- Synopsis / Plot -->
         <div class="mb-4">
           <h6 class="text-uppercase fw-bold text-secondary tracking-wider small mb-2">
-            <i class="icon-base bx bx-align-left me-1"></i> Synopsis
+            <i class="icon-base bx bx-align-left me-1"></i> Sinopse
           </h6>
           <p class="lead fs-6 text-body lh-base mb-0">
             <?= nl2br(htmlspecialchars($plot)) ?>
@@ -177,7 +177,7 @@ $initialSeason = !empty($seasons[0]['season_number']) ? (int)$seasons[0]['season
               <i class="icon-base bx bx-video fs-4"></i>
             </div>
             <div>
-              <span class="text-uppercase text-secondary fw-bold small d-block">Director</span>
+              <span class="text-uppercase text-secondary fw-bold small d-block">Diretor</span>
               <span class="fw-bold text-heading fs-6"><?= htmlspecialchars($director) ?></span>
             </div>
           </div>
@@ -192,7 +192,7 @@ $initialSeason = !empty($seasons[0]['season_number']) ? (int)$seasons[0]['season
               class="btn btn-primary btn-lg d-inline-flex align-items-center gap-2 shadow px-4 py-3"
               id="btn-play-first-episode">
               <i class="icon-base bx bx-play fs-3"></i>
-              <span class="fw-bold text-uppercase">Play First Episode</span>
+              <span class="fw-bold text-uppercase">Assistir primeiro episódio</span>
             </a>
           <?php endif; ?>
 
@@ -203,7 +203,7 @@ $initialSeason = !empty($seasons[0]['season_number']) ? (int)$seasons[0]['season
             id="btn-series-resume">
             <i class="icon-base bx bx-play-circle fs-3 text-white"></i>
             <div class="d-flex flex-column text-start lh-1">
-              <span class="x-small text-uppercase opacity-75">Resume Watching</span>
+              <span class="x-small text-uppercase opacity-75">Retomar visualização</span>
               <span class="fw-bold" id="resume-ep-label">S01E01</span>
             </div>
           </a>
@@ -228,7 +228,7 @@ $initialSeason = !empty($seasons[0]['season_number']) ? (int)$seasons[0]['season
             data-id="<?= (int)$series['id'] ?>"
             data-title="<?= htmlspecialchars($title) ?>">
             <i class="icon-base bx bx-star fs-4" id="fav-icon"></i>
-            <span class="fw-bold text-uppercase" id="fav-label">Favorite</span>
+            <span class="fw-bold text-uppercase" id="fav-label">Favorito</span>
           </button>
 
           <!-- Back to Series -->
@@ -236,7 +236,7 @@ $initialSeason = !empty($seasons[0]['season_number']) ? (int)$seasons[0]['season
             href="<?= $baseUrl ?>series"
             class="btn btn-label-secondary btn-lg d-inline-flex align-items-center gap-2 px-4 py-3">
             <i class="icon-base bx bx-arrow-back fs-4"></i>
-            <span class="fw-bold text-uppercase">Back</span>
+            <span class="fw-bold text-uppercase">Voltar</span>
           </a>
         </div>
       </div>
@@ -249,7 +249,7 @@ $initialSeason = !empty($seasons[0]['season_number']) ? (int)$seasons[0]['season
   <div class="card border-0 shadow-sm mb-4">
     <div class="card-header py-3 px-4 d-flex align-items-center gap-2">
       <i class="icon-base bx bx-group text-primary fs-5"></i>
-      <h6 class="card-title mb-0 fw-bold text-uppercase small">Cast & Crew</h6>
+      <h6 class="card-title mb-0 fw-bold text-uppercase small">Elenco e Equipe</h6>
     </div>
     <div class="card-body p-4 pt-2">
       <div class="movie-cast-scroll">
@@ -261,7 +261,7 @@ $initialSeason = !empty($seasons[0]['season_number']) ? (int)$seasons[0]['season
             <div class="fw-bold text-truncate text-heading small" title="<?= htmlspecialchars($director) ?>">
               <?= htmlspecialchars($director) ?>
             </div>
-            <span class="badge bg-label-danger text-uppercase x-small">Director</span>
+            <span class="badge bg-label-danger text-uppercase x-small">Diretor</span>
           </div>
         <?php endif; ?>
 
@@ -273,7 +273,7 @@ $initialSeason = !empty($seasons[0]['season_number']) ? (int)$seasons[0]['season
             <div class="fw-semibold text-truncate text-heading small" title="<?= htmlspecialchars($actorName) ?>">
               <?= htmlspecialchars($actorName) ?>
             </div>
-            <span class="text-secondary text-uppercase x-small d-block">Actor</span>
+            <span class="text-secondary text-uppercase x-small d-block">Ator</span>
           </div>
         <?php endforeach; ?>
       </div>
@@ -286,7 +286,7 @@ $initialSeason = !empty($seasons[0]['season_number']) ? (int)$seasons[0]['season
   <div class="card border-0 shadow-sm mb-4">
     <div class="card-header py-3 px-4 d-flex align-items-center gap-2">
       <i class="icon-base bx bx-images text-primary fs-5"></i>
-      <h6 class="card-title mb-0 fw-bold text-uppercase small">Backdrop Gallery</h6>
+      <h6 class="card-title mb-0 fw-bold text-uppercase small">Galeria de Fundos</h6>
     </div>
     <div class="card-body p-4 pt-2">
       <div class="movie-gallery-scroll">
@@ -299,7 +299,7 @@ $initialSeason = !empty($seasons[0]['season_number']) ? (int)$seasons[0]['season
             title="View Full Backdrop <?= $index + 1 ?>">
             <img
               src="<?= htmlspecialchars($bdImg) ?>"
-              alt="Backdrop <?= $index + 1 ?>"
+              alt="Fundo <?= $index + 1 ?>"
               loading="lazy"
               onerror="this.parentElement.remove();" />
           </a>
@@ -315,9 +315,9 @@ $initialSeason = !empty($seasons[0]['season_number']) ? (int)$seasons[0]['season
     <div class="card-header py-3 px-4 d-flex align-items-center justify-content-between">
       <div class="d-flex align-items-center gap-2">
         <i class="icon-base bx bx-layer text-primary fs-5"></i>
-        <h6 class="card-title mb-0 fw-bold text-uppercase small">Select Season</h6>
+        <h6 class="card-title mb-0 fw-bold text-uppercase small">Selecionar temporada</h6>
       </div>
-      <span class="badge bg-label-primary rounded-pill"><?= count($seasons) ?> Seasons Available</span>
+      <span class="badge bg-label-primary rounded-pill"><?= count($seasons) ?> Temporadas disponíveis</span>
     </div>
     <div class="card-body p-4 pt-2">
       <div class="row g-3">
@@ -363,7 +363,7 @@ $initialSeason = !empty($seasons[0]['season_number']) ? (int)$seasons[0]['season
     <div class="d-flex align-items-center gap-2">
       <i class="icon-base bx bx-movie-play text-primary fs-5"></i>
       <h6 class="card-title mb-0 fw-bold text-uppercase small" id="episodes-header-title">
-        Episodes &mdash; Season <?= $initialSeason ?>
+        Episódios &mdash; Temporada <?= $initialSeason ?>
       </h6>
     </div>
   </div>
@@ -371,14 +371,14 @@ $initialSeason = !empty($seasons[0]['season_number']) ? (int)$seasons[0]['season
     <?php if (empty($episodesMap)): ?>
       <div class="py-5 text-center">
         <i class="icon-base bx bx-info-circle text-secondary fs-1 mb-2"></i>
-        <h6 class="fw-bold text-heading">No Episodes Available</h6>
-        <p class="text-secondary small">Episodes for this series have not been released yet.</p>
+        <h6 class="fw-bold text-heading">Nenhum Episódio Disponível</h6>
+        <p class="text-secondary small">Os episódios desta série ainda não foram lançados.</p>
       </div>
     <?php else: ?>
       <?php foreach ($episodesMap as $sNum => $episodes): ?>
         <div
           class="row g-4 season-episodes-container <?= (int)$sNum === $initialSeason ? '' : 'd-none' ?>"
-          id="season-episodes-<?= (int)$sNum ?>">
+          id="episódios-temporada-<?= (int)$sNum ?>">
           <?php foreach ($episodes as $ep): ?>
             <?php
               $epStreamId = (int)$ep['stream_id'];
@@ -426,7 +426,7 @@ $initialSeason = !empty($seasons[0]['season_number']) ? (int)$seasons[0]['season
                 <div class="d-flex flex-column flex-grow-1 justify-content-between px-1">
                   <div>
                     <span class="badge bg-label-danger text-uppercase x-small fw-bold mb-1">
-                      Episode <?= $epNum ?>
+                      Episódio <?= $epNum ?>
                     </span>
                     <h6 class="fw-bold text-heading text-truncate mb-1 small" title="<?= htmlspecialchars($epTitle) ?>">
                       <?= htmlspecialchars($epTitle) ?>
@@ -443,7 +443,7 @@ $initialSeason = !empty($seasons[0]['season_number']) ? (int)$seasons[0]['season
                     href="<?= $epWatchUrl ?>"
                     class="btn btn-xs btn-label-primary w-100 d-flex align-items-center justify-content-center gap-1 mt-auto">
                     <i class="icon-base bx bx-play"></i>
-                    <span>Watch Episode</span>
+                    <span>Assistir Episódio</span>
                   </a>
                 </div>
               </div>
@@ -463,9 +463,9 @@ $initialSeason = !empty($seasons[0]['season_number']) ? (int)$seasons[0]['season
         <div class="modal-header border-0 py-2 px-3">
           <h6 class="modal-title text-white d-flex align-items-center gap-2" id="trailerModalLabel">
             <i class="icon-base bx bxl-youtube text-danger fs-4"></i>
-            <span><?= htmlspecialchars($title) ?> &mdash; Official Trailer</span>
+            <span><?= htmlspecialchars($title) ?> &mdash; Trailer Oficial</span>
           </h6>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
         </div>
         <div class="modal-body p-0">
           <div class="trailer-iframe-wrap">

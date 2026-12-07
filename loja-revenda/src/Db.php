@@ -16,14 +16,28 @@ class Db
     {
         if (self::$pdo === null) {
             $cfg = (array) $GLOBALS['lojaConfig']['db'];
-            $dsn = sprintf(
-                'mysql:host=%s;port=%d;dbname=%s;charset=%s',
-                $cfg['host'],
-                (int) ($cfg['port'] ?? 3306),
-                $cfg['name'],
-                $cfg['charset'] ?? 'utf8mb4'
-            );
+            $driver = $cfg['driver'] ?? 'mysql';
             try {
+                if ($driver === 'sqlite') {
+                    // Modo demonstração/testes: banco SQLite em arquivo
+                    $file = $cfg['path'] ?? (__DIR__ . '/../demo/demo.sqlite');
+                    if (!is_dir(dirname($file))) {
+                        mkdir(dirname($file), 0775, true);
+                    }
+                    self::$pdo = new PDO('sqlite:' . $file, null, null, [
+                        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                    ]);
+                    self::$pdo->exec('PRAGMA foreign_keys = ON');
+                    return self::$pdo;
+                }
+                $dsn = sprintf(
+                    'mysql:host=%s;port=%d;dbname=%s;charset=%s',
+                    $cfg['host'],
+                    (int) ($cfg['port'] ?? 3306),
+                    $cfg['name'],
+                    $cfg['charset'] ?? 'utf8mb4'
+                );
                 self::$pdo = new PDO($dsn, $cfg['user'], $cfg['pass'], [
                     PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
                     PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
@@ -35,6 +49,12 @@ class Db
             }
         }
         return self::$pdo;
+    }
+
+    /** Driver ativo: 'mysql' (produção) ou 'sqlite' (demonstração/testes). */
+    public static function driver(): string
+    {
+        return (string) (($GLOBALS['lojaConfig']['db']['driver'] ?? 'mysql'));
     }
 
     public static function one(string $sql, array $params = []): ?array

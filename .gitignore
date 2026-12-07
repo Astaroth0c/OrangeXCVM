@@ -78,3 +78,7 @@ graphify-out/
 EXTENSION.md
 CLAUDE.md
 .deploy-merged-tickets
+
+# OrangeLoja — locais
+loja-revenda/demo/*.sqlite
+loja-revenda/config.php

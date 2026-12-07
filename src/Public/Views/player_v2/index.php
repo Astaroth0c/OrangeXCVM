@@ -61,7 +61,7 @@ $heroPlayUrl = $primaryHero['type'] === 'series'
         <i class="icon-base bx bx-badge-check text-success me-1"></i>4K Ultra HD
       </span>
       <span class="badge bg-dark bg-opacity-75 text-white rounded-pill px-2 py-1">
-        <i class="icon-base bx bx-volume-full text-info me-1"></i>5.1 Audio
+        <i class="icon-base bx bx-volume-full text-info me-1"></i>Áudio 5.1
       </span>
     </div>
 
@@ -84,10 +84,10 @@ $heroPlayUrl = $primaryHero['type'] === 'series'
 
     <div class="d-flex align-items-center gap-3 flex-wrap">
       <a href="<?= $heroPlayUrl ?>" class="btn btn-primary btn-lg rounded-pill px-4" id="hero-play-btn">
-        <i class="icon-base bx bx-play me-2 fs-4"></i> Play Now
+        <i class="icon-base bx bx-play me-2 fs-4"></i> Assistir Agora
       </a>
       <a href="<?= $heroDetailUrl ?>" class="btn btn-outline-light btn-lg rounded-pill px-4" id="hero-info-btn">
-        <i class="icon-base bx bx-info-circle me-2 fs-5"></i> More Details
+        <i class="icon-base bx bx-info-circle me-2 fs-5"></i> Mais Detalhes
       </a>
     </div>
   </div>
@@ -111,10 +111,10 @@ $heroPlayUrl = $primaryHero['type'] === 'series'
         <div>
           <div class="d-flex align-items-center gap-2 mb-1">
             <span class="live-badge-dot"></span>
-            <span class="text-body-secondary small fw-bold text-uppercase">Live TV</span>
+            <span class="text-body-secondary small fw-bold text-uppercase">TV ao Vivo</span>
           </div>
           <h4 class="mb-0 fw-bold text-heading"><?= number_format($totalLive) ?></h4>
-          <small class="text-success fw-medium">Active Channels</small>
+          <small class="text-success fw-medium">Canais Ativos</small>
         </div>
         <div class="avatar avatar-md bg-label-primary rounded d-flex align-items-center justify-content-center">
           <i class="icon-base bx bx-tv fs-3 text-primary"></i>
@@ -127,9 +127,9 @@ $heroPlayUrl = $primaryHero['type'] === 'series'
     <a href="<?= $baseUrl ?>movies" class="card text-decoration-none h-100 shadow-sm border-0 zap-channel-card">
       <div class="card-body p-3 d-flex align-items-center justify-content-between">
         <div>
-          <span class="text-body-secondary small fw-bold text-uppercase d-block mb-1">Movies (VOD)</span>
+          <span class="text-body-secondary small fw-bold text-uppercase d-block mb-1">Filmes (VOD)</span>
           <h4 class="mb-0 fw-bold text-heading"><?= number_format($totalVod) ?></h4>
-          <small class="text-success fw-medium">4K &amp; HD Films</small>
+          <small class="text-success fw-medium">Filmes 4K &amp; HD</small>
         </div>
         <div class="avatar avatar-md bg-label-success rounded d-flex align-items-center justify-content-center">
           <i class="icon-base bx bx-film fs-3 text-success"></i>
@@ -142,9 +142,9 @@ $heroPlayUrl = $primaryHero['type'] === 'series'
     <a href="<?= $baseUrl ?>series" class="card text-decoration-none h-100 shadow-sm border-0 zap-channel-card">
       <div class="card-body p-3 d-flex align-items-center justify-content-between">
         <div>
-          <span class="text-body-secondary small fw-bold text-uppercase d-block mb-1">TV Series</span>
+          <span class="text-body-secondary small fw-bold text-uppercase d-block mb-1">Séries de TV</span>
           <h4 class="mb-0 fw-bold text-heading"><?= number_format($totalSeries) ?></h4>
-          <small class="text-info fw-medium">Complete Shows</small>
+          <small class="text-info fw-medium">Programas Completos</small>
         </div>
         <div class="avatar avatar-md bg-label-info rounded d-flex align-items-center justify-content-center">
           <i class="icon-base bx bx-movie-play fs-3 text-info"></i>
@@ -157,7 +157,7 @@ $heroPlayUrl = $primaryHero['type'] === 'series'
     <a href="<?= $baseUrl ?>profile" class="card text-decoration-none h-100 shadow-sm border-0 zap-channel-card">
       <div class="card-body p-3 d-flex align-items-center justify-content-between">
         <div>
-          <span class="text-body-secondary small fw-bold text-uppercase d-block mb-1">Subscription</span>
+          <span class="text-body-secondary small fw-bold text-uppercase d-block mb-1">Inscrição</span>
           <h6 class="mb-0 fw-bold text-success text-truncate"><?= $expDate ?></h6>
           <small class="text-body-secondary"><?= $subscriberUsername ?></small>
         </div>
@@ -182,15 +182,15 @@ $heroPlayUrl = $primaryHero['type'] === 'series'
         <i class="icon-base bx bx-play-circle fs-3 text-primary"></i>
       </div>
       <div>
-        <h4 class="mb-0 fw-bold text-heading">Continue Watching</h4>
-        <p class="text-body-secondary small mb-0 mt-1">Pick up exactly where you left off</p>
+        <h4 class="mb-0 fw-bold text-heading">Continuar Assistindo</h4>
+        <p class="text-body-secondary small mb-0 mt-1">Continue exatamente onde parou</p>
       </div>
     </div>
     <div class="d-flex align-items-center gap-2">
-      <button type="button" class="btn btn-sm btn-icon btn-label-secondary rounded-circle shadow-sm" data-shelf-scroll="continue-watching-container" data-shelf-dir="left" title="Previous">
+      <button type="button" class="btn btn-sm btn-icon btn-label-secondary rounded-circle shadow-sm" data-shelf-scroll="continue-watching-container" data-shelf-dir="left" title="Anterior">
         <i class="icon-base bx bx-chevron-left"></i>
       </button>
-      <button type="button" class="btn btn-sm btn-icon btn-label-secondary rounded-circle shadow-sm" data-shelf-scroll="continue-watching-container" data-shelf-dir="right" title="Next">
+      <button type="button" class="btn btn-sm btn-icon btn-label-secondary rounded-circle shadow-sm" data-shelf-scroll="continue-watching-container" data-shelf-dir="right" title="Próximo">
         <i class="icon-base bx bx-chevron-right"></i>
       </button>
     </div>
@@ -212,18 +212,18 @@ $heroPlayUrl = $primaryHero['type'] === 'series'
       </div>
       <div>
         <div class="d-flex align-items-center gap-2 flex-wrap">
-          <h4 class="mb-0 fw-bold text-heading">Top 10 in Your Region Today</h4>
-          <span class="badge bg-danger rounded-pill px-2 py-1 small fw-bold">Live Rankings</span>
+          <h4 class="mb-0 fw-bold text-heading">Top 10 na Sua Região Hoje</h4>
+          <span class="badge bg-danger rounded-pill px-2 py-1 small fw-bold">Classificação ao Vivo</span>
         </div>
-        <p class="text-body-secondary small mb-0 mt-1">The most-watched titles right now across the platform</p>
+        <p class="text-body-secondary small mb-0 mt-1">Os títulos mais assistidos agora na plataforma</p>
       </div>
     </div>
     <div class="d-flex align-items-center gap-2">
-      <span class="badge bg-label-secondary rounded-pill px-3 py-1 d-none d-sm-inline-block">10 Titles</span>
-      <button type="button" class="btn btn-sm btn-icon btn-label-secondary rounded-circle shadow-sm" data-shelf-scroll="top-10-shelf-row" data-shelf-dir="left" title="Previous">
+      <span class="badge bg-label-secondary rounded-pill px-3 py-1 d-none d-sm-inline-block">10 Títulos</span>
+      <button type="button" class="btn btn-sm btn-icon btn-label-secondary rounded-circle shadow-sm" data-shelf-scroll="top-10-shelf-row" data-shelf-dir="left" title="Anterior">
         <i class="icon-base bx bx-chevron-left"></i>
       </button>
-      <button type="button" class="btn btn-sm btn-icon btn-label-secondary rounded-circle shadow-sm" data-shelf-scroll="top-10-shelf-row" data-shelf-dir="right" title="Next">
+      <button type="button" class="btn btn-sm btn-icon btn-label-secondary rounded-circle shadow-sm" data-shelf-scroll="top-10-shelf-row" data-shelf-dir="right" title="Próximo">
         <i class="icon-base bx bx-chevron-right"></i>
       </button>
     </div>
@@ -281,14 +281,14 @@ $heroPlayUrl = $primaryHero['type'] === 'series'
                 </div>
                 <div class="d-flex align-items-center justify-content-between pt-2 border-top mt-auto gap-2">
                   <a href="<?= $detailLink ?>" class="btn btn-xs btn-primary d-flex align-items-center gap-1 flex-grow-1 justify-content-center">
-                    <i class="icon-base bx bx-play"></i> Watch
+                    <i class="icon-base bx bx-play"></i> Assistir
                   </a>
                   <button
                     type="button"
                     class="btn btn-xs btn-icon btn-label-secondary rounded-circle"
                     data-fav-toggle-type="<?= $isSeries ? 'series' : 'movies' ?>"
                     data-fav-id="<?= (int)$item['id'] ?>"
-                    title="Add to Favorites">
+                    title="Adicionar aos Favoritos">
                     <i class="icon-base bx bx-star"></i>
                   </button>
                 </div>
@@ -314,20 +314,20 @@ $heroPlayUrl = $primaryHero['type'] === 'series'
       </div>
       <div>
         <div class="d-flex align-items-center gap-2 flex-wrap">
-          <h4 class="mb-0 fw-bold text-heading">Trending Movies &amp; Feature Films</h4>
-          <span class="badge bg-label-primary rounded-pill px-2 py-1 small">Fresh Releases</span>
+          <h4 class="mb-0 fw-bold text-heading">Filmes em Destaque &amp; Longas-Metragens</h4>
+          <span class="badge bg-label-primary rounded-pill px-2 py-1 small">Novos Lançamentos</span>
         </div>
-        <p class="text-body-secondary small mb-0 mt-1">Recently added Hollywood, European, and Arabic movies</p>
+        <p class="text-body-secondary small mb-0 mt-1">Filmes de Hollywood, Europeus e Árabes adicionados recentemente</p>
       </div>
     </div>
     <div class="d-flex align-items-center gap-2">
       <a href="<?= $baseUrl ?>movies" class="btn btn-sm btn-outline-primary rounded-pill d-none d-sm-inline-flex">
-        Explore All Movies <i class="icon-base bx bx-right-arrow-alt ms-1"></i>
+        Explorar Todos os Filmes <i class="icon-base bx bx-right-arrow-alt ms-1"></i>
       </a>
-      <button type="button" class="btn btn-sm btn-icon btn-label-secondary rounded-circle shadow-sm" data-shelf-scroll="movies-shelf-row" data-shelf-dir="left" title="Previous">
+      <button type="button" class="btn btn-sm btn-icon btn-label-secondary rounded-circle shadow-sm" data-shelf-scroll="movies-shelf-row" data-shelf-dir="left" title="Anterior">
         <i class="icon-base bx bx-chevron-left"></i>
       </button>
-      <button type="button" class="btn btn-sm btn-icon btn-label-secondary rounded-circle shadow-sm" data-shelf-scroll="movies-shelf-row" data-shelf-dir="right" title="Next">
+      <button type="button" class="btn btn-sm btn-icon btn-label-secondary rounded-circle shadow-sm" data-shelf-scroll="movies-shelf-row" data-shelf-dir="right" title="Próximo">
         <i class="icon-base bx bx-chevron-right"></i>
       </button>
     </div>
@@ -363,7 +363,7 @@ $heroPlayUrl = $primaryHero['type'] === 'series'
                 class="btn btn-sm btn-icon btn-dark bg-opacity-75 position-absolute top-0 start-0 m-2 rounded-circle z-3"
                 data-fav-toggle-type="movies"
                 data-fav-id="<?= (int)$m['id'] ?>"
-                title="Add to Favorites">
+                title="Adicionar aos Favoritos">
                 <i class="icon-base bx bx-star text-white"></i>
               </button>
               <?php if ($rating): ?>
@@ -372,7 +372,7 @@ $heroPlayUrl = $primaryHero['type'] === 'series'
                 </span>
               <?php endif; ?>
               <span class="position-absolute bottom-0 start-0 m-2 badge bg-primary bg-opacity-85 text-white shadow-sm small z-3 pe-none">
-                HD VOD
+                VOD HD
               </span>
             </div>
             <div class="card-body p-3 d-flex flex-column justify-content-between">
@@ -387,9 +387,9 @@ $heroPlayUrl = $primaryHero['type'] === 'series'
               </div>
               <div class="d-flex align-items-center justify-content-between pt-2 border-top mt-auto gap-2">
                 <a href="<?= $detailUrl ?>" class="btn btn-xs btn-primary d-flex align-items-center gap-1 flex-grow-1 justify-content-center">
-                  <i class="icon-base bx bx-play"></i> Watch
+                  <i class="icon-base bx bx-play"></i> Assistir
                 </a>
-                <a href="<?= $detailUrl ?>" class="btn btn-xs btn-outline-secondary btn-icon" title="Movie Details">
+                <a href="<?= $detailUrl ?>" class="btn btn-xs btn-outline-secondary btn-icon" title="Detalhes do Filme">
                   <i class="icon-base bx bx-info-circle"></i>
                 </a>
               </div>
@@ -414,20 +414,20 @@ $heroPlayUrl = $primaryHero['type'] === 'series'
       </div>
       <div>
         <div class="d-flex align-items-center gap-2 flex-wrap">
-          <h4 class="mb-0 fw-bold text-heading">Binge-Worthy TV Series &amp; Shows</h4>
-          <span class="badge bg-label-info rounded-pill px-2 py-1 small">Multi-Season</span>
+          <h4 class="mb-0 fw-bold text-heading">Séries de TV &amp; Programais para Maratonar</h4>
+          <span class="badge bg-label-info rounded-pill px-2 py-1 small">Multi-Temporada</span>
         </div>
-        <p class="text-body-secondary small mb-0 mt-1">Follow continuous storylines, dramas, and bingeable sagas</p>
+        <p class="text-body-secondary small mb-0 mt-1">Acompanhe enredos contínuos, dramas e sagas para maratonar</p>
       </div>
     </div>
     <div class="d-flex align-items-center gap-2">
       <a href="<?= $baseUrl ?>series" class="btn btn-sm btn-outline-info rounded-pill d-none d-sm-inline-flex">
-        Explore All Series <i class="icon-base bx bx-right-arrow-alt ms-1"></i>
+        Explorar Todas as Séries <i class="icon-base bx bx-right-arrow-alt ms-1"></i>
       </a>
-      <button type="button" class="btn btn-sm btn-icon btn-label-secondary rounded-circle shadow-sm" data-shelf-scroll="series-shelf-row" data-shelf-dir="left" title="Previous">
+      <button type="button" class="btn btn-sm btn-icon btn-label-secondary rounded-circle shadow-sm" data-shelf-scroll="series-shelf-row" data-shelf-dir="left" title="Anterior">
         <i class="icon-base bx bx-chevron-left"></i>
       </button>
-      <button type="button" class="btn btn-sm btn-icon btn-label-secondary rounded-circle shadow-sm" data-shelf-scroll="series-shelf-row" data-shelf-dir="right" title="Next">
+      <button type="button" class="btn btn-sm btn-icon btn-label-secondary rounded-circle shadow-sm" data-shelf-scroll="series-shelf-row" data-shelf-dir="right" title="Próximo">
         <i class="icon-base bx bx-chevron-right"></i>
       </button>
     </div>
@@ -464,7 +464,7 @@ $heroPlayUrl = $primaryHero['type'] === 'series'
                 class="btn btn-sm btn-icon btn-dark bg-opacity-75 position-absolute top-0 start-0 m-2 rounded-circle z-3"
                 data-fav-toggle-type="series"
                 data-fav-id="<?= (int)$s['id'] ?>"
-                title="Add to Favorites">
+                title="Adicionar aos Favoritos">
                 <i class="icon-base bx bx-star text-white"></i>
               </button>
               <?php if ($rating): ?>
@@ -488,9 +488,9 @@ $heroPlayUrl = $primaryHero['type'] === 'series'
               </div>
               <div class="d-flex align-items-center justify-content-between pt-2 border-top mt-auto gap-2">
                 <a href="<?= $detailUrl ?>" class="btn btn-xs btn-info text-white d-flex align-items-center gap-1 flex-grow-1 justify-content-center">
-                  <i class="icon-base bx bx-show"></i> Episodes
+                  <i class="icon-base bx bx-show"></i> Episódios
                 </a>
-                <a href="<?= $detailUrl ?>" class="btn btn-xs btn-outline-secondary btn-icon" title="Series Info">
+                <a href="<?= $detailUrl ?>" class="btn btn-xs btn-outline-secondary btn-icon" title="Informações da Série">
                   <i class="icon-base bx bx-info-circle"></i>
                 </a>
               </div>
@@ -514,12 +514,12 @@ $heroPlayUrl = $primaryHero['type'] === 'series'
         <i class="icon-base bx bx-broadcast fs-3 text-danger"></i>
       </div>
       <div>
-        <h4 class="mb-0 fw-bold text-heading">Live Channels On-Air</h4>
-        <p class="text-body-secondary small mb-0 mt-1">High-definition satellite and terrestrial broadcast streams</p>
+        <h4 class="mb-0 fw-bold text-heading">Canais ao Vivo no Ar</h4>
+        <p class="text-body-secondary small mb-0 mt-1">Transmissões via satélite e terrestres em alta definição</p>
       </div>
     </div>
     <a href="<?= $baseUrl ?>live" class="btn btn-sm btn-outline-danger rounded-pill">
-      Open Live TV Player <i class="icon-base bx bx-right-arrow-alt ms-1"></i>
+      Abrir Player de TV ao Vivo <i class="icon-base bx bx-right-arrow-alt ms-1"></i>
     </a>
   </div>
 
@@ -533,7 +533,7 @@ $heroPlayUrl = $primaryHero['type'] === 'series'
             <div class="card-body p-3 text-center d-flex flex-column align-items-center justify-content-between">
               <div class="d-flex align-items-center justify-content-between w-100 mb-2">
                 <span class="badge bg-label-danger py-0 px-2 small">
-                  <span class="live-badge-dot me-1"></span> LIVE
+                  <span class="live-badge-dot me-1"></span> AO VIVO
                 </span>
                 <i class="icon-base bx bx-tv text-body-secondary"></i>
               </div>
@@ -569,12 +569,12 @@ $heroPlayUrl = $primaryHero['type'] === 'series'
         <i class="icon-base bx bx-headphone fs-3 text-warning"></i>
       </div>
       <div>
-        <h4 class="mb-0 fw-bold text-heading">Live Radio &amp; Audio Broadcasts</h4>
-        <p class="text-body-secondary small mb-0 mt-1">Continuous music, news, and Islamic radio broadcasts</p>
+        <h4 class="mb-0 fw-bold text-heading">Rádios &amp; Transmissões de Áudio ao Vivo</h4>
+        <p class="text-body-secondary small mb-0 mt-1">Transmissões contínuas de música, notícias e rádio islâmico</p>
       </div>
     </div>
     <a href="<?= $baseUrl ?>radio" class="btn btn-sm btn-outline-warning rounded-pill">
-      Open Radio Studio <i class="icon-base bx bx-right-arrow-alt ms-1"></i>
+      Abrir Estúdio de Rádio <i class="icon-base bx bx-right-arrow-alt ms-1"></i>
     </a>
   </div>
 
@@ -590,7 +590,7 @@ $heroPlayUrl = $primaryHero['type'] === 'series'
               <h6 class="mb-1 fw-bold small text-truncate text-heading w-100" title="<?= htmlspecialchars($rSt['stream_display_name']) ?>">
                 <?= htmlspecialchars($rSt['stream_display_name']) ?>
               </h6>
-              <span class="badge bg-label-secondary rounded-pill small">Stereo</span>
+              <span class="badge bg-label-secondary rounded-pill small">Estéreo</span>
             </div>
           </a>
         </div>
