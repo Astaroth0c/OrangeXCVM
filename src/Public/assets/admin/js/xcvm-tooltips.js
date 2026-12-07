@@ -165,10 +165,14 @@
 
   // Suprimir o tooltip nativo do navegador para elementos que usam o nosso
   // sistema (o texto nativo já foi migrado para data-xc-tip-original).
+  // Elementos gerenciados pelo Bootstrap (data-bs-toggle="tooltip") ficam intactos.
   function suppressNativeTitles(root) {
     var els = (root || document).querySelectorAll('[title]:not([data-xc-tip-native])');
     els.forEach(function (el) {
       el.setAttribute('data-xc-tip-native', '1');
+      if (el.getAttribute('data-bs-toggle') === 'tooltip') {
+        return; // tooltip próprio do Bootstrap — não interferir
+      }
       el.setAttribute('data-xc-tip-original', el.getAttribute('title'));
       el.removeAttribute('title');
       el.setAttribute('data-xc-tip', el.getAttribute('data-xc-tip-original'));

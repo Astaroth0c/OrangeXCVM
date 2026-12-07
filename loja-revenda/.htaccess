@@ -1,0 +1,10 @@
+# OrangeLoja — protege arquivos sensíveis (config com senhas e o schema)
+<FilesMatch "^(config\.php|config\.sample\.php|schema\.sql)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>

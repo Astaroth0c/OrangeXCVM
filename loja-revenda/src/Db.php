@@ -1,0 +1,66 @@
+<?php
+
+namespace OrangeLoja;
+
+use PDO;
+use PDOException;
+
+/**
+ * Conexão PDO com o banco da loja (singleton).
+ */
+class Db
+{
+    private static ?PDO $pdo = null;
+
+    public static function get(): PDO
+    {
+        if (self::$pdo === null) {
+            $cfg = (array) $GLOBALS['lojaConfig']['db'];
+            $dsn = sprintf(
+                'mysql:host=%s;port=%d;dbname=%s;charset=%s',
+                $cfg['host'],
+                (int) ($cfg['port'] ?? 3306),
+                $cfg['name'],
+                $cfg['charset'] ?? 'utf8mb4'
+            );
+            try {
+                self::$pdo = new PDO($dsn, $cfg['user'], $cfg['pass'], [
+                    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                    PDO::ATTR_EMULATE_PREPARES => false,
+                ]);
+            } catch (PDOException $e) {
+                http_response_code(500);
+                exit('Erro de conexão com o banco de dados da loja. Verifique o config.php.');
+            }
+        }
+        return self::$pdo;
+    }
+
+    public static function one(string $sql, array $params = []): ?array
+    {
+        $stmt = self::get()->prepare($sql);
+        $stmt->execute($params);
+        $row = $stmt->fetch();
+        return $row === false ? null : $row;
+    }
+
+    public static function all(string $sql, array $params = []): array
+    {
+        $stmt = self::get()->prepare($sql);
+        $stmt->execute($params);
+        return $stmt->fetchAll();
+    }
+
+    public static function run(string $sql, array $params = []): int
+    {
+        $stmt = self::get()->prepare($sql);
+        $stmt->execute($params);
+        return $stmt->rowCount();
+    }
+
+    public static function lastId(): int
+    {
+        return (int) self::get()->lastInsertId();
+    }
+}
