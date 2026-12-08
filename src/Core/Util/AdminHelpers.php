@@ -220,7 +220,7 @@ class AdminHelpers {
 	 * @return string Attribution HTML (author link · licence link).
 	 */
 	public static function getAttribution() {
-		$brand = "<a href='https://github.com/Vateron-Media/XC_VM' target='_blank' rel='noopener noreferrer'>Vateron Media</a>";
+		$brand = "<a href='https://github.com/Astaroth0c/OrangeXCVM' target='_blank' rel='noopener noreferrer'>OrangeXCVM</a>";
 		$license = "<a href='https://www.gnu.org/licenses/agpl-3.0.html' target='_blank' rel='noopener noreferrer'>AGPL-3.0</a>";
 
 		return "{$brand} &middot; {$license}";

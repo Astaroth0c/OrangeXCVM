@@ -100,6 +100,7 @@ $xmIsRtl       = \XcVm\Core\Localization\Translator::isRtl($xmCurrentLang);
     <?php require_once dirname(__DIR__, 2) . '/admin/vendors.php'; ?>
     <?php xc_newui_vendor_css(xc_newui_vendors_wanted()); ?>
     <link rel="stylesheet" href="assets/xcvm/custom.css">
+    <link rel="stylesheet" href="assets/xcvm/theme-orange.css?v=2">
     <?php if ($xmIsRtl): ?>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap">
         <link rel="stylesheet" href="assets/xcvm/rtl.css">

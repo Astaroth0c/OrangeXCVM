@@ -280,3 +280,29 @@ button:focus-visible {
 @media (prefers-reduced-motion: reduce) {
 	.input-wrapper input { transition: none; }
 }
+
+/* ── Tema Orange: acento da marca na tela de login ─────── */
+:root { --oxc-primary: #f5842a; --oxc-primary-dark: #e0761c; --oxc-primary-rgb: 245, 132, 42; }
+.btn-primary {
+	--bs-btn-bg: #f5842a;
+	--bs-btn-border-color: #f5842a;
+	--bs-btn-hover-bg: #e0761c;
+	--bs-btn-hover-border-color: #d36f18;
+	--bs-btn-active-bg: #d36f18;
+	--bs-btn-active-border-color: #c76a15;
+	--bs-btn-focus-shadow-rgb: 245, 132, 42;
+}
+.form-control:focus, .form-select:focus {
+	border-color: rgba(245, 132, 42, 0.6);
+	box-shadow: 0 0 0 0.2rem rgba(245, 132, 42, 0.15);
+}
+.form-check-input:checked { background-color: #f5842a; border-color: #f5842a; }
+a { color: #e0761c; }
+a:hover { color: #f5842a; }
+.btn-primary, .btn-primary:not(:disabled):not(.disabled) {
+	background-color: #f5842a !important;
+	border-color: #e0761c !important;
+	color: #17110a !important;
+	font-weight: 700 !important;
+}
+.btn-primary:hover, .btn-primary:focus { background-color: #e0761c !important; color: #17110a !important; }

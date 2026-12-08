@@ -1033,8 +1033,8 @@ def is_valid_tar(file_path):
 
 
 def download_xc_vm():
-    'Baixar XC_VM dos lançamentos do GitHub'
-    printc('Verificando arquivos de instalação do XC_VM...', col.OKBLUE)
+    'Baixar o OrangeXCVM dos lançamentos do GitHub'
+    printc('Verificando arquivos de instalação do OrangeXCVM...', col.OKBLUE)
 
     # Check if valid files already exist locally
     if os.path.exists("./xc_vm.tar.gz") and is_valid_tar("./xc_vm.tar.gz"):
@@ -1042,7 +1042,7 @@ def download_xc_vm():
         return True
 
     if os.path.exists("./XC_VM.zip") and is_valid_zip("./XC_VM.zip"):
-        printc('XC_VM.zip válido encontrado localmente', col.OKGREEN)
+        printc('Arquivo de instalação (XC_VM.zip) válido encontrado localmente', col.OKGREEN)
         return True
 
     printc('Não encontrado. Tentando baixar do GitHub...', col.OKBLUE)

@@ -1,10 +1,10 @@
 # Idiomas e traduções (OrangeXCVM)
 
-O OrangeXCVM mantém o sistema de idiomas do XC_VM upstream: cada idioma é um único arquivo `.ini` em `src/Core/Localization/lang/`, e a interface inteira lê textos por chaves de tradução.
+O OrangeXCVM mantém o sistema de idiomas da base XC_VM: cada idioma é um único arquivo `.ini` em `src/Core/Localization/lang/`, e a interface inteira lê textos por chaves de tradução.
 
 ## O pacote pt-BR
 
-Este fork adiciona o arquivo **`src/Core/Localization/lang/pt-BR.ini`** com **todas as 3.119 chaves** do `en.ini` traduzidas para português do Brasil, e define pt-BR como idioma padrão:
+O OrangeXCVM adiciona o arquivo **`src/Core/Localization/lang/pt-BR.ini`** com **todas as 3.119 chaves** do `en.ini` traduzidas para português do Brasil, e define pt-BR como idioma padrão:
 
 - **`src/Core/Localization/Translator.php`** — fallback padrão alterado de `en` para `pt-BR`;
 - **`src/bin/install/database.sql`** — a coluna `settings.language` nasce com `pt-BR`;
@@ -29,6 +29,6 @@ Validação rápida com PHP:
 php -r "var_dump(count(parse_ini_file('src/Core/Localization/lang/pt-BR.ini', false, INI_SCANNER_RAW)));"
 ```
 
-## Chaves novas do upstream
+## Chaves novas da base XC_VM
 
-Quando o XC_VM upstream adicionar chaves novas ao `en.ini`, elas aparecem em inglês até serem traduzidas: use o gerenciador de **Traduções** (filtro "somente ausentes") para localizar e traduzir rapidamente, sem tocar em código.
+Quando a base XC_VM receber chaves novas em atualizações ao `en.ini`, elas aparecem em inglês até serem traduzidas: use o gerenciador de **Traduções** (filtro "somente ausentes") para localizar e traduzir rapidamente, sem tocar em código.

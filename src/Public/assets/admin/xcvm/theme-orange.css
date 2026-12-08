@@ -1,0 +1,129 @@
+/*
+ * OrangeXCVM — tema laranja (camada de apresentação).
+ * Sobrescreve acentos e detalhes visuais sem alterar componentes ou
+ * funcionalidades. Carregado depois do tema base em todos os headers.
+ */
+
+:root,
+:root[data-bs-theme="light"],
+:root[data-bs-theme="dark"],
+[data-bs-theme="light"],
+[data-bs-theme="dark"] {
+	--oxc-primary: #f5842a;
+	--oxc-primary-dark: #e0761c;
+	--oxc-primary-deep: #d36f18;
+	--oxc-primary-rgb: 245, 132, 42;
+	--oxc-sidebar: #1b1f35;
+	--oxc-glow: rgba(245, 132, 42, 0.35);
+
+	/* Bootstrap 5.3: componentes que consomem as variáveis globais */
+	--bs-primary: #f5842a;
+	--bs-primary-rgb: 245, 132, 42;
+	--bs-link-color: #e0761c;
+	--bs-link-color-rgb: 224, 118, 28;
+	--bs-link-hover-color: #f5842a;
+	--bs-link-hover-color-rgb: 245, 132, 42;
+}
+
+/* ── Botões ───────────────────────────────────────────── */
+.btn-primary {
+	--bs-btn-bg: #f5842a;
+	--bs-btn-border-color: #f5842a;
+	--bs-btn-hover-bg: #e0761c;
+	--bs-btn-hover-border-color: #d36f18;
+	--bs-btn-active-bg: #d36f18;
+	--bs-btn-active-border-color: #c76a15;
+	--bs-btn-disabled-bg: #f5842a;
+	--bs-btn-disabled-border-color: #f5842a;
+	--bs-btn-focus-shadow-rgb: 245, 132, 42;
+}
+.btn-outline-primary {
+	--bs-btn-color: #f5842a;
+	--bs-btn-border-color: #f5842a;
+	--bs-btn-hover-bg: #f5842a;
+	--bs-btn-hover-border-color: #f5842a;
+	--bs-btn-hover-color: #fff;
+	--bs-btn-active-bg: #e0761c;
+	--bs-btn-active-border-color: #e0761c;
+	--bs-btn-focus-shadow-rgb: 245, 132, 42;
+}
+.btn-label-primary {
+	background-color: rgba(245, 132, 42, 0.12) !important;
+	color: #e0761c !important;
+}
+
+/* ── Cores utilitárias ────────────────────────────────── */
+.text-primary { color: rgba(var(--oxc-primary-rgb), 1) !important; }
+.bg-primary { background-color: rgba(var(--oxc-primary-rgb), 1) !important; }
+.bg-label-primary {
+	background-color: rgba(var(--oxc-primary-rgb), 0.12) !important;
+	color: #e0761c !important;
+}
+.bg-label-warning { color: #e0761c !important; }
+
+/* ── Formulários ──────────────────────────────────────── */
+.form-check-input:checked,
+.form-switch .form-check-input:checked[type="checkbox"] {
+	background-color: #f5842a;
+	border-color: #f5842a;
+}
+.form-check-input:focus { box-shadow: 0 0 0 0.2rem rgba(245, 132, 42, 0.18); }
+.form-control:focus,
+.form-select:focus {
+	border-color: rgba(245, 132, 42, 0.6);
+	box-shadow: 0 0 0 0.2rem rgba(245, 132, 42, 0.15);
+}
+.page-item.active .page-link {
+	background-color: #f5842a !important;
+	border-color: #f5842a !important;
+}
+.page-link:focus { box-shadow: 0 0 0 0.2rem rgba(245, 132, 42, 0.15); }
+
+/* ── Componentes ──────────────────────────────────────── */
+.progress-bar { background-color: #f5842a !important; }
+.nav-tabs .nav-link.active { color: #e0761c !important; }
+.nav-tabs .nav-link:hover { color: #f5842a; }
+.spinner-border.text-primary,
+a.text-primary:hover { color: #e0761c !important; }
+.select2-container--default .select2-results__option--highlighted[aria-selected] {
+	background-color: #f5842a;
+	color: #fff;
+}
+.select2-container--default .select2-selection--multiple .select2-selection__choice {
+	background-color: rgba(245, 132, 42, 0.14);
+	border-color: rgba(245, 132, 42, 0.4);
+	color: #e0761c;
+}
+table.dataTable > thead .sorting:before,
+table.dataTable > thead .sorting:after { opacity: 0.45; }
+
+/* ── Cards e superfícies ──────────────────────────────── */
+.card { border-radius: 0.875rem; }
+.card-header { border-radius: 0.875rem 0.875rem 0 0 !important; }
+
+/* ── Menu lateral: item ativo com acento laranja ──────── */
+.menu-item.active > .menu-link:not(.menu-toggle),
+.menu-sub-item.active > .menu-link:not(.menu-toggle) {
+	background: linear-gradient(135deg, #f5842a, #e0761c) !important;
+	box-shadow: 0 3px 10px var(--oxc-glow);
+	border-radius: 0.5rem;
+}
+.menu-item.active > .menu-link .menu-title,
+.menu-item.active > .menu-link .menu-icon,
+.menu-sub-item.active > .menu-link .menu-title,
+.menu-sub-item.active > .menu-link .menu-icon {
+	color: #fff !important;
+}
+.menu-item.active > .menu-link:not(.menu-toggle):hover .menu-title,
+.menu-item.active > .menu-link:not(.menu-toggle):hover .menu-icon {
+	color: #fff !important;
+}
+.menu-link:hover .menu-icon,
+.menu-link:hover .menu-title { color: #e0761c !important; }
+.menu-header-text { letter-spacing: 0.06em; }
+
+/* ── Topbar ───────────────────────────────────────────── */
+.navbar .avatar.avatar-online { box-shadow: 0 0 0 2px rgba(245, 132, 42, 0.5); }
+
+/* ── Rodapé do painel ─────────────────────────────────── */
+.footer .container-fluid { color: var(--muted); }

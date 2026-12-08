@@ -889,3 +889,19 @@ input:focus-visible {
 		animation: xcBreath 3.7s ease-in-out infinite;
 	}
 }
+
+/* ── Tema Orange: acento da marca (tema sci-fi) ────────── */
+:root { --oxc-primary: #f5842a; --oxc-primary-dark: #e0761c; --oxc-primary-rgb: 245, 132, 42; }
+.btn-primary, .oxc-accent {
+	background: linear-gradient(135deg, #f5842a, #e0761c) !important;
+	border-color: #e0761c !important;
+	color: #17110a !important;
+	font-weight: 700 !important;
+	box-shadow: 0 3px 14px rgba(245, 132, 42, 0.4) !important;
+}
+.btn-primary:hover { filter: brightness(1.08) !important; }
+input:focus, .form-control:focus, .oxc-input:focus {
+	border-color: rgba(245, 132, 42, 0.7) !important;
+	box-shadow: 0 0 0 0.2rem rgba(245, 132, 42, 0.16) !important;
+}
+a.oxc-link, .login-link { color: #ff9f57 !important; }

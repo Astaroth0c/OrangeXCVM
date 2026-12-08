@@ -10,9 +10,9 @@ Esforço estimado em dias de trabalho de um desenvolvedor (d).
 | # | Melhoria | Prioridade | Esforço | Descrição |
 | --- | --- | --- | --- | --- |
 | 1.1 | **Revisão humana das 3.119 traduções** | P0 | 2 d | As traduções foram geradas por LLM e revisadas por amostragem. Um pass humano por página crítica (linhas, streams, cobrança) elimina qualquer termo estranho. O gerenciador de Traduções do painel (perfil → Traduções) permite corrigir direto na UI. |
-| 1.2 | **Topbar com rótulos i18n** | P0 | 1 d | Os dropdowns de ação do Topbar (`src/Core/Util/Topbar.php`, ex. "Mass Delete", "Export as CSV") ficam hardcoded em inglês no upstream. Migrar para chaves `topbar_*` no `en.ini`/`pt-BR.ini`. |
+| 1.2 | **Topbar com rótulos i18n** | P0 | 1 d | Os dropdowns de ação do Topbar (`src/Core/Util/Topbar.php`, ex. "Mass Delete", "Export as CSV") ficam hardcoded em inglês na base XC_VM. Migrar para chaves `topbar_*` no `en.ini`/`pt-BR.ini`. |
 | 1.3 | **E-mails e tickets em pt-BR** | P1 | 1 d | Templates de e-mail/ticket enviados pelo painel: revisar e traduzir os textos fixos. |
-| 1.4 | **Docs pt-BR completas** | P2 | 5 d | Espelhar `docs/en/` (6,6 MB) em `docs/pt-br/` com MkDocs (o upstream já tem `mkdocs.yml`). Começar por guias de operação (servidores, streams, EPG). |
+| 1.4 | **Docs pt-BR completas** | P2 | 5 d | Espelhar `docs/en/` (6,6 MB) em `docs/pt-br/` com MkDocs (o projeto já tem `mkdocs.yml`). Começar por guias de operação (servidores, streams, EPG). |
 | 1.5 | **Sync upstream automatizado** | P1 | 1 d | Script `make sync-upstream` que aplica o diff do novo XC_VM e re-executa o pipeline de tradução só para as chaves novas (o gerenciador de Traduções já lista "somente ausentes"). |
 
 ## 2. Tooltips (já entregue — evoluções)
@@ -37,11 +37,11 @@ Esforço estimado em dias de trabalho de um desenvolvedor (d).
 | 3.8 | **Testes automatizados** | P1 | 2 d | PHPUnit cobrindo Store (carteira, estorno, cumprimento) usando o driver SQLite do modo demo — já roda sem MySQL. |
 | 3.9 | **Docker** | P2 | 1 d | `docker-compose` com PHP-FPM + MariaDB + painel para subir ambiente de avaliação completo. |
 
-## 4. Painel XC_VM (contribuições upstream)
+## 4. Painel XC_VM (contribuições de volta)
 
 | # | Melhoria | Prioridade | Esforço | Descrição |
 | --- | --- | --- | --- | --- |
-| 4.1 | **Player_v2 i18n completo** | P0 | 1 d | ✅ Feito neste fork: 488 fragmentos dos 12 views do player traduzidos. Falta integrar as strings ao sistema de chaves do upstream (PR) para não perder na atualização. |
+| 4.1 | **Player_v2 i18n completo** | P0 | 1 d | ✅ Feito no OrangeXCVM: 488 fragmentos dos 12 views do player traduzidos. Falta integrar as strings ao sistema de chaves da base XC_VM (PR) para não perder nas atualizações. |
 | 4.2 | **Modo demonstração do painel** | P2 | 3 d | Replicar a ideia do demo SQLite da loja para o painel (fixture de banco + harness) — permite CI com screenshots automáticos a cada release. |
 | 4.3 | **Monitor de qualidade de fonte** | P1 | 3 d | Painel que testa periodicamente as URLs dos streams (uptime, resolução real via ffprobe) e marca fontes degradadas — reduz "canal travando". |
 | 4.4 | **CDN/edge para VOD** | P2 | 5 d | Cache de VOD em edge (nginx proxy_cache ou CDN externa) para aliviar os servidores de origem. |

@@ -1,28 +1,33 @@
 # 🍊 OrangeXCVM
 
-**OrangeXCVM** é a versão 100% em português do Brasil do [XC_VM](https://github.com/Vateron-Media/XC_VM) — plataforma IPTV open-source baseada em Xtream Codes — com melhorias exclusivas:
+**OrangeXCVM** é uma plataforma IPTV completa — streaming ao vivo, VOD, revenda, EPG e loja integrada — desenvolvida em português do Brasil e pensada para operação real no país: interface, instalador, documentação essencial e assistentes de uso, tudo em pt-BR de fábrica.
+
+Baseada em tecnologia open-source AGPL-3.0, com camadas próprias de produto:
 
 - 🇧🇷 **Português do Brasil como idioma padrão** — toda a interface, instalador e documentação essencial em pt-BR;
 - 💬 **Tooltips auto-explicativos** — passe o mouse (ou toque) sobre qualquer função do menu, botão ou indicador para ver uma explicação em português do que ela faz;
-- 🛒 **Loja de Revenda secundária** — painel de loja para revendedores integrado por API ao painel principal (diretório `loja-revenda/`).
+- 🛒 **OrangeLoja — loja de revenda integrada** — catálogo, carteira e pedidos cumpridos automaticamente pela API do painel (diretório `loja-revenda/`);
+- 🎨 **Tema Orange** — identidade visual própria com acento laranja em todo o painel e nas telas de login.
 
-> 📜 **Aviso legal**: este projeto é um fork do [XC_VM](https://github.com/Vateron-Media/XC_VM) da Vateron Media, distribuído sob a licença **AGPL-3.0**. A licença original está preservada no arquivo [`LICENSE`](LICENSE) e todas as alterações deste fork permanecem open-source nos termos da AGPL-3.0. Este projeto é independente e não é afiliado à Vateron Media nem ao Xtream Codes original.
+> 📜 **Licença**: software livre distribuído sob a **GNU AGPL-3.0** — veja o arquivo [`LICENSE`](LICENSE). Projeto independente, sem afiliação com marcas de terceiros.
 
 ---
 
 ## 📑 Índice
 
 1. [Visão geral](#-visão-geral)
-2. [O que mudou nesta versão](#-o-que-mudou-nesta-versão)
-3. [Documentação](#-documentação)
-4. [Sistemas operacionais suportados](#-sistemas-operacionais-suportados)
-5. [Instalação rápida](#-instalação-rápida)
-6. [Gerenciamento de serviços](#-gerenciamento-de-serviços)
-7. [Solução de problemas](#-solução-de-problemas)
-8. [Estrutura do projeto](#-estrutura-do-projeto)
-9. [Requisitos mínimos](#-requisitos-mínimos)
-10. [Funcionalidades](#-funcionalidades)
-11. [Licença](#-licença)
+2. [Destaques do OrangeXCVM](#-destaques-do-orangexcvm)
+3. [Capturas de tela](#-capturas-de-tela)
+4. [Documentação](#-documentação)
+5. [Sistemas operacionais suportados](#-sistemas-operacionais-suportados)
+6. [Instalação rápida](#-instalação-rápida)
+7. [Gerenciamento de serviços](#-gerenciamento-de-serviços)
+8. [Solução de problemas](#-solução-de-problemas)
+9. [Estrutura do projeto](#-estrutura-do-projeto)
+10. [Requisitos mínimos](#-requisitos-mínimos)
+11. [Funcionalidades](#-funcionalidades)
+12. [Roadmap](#-roadmap)
+13. [Licença](#-licença)
 
 ---
 
@@ -30,22 +35,21 @@
 
 O painel gerencia streaming ao vivo e VOD (filmes e séries), balanceamento de carga entre servidores, controle completo de linhas/usuários e revendedores, guia de programação (EPG) e segurança reforçada. A interface administrativa e o painel do revendedor já vêm configurados em **português do Brasil** por padrão — nenhum ajuste é necessário após a instalação.
 
-Para quem preferir outros idiomas, os originais continuam disponíveis: **Configurações → Interface → Idioma da Interface** (ou no menu de perfil) alterna entre pt-BR, inglês, espanhol, russo, árabe, alemão, francês, búlgaro e outros.
+Para quem preferir outros idiomas, eles continuam disponíveis: **Configurações → Interface → Idioma da Interface** (ou no menu de perfil) alterna entre pt-BR, inglês, espanhol, russo, árabe, alemão, francês, búlgaro e outros.
 
-## 🍊 O que mudou nesta versão
+## 🍊 Destaques do OrangeXCVM
 
 | Recurso | Descrição |
 | --- | --- |
 | **Idioma padrão pt-BR** | O arquivo `src/Core/Localization/lang/pt-BR.ini` traz todas as ~3.100 chaves de interface traduzidas; instalador, banco de dados e fallbacks iniciam em português. |
 | **Tooltips explicativos** | Motor `xcvm-tooltips.js` + dicionário `xcvm-tooltips-data.js`: explicações em pt-BR para cada item do menu administrativo e de revenda, ações comuns (salvar, excluir, buscar...) e indicadores do painel. Funciona também com conteúdo carregado por AJAX e em telas de toque. |
-| **Loja de Revenda** | Aplicação PHP independente em `loja-revenda/` — loja secundária onde revendedores compram créditos/pacotes via API do painel principal. Veja [`loja-revenda/README.md`](loja-revenda/README.md). |
+| **OrangeLoja** | Aplicação PHP independente em `loja-revenda/` — loja de revenda com catálogo, carteira, pedidos cumpridos via API do painel e **modo demo SQLite** que sobe sem MySQL em 1 minuto. Veja [`loja-revenda/README.md`](loja-revenda/README.md). |
+| **Tema Orange** | Skin visual própria (`assets/xcvm/theme-orange.css`): acento laranja em botões, formulários, menu lateral e telas de login — só apresentação, sem mudanças funcionais. |
 | **Instalador em pt-BR** | O script `install` apresenta todas as mensagens em português do Brasil. |
-
-Tudo o mais permanece idêntico ao XC_VM upstream; o código de streaming, APIs e banco de dados não foram alterados, o que mantém compatibilidade com atualizações futuras do projeto original.
 
 ## 🖼️ Capturas de tela
 
-Interface real do OrangeXCVM renderizada com o pacote pt-BR (capturas do modo demonstração):
+Interface real do OrangeXCVM renderizada com o pacote pt-BR e o tema Orange (capturas do modo demonstração):
 
 | Painel administrativo | Tooltip auto-explicativo |
 | --- | --- |
@@ -67,13 +71,12 @@ As capturas do painel usam dados de demonstração (valores zerados onde a API r
 
 ## 📚 Documentação
 
-- [`docs/pt-br/`](docs/pt-br/) — guias essenciais em português (instalação, idiomas, loja de revenda).
-- [`docs/en/`](docs/en/) — documentação completa original (inglês).
-- [`README.en.md`](README.en.md) — README completo do projeto upstream em inglês.
+- [`docs/pt-br/`](docs/pt-br/) — guias essenciais em português (instalação, idiomas, loja de revenda, roadmap).
+- [`docs/en/`](docs/en/) — documentação técnica completa (inglês).
 
 ## 🐧 Sistemas operacionais suportados
 
-Binários específicos por distribuição são baixados automaticamente durante a instalação (PHP e Nginx do [XC_VM_Binaries](https://github.com/Vateron-Media/XC_VM_Binaries), FFmpeg do [XC_VM_FFMPEG](https://github.com/Vateron-Media/XC_VM_FFMPEG)).
+Binários específicos por distribuição (PHP, Nginx e FFmpeg compilados) são baixados automaticamente durante a instalação.
 
 | Distribuição | Versões | Status |
 | --- | --- | --- |
@@ -103,10 +106,6 @@ sudo python3 install
 ```
 
 O instalador pergunta o domínio/IP, cria o banco de dados e sobe todos os serviços. Ao final, acesse o painel pela porta exibida no terminal.
-
-### 🧪 Instalar a partir do upstream (inglês)
-
-Se preferir instalar direto do projeto original, siga as instruções em [`README.en.md`](README.en.md#-quick-install).
 
 ## 🧰 Gerenciamento de serviços
 
@@ -139,11 +138,12 @@ cat /home/xc_vm/bin/php/var/log/php-fpm.log
 ## 📂 Estrutura do projeto
 
 ```text
-├─ docs/          # 📚 Documentação (en/ completa, pt-br/ essencial)
+├─ docs/          # 📚 Documentação (en/ técnica, pt-br/ essencial)
 ├─ lb_configs/    # ⚙️ Configurações do Balanceador de Carga (LB)
 ├─ src/           # 💻 Código principal do painel
-│   └─ Public/assets/admin/js/xcvm-tooltips*.js  # 💬 Sistema de tooltips pt-BR
-├─ loja-revenda/  # 🛒 Loja de revenda secundária (API do painel)
+│   ├─ Public/assets/admin/js/xcvm-tooltips*.js   # 💬 Sistema de tooltips pt-BR
+│   └─ Public/assets/admin/xcvm/theme-orange.css  # 🎨 Tema visual Orange
+├─ loja-revenda/  # 🛒 OrangeLoja — loja de revenda integrada
 └─ install        # 🧙 Instalador (mensagens em pt-BR)
 ```
 
@@ -164,13 +164,14 @@ cat /home/xc_vm/bin/php/var/log/php-fpm.log
 - ✅ Gestão completa de VOD (filmes/séries com TMDB)
 - ✅ Painel de administrador e de revendedor em pt-BR
 - ✅ Códigos de ativação, sub-revendedores e créditos
-- ✅ Patches de segurança mantidos do upstream
+- ✅ Loja de revenda com carteira, PIX e cumprimento automático
 - ✅ Tooltips auto-explicativos em toda a interface
+- ✅ Tema visual Orange com identidade própria
+
+## 🗺️ Roadmap
+
+Prioridades de evolução em [`docs/pt-br/melhorias.md`](docs/pt-br/melhorias.md): PIX automático na loja, notificações, relatórios de vendas, monitor de qualidade de fontes, testes automatizados e Docker.
 
 ## 📜 Licença
 
-Distribuído sob a **GNU Affero General Public License v3.0** — o mesmo do projeto upstream. Veja [`LICENSE`](LICENSE).
-
-- Projeto original: [Vateron-Media/XC_VM](https://github.com/Vateron-Media/XC_VM)
-- Este fork: [Astaroth0c/OrangeXCVM](https://github.com/Astaroth0c/OrangeXCVM)
-- Alterações deste fork (tradução pt-BR, tooltips, loja de revenda) são contribuições de código aberto sob os mesmos termos da AGPL-3.0.
+Distribuído sob a **GNU Affero General Public License v3.0** — veja [`LICENSE`](LICENSE). Alterações e componentes próprios deste projeto também são contribuições de código aberto nos mesmos termos da AGPL-3.0.

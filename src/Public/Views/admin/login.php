@@ -83,7 +83,7 @@ if (!isset($_SESSION['hash'])) {
     $rTwoFactor = $rRecovery === null ? TwoFactor::pending('admin') : null;
 
     // Both designs share the same sign-in form and authentication handling.
-    $rBrand  = ($rSettings['server_name'] ?? '') ?: 'XC_VM';
+    $rBrand  = ($rSettings['server_name'] ?? '') ?: 'OrangeXCVM';
     $rStatusMessages = [
         STATUS_FAILURE         => 'login_message_1',
         STATUS_INVALID_CODE    => 'login_message_2',
@@ -112,14 +112,14 @@ if (!isset($_SESSION['hash'])) {
             <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap">
             <link rel="stylesheet" href="assets/vendor/css/bootstrap.css">
             <link rel="stylesheet" href="assets/vendor/css/custom.css">
-            <link rel="stylesheet" href="assets/xcvm/login-classic.css?v=3">
+            <link rel="stylesheet" href="assets/xcvm/login-classic.css?v=4">
             <script src="assets/xcvm/login-theme.js?v=3"></script>
             <script defer src="https://cdn.jsdelivr.net/npm/@tsparticles/engine@4/tsparticles.engine.min.js"></script>
             <script defer src="https://cdn.jsdelivr.net/npm/@tsparticles/slim@4/tsparticles.slim.bundle.min.js"></script>
             <script defer src="assets/xcvm/login-particles.js?v=6"></script>
         <?php else: ?>
             <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Share+Tech+Mono&display=swap">
-            <link rel="stylesheet" href="assets/xcvm/login.css?v=scifi-1">
+            <link rel="stylesheet" href="assets/xcvm/login.css?v=scifi-2">
         <?php endif; ?>
         <?php if ($rIsRtl): ?>
             <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap">

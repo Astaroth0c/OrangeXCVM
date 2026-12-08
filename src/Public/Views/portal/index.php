@@ -49,6 +49,7 @@ $initialCode = trim((string)($_GET['code'] ?? ''));
     <link rel="stylesheet" href="/assets/admin/vendor/css/bootstrap.css">
     <link rel="stylesheet" href="/assets/admin/vendor/css/custom.css">
     <link rel="stylesheet" href="/assets/admin/xcvm/custom.css">
+    <link rel="stylesheet" href="/assets/admin/xcvm/theme-orange.css?v=2">
 
     <style>
         :root {
