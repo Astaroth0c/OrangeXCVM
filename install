@@ -1152,8 +1152,46 @@ def ensure_public_dir():
             printc(f'Falha ao ajustar a pasta Public: {e} / {e2}', col.FAIL)
 
 
+def build_panel_archive_from_src():
+    'Empacotar o painel do próprio fork (./src) em xc_vm.tar.gz para instalação.'
+    src_dir = os.path.join(os.getcwd(), "src")
+    if not os.path.isfile(os.path.join(src_dir, "console.php")) or not os.path.isdir(
+        os.path.join(src_dir, "Public")
+    ):
+        return False
+
+    printc(
+        'Fonte do OrangeXCVM encontrada em ./src — empacotando painel próprio...', col.OKBLUE
+    )
+    archive_path = "./xc_vm.tar.gz"
+    try:
+        with tarfile.open(archive_path, "w:gz") as tar_ref:
+            # RELEASE_ID: identidade do build, lida pelo ConstantsInitializer.
+            with io.open("./RELEASE_ID", "w", encoding="utf-8") as rid:
+                rid.write(f"OrangeXCVM local build {time.strftime('%Y-%m-%d %H:%M:%S')}\n")
+            try:
+                tar_ref.add("./RELEASE_ID", arcname="./RELEASE_ID")
+            finally:
+                os.remove("./RELEASE_ID")
+            for entry in sorted(os.listdir(src_dir)):
+                tar_ref.add(os.path.join(src_dir, entry), arcname="./" + entry)
+    except Exception as e:
+        printc(f'Falha ao empacotar ./src: {e}', col.FAIL)
+        if os.path.exists("./RELEASE_ID"):
+            os.remove("./RELEASE_ID")
+        return False
+
+    if not is_valid_tar(archive_path):
+        printc('O pacote gerado a partir de ./src falhou na validação', col.FAIL)
+        return False
+
+    size_mb = os.path.getsize(archive_path) / (1024 * 1024)
+    printc(f'xc_vm.tar.gz gerado de ./src ({size_mb:.1f} MB)', col.OKGREEN)
+    return True
+
+
 def download_xc_vm():
-    'Baixar o OrangeXCVM dos lançamentos do GitHub'
+    'Baixar o painel dos lançamentos do GitHub (fallback quando ./src não existe)'
     printc('Verificando arquivos de instalação do OrangeXCVM...', col.OKBLUE)
 
     # Check if valid files already exist locally
@@ -1970,6 +2008,12 @@ if __name__ == "__main__":
         if response != "Y":
             sys.exit(1)
         printc('Continuando com a instalação...', col.WARNING)
+
+    # Preferir a fonte do próprio fork: se ./src existir, empacotar o painel
+    # local (tema Orange, logo e idioma do OrangeXCVM) em vez de instalar o
+    # zip do upstream, que traria a identidade original de volta.
+    if build_panel_archive_from_src():
+        printc('Painel OrangeXCVM empacotado de ./src — identidade própria aplicada.', col.OKGREEN)
 
     # Try to download XC_VM if not present
     has_valid_archive = False
