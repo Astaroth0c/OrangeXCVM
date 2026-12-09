@@ -666,9 +666,9 @@ def install_distribution_binaries(dist_id, version):
             f"Extracting {display_name} binários para local temporário...", col.OKBLUE
         )
         with tarfile.open(temp_tar_file, "r:gz") as tar:
-            tar.extractall(
-                path=temp_extract_dir, members=_safe_tar_members(tar, temp_extract_dir)
-            )
+            links_created = _extract_tar_with_links(tar, temp_extract_dir)
+            if links_created:
+                printc(f"{links_created} links simbólicos internos recriados com segurança", col.OKGREEN)
 
         # Auto-detect directory structure
         major = version.split(".")[0]
@@ -987,29 +987,108 @@ def generate_self_signed_cert():
     printc('Certificado autoassinado gerado.', col.OKGREEN)
 
 
-def _safe_tar_members(tar, dest):
-    'Rejeitar links e membros fora do dest antes de extrair qualquer coisa.'
+def _validate_tar_member(member, dest):
+    'Validar membro TAR: caminho dentro do dest e alvo de link seguro.'
     dest = os.path.realpath(dest)
+    member_path = os.path.realpath(os.path.join(dest, member.name))
+    if not member_path.startswith(dest + os.sep) and member_path != dest:
+        raise ValueError(f"archive path escapes destination: {member.name}")
+    if member.issym() or member.islnk():
+        target = member.linkname
+        if member.issym() and os.path.isabs(target):
+            raise ValueError(f"archive link is not allowed (absolute target): {member.name}")
+        if member.issym():
+            link_dest = os.path.realpath(os.path.join(os.path.dirname(member_path), target))
+        else:
+            link_dest = os.path.realpath(os.path.join(dest, target))
+        if not link_dest.startswith(dest + os.sep) and link_dest != dest:
+            raise ValueError(f"archive link escapes destination: {member.name}")
+
+
+def _safe_tar_members(tar, dest):
+    'Validar todos os membros TAR (links internos seguros permitidos) antes de extrair.'
     for member in tar.getmembers():
-        if member.issym() or member.islnk():
-            raise ValueError(f"archive link is not allowed: {member.name}")
-        member_path = os.path.realpath(os.path.join(dest, member.name))
-        if not member_path.startswith(dest + os.sep) and member_path != dest:
-            raise ValueError(f"archive path escapes destination: {member.name}")
+        _validate_tar_member(member, dest)
         yield member
+
+
+def _extract_tar_with_links(tar, dest):
+    'Extrair TAR: arquivos regulares primeiro, depois links internos seguros.'
+    dest = os.path.realpath(dest)
+    members = list(tar.getmembers())
+    for member in members:
+        _validate_tar_member(member, dest)
+    regular = [m for m in members if not (m.issym() or m.islnk())]
+    links = [m for m in members if m.issym() or m.islnk()]
+    try:
+        tar.extractall(path=dest, members=regular, filter="fully_trusted")
+    except TypeError:
+        # Python < 3.12 não aceita o parâmetro filter
+        tar.extractall(path=dest, members=regular)
+    for member in links:
+        link_path = os.path.join(dest, member.name)
+        target = member.linkname
+        if member.issym():
+            resolved = os.path.realpath(os.path.join(os.path.dirname(link_path), target))
+        else:
+            resolved = os.path.realpath(os.path.join(dest, target))
+        os.makedirs(os.path.dirname(link_path), exist_ok=True)
+        if os.path.lexists(link_path):
+            if os.path.isdir(link_path) and not os.path.islink(link_path):
+                shutil.rmtree(link_path)
+            else:
+                os.remove(link_path)
+        if member.issym():
+            os.symlink(target, link_path)
+        else:
+            os.link(resolved, link_path)
+    return len(links)
+
+
+def _validate_zip_member(archive, member, dest):
+    'Validar membro ZIP: caminho dentro do dest e alvo de link seguro.'
+    dest = os.path.realpath(dest)
+    mode = member.external_attr >> 16
+    member_path = os.path.realpath(os.path.join(dest, member.filename))
+    if not member_path.startswith(dest + os.sep) and member_path != dest:
+        raise ValueError(f"archive path escapes destination: {member.filename}")
+    if stat.S_ISLNK(mode):
+        target = archive.read(member).decode("utf-8", "surrogateescape")
+        if target.startswith("/") or target.startswith("\\") or (len(target) > 1 and target[1] == ":"):
+            raise ValueError(f"archive link is not allowed (absolute target): {member.filename}")
+        link_dest = os.path.realpath(os.path.join(os.path.dirname(member_path), target))
+        if not link_dest.startswith(dest + os.sep) and link_dest != dest:
+            raise ValueError(f"archive link escapes destination: {member.filename}")
 
 
 def _safe_zip_members(archive, dest):
-    'Rejeitar links ZIP e membros fora do dest antes de extrair qualquer coisa.'
-    dest = os.path.realpath(dest)
+    'Validar todos os membros ZIP (links internos seguros permitidos) antes de extrair.'
     for member in archive.infolist():
-        mode = member.external_attr >> 16
-        member_path = os.path.realpath(os.path.join(dest, member.filename))
-        if stat.S_ISLNK(mode):
-            raise ValueError(f"archive link is not allowed: {member.filename}")
-        if not member_path.startswith(dest + os.sep) and member_path != dest:
-            raise ValueError(f"archive path escapes destination: {member.filename}")
+        _validate_zip_member(archive, member, dest)
         yield member
+
+
+def _zip_extract_with_links(archive, dest):
+    'Extrair ZIP: arquivos regulares primeiro, depois symlinks internos seguros.'
+    dest = os.path.realpath(dest)
+    members = archive.infolist()
+    for member in members:
+        _validate_zip_member(archive, member, dest)
+    regular, links = [], []
+    for member in members:
+        (links if stat.S_ISLNK(member.external_attr >> 16) else regular).append(member)
+    archive.extractall(path=dest, members=regular)
+    for member in links:
+        link_path = os.path.join(dest, member.filename)
+        target = archive.read(member).decode("utf-8", "surrogateescape")
+        os.makedirs(os.path.dirname(link_path), exist_ok=True)
+        if os.path.lexists(link_path):
+            if os.path.isdir(link_path) and not os.path.islink(link_path):
+                shutil.rmtree(link_path)
+            else:
+                os.remove(link_path)
+        os.symlink(target, link_path)
+    return len(links)
 
 
 def is_valid_zip(file_path):
@@ -1531,9 +1610,8 @@ def extract_archive(archive_path):
                     f"Archive contains {len(members)} arquivos/diretórios", col.OKGREEN
                 )
 
-                # Extract with path traversal protection
-                safe = list(_safe_tar_members(tar, "/home/xc_vm/"))
-                tar.extractall(path="/home/xc_vm/", members=safe)
+                # Extract with path traversal protection (links internos seguros são recriados)
+                _extract_tar_with_links(tar, "/home/xc_vm/")
                 printc('Extração bem-sucedida', col.OKGREEN)
                 return True
         except Exception as e:
@@ -1543,11 +1621,10 @@ def extract_archive(archive_path):
     elif archive_path.endswith(".zip"):
         try:
             with zipfile.ZipFile(archive_path, "r") as zip_ref:
-                safe = list(_safe_zip_members(zip_ref, "/home/xc_vm/"))
-                file_list = [member.filename for member in safe]
+                file_list = [member.filename for member in zip_ref.infolist()]
                 printc(f"Archive contains {len(file_list)} files", col.OKGREEN)
 
-                zip_ref.extractall(path="/home/xc_vm/", members=safe)
+                _zip_extract_with_links(zip_ref, "/home/xc_vm/")
                 printc("Extraction successful", col.OKGREEN)
 
                 # Check if zip contains nested tar.gz
