@@ -2557,6 +2557,9 @@ if __name__ == "__main__":
     # Save credentials in the format you requested
     printc('Salvando credenciais', col.OKBLUE)
 
+    # Resolvido aqui para ambos os arquivos de credenciais levarem a URL completa.
+    server_ip = getIP()
+
     # Save to /root/credentials.txt
     write_secret(
         "/root/credentials.txt",
@@ -2565,7 +2568,9 @@ if __name__ == "__main__":
         f"Password: {root_password}\n\n"
         f"XC_VM Username: {rUsername}\n"
         f"XC_VM Password: {rPassword}\n"
-        f"Database: {rDatabase}\n",
+        f"Database: {rDatabase}\n\n"
+        f"Admin Access Code: {admin_code}\n"
+        f"Admin panel URL: http://{server_ip}:{http_port}/{admin_code}\n",
     )
 
     # Also save to installer directory (like original install script). The
@@ -2578,7 +2583,8 @@ if __name__ == "__main__":
         f"MariaDB Username: {rUsername}\n"
         f"MariaDB Password: {rPassword}\n"
         f"Database: {rDatabase}\n"
-        f"Admin Access Code: {admin_code}\n",
+        f"Admin Access Code: {admin_code}\n"
+        f"Admin panel URL: http://{server_ip}:{http_port}/{admin_code}\n",
     )
 
     # Remove the old mariadb_root_password.txt file if it exists
@@ -2660,9 +2666,6 @@ if __name__ == "__main__":
 
     # Final restart
     run_command("service xc_vm restart")
-
-    # Get server IP
-    server_ip = getIP()
 
     ##################################################
     # FINISHED - SHOW SUMMARY                        #
