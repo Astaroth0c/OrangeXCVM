@@ -1111,6 +1111,47 @@ def is_valid_tar(file_path):
         return False
 
 
+def ensure_public_dir():
+    'Garantir que /home/xc_vm/Public exista no caminho que o Nginx espera (root /home/xc_vm/Public/).'
+    public_dir = "/home/xc_vm/Public"
+    if os.path.isdir(public_dir) and not os.path.islink(public_dir):
+        return
+
+    # Zips variantes podem aninhar a pasta (ex.: src/Public); o release oficial
+    # traz ./Public na raiz do xc_vm.tar.gz. Procurar os locais conhecidos.
+    candidates = [
+        "/home/xc_vm/src/Public",
+        "/home/xc_vm/xc_vm/Public",
+        "/home/xc_vm/XC_VM/Public",
+        "/home/xc_vm/html/Public",
+    ]
+    source = None
+    for candidate in candidates:
+        if os.path.isdir(candidate) and not os.path.islink(candidate):
+            source = candidate
+            break
+
+    if not source:
+        printc(
+            'Aviso: pasta Public não encontrada após a extração; o painel web pode retornar 404.',
+            col.WARNING,
+        )
+        return
+
+    if os.path.lexists(public_dir):
+        os.remove(public_dir)
+    try:
+        os.symlink(source, public_dir)
+        printc(f'Pasta Public vinculada: {public_dir} -> {source}', col.OKGREEN)
+    except OSError as e:
+        # Fallback: mover a pasta quando symlink não for possível (ex.: filesystem sem suporte)
+        try:
+            shutil.move(source, public_dir)
+            printc(f'Pasta Public movida de {source} para {public_dir}', col.OKGREEN)
+        except Exception as e2:
+            printc(f'Falha ao ajustar a pasta Public: {e} / {e2}', col.FAIL)
+
+
 def download_xc_vm():
     'Baixar o OrangeXCVM dos lançamentos do GitHub'
     printc('Verificando arquivos de instalação do OrangeXCVM...', col.OKBLUE)
@@ -2120,6 +2161,10 @@ if __name__ == "__main__":
         sys.exit(1)
     else:
         printc('XC_VM extraído com sucesso', col.OKGREEN)
+
+    # Garantir que a pasta Public fique no caminho que o Nginx espera
+    # (root /home/xc_vm/Public/); zips variantes podem aninhar em src/.
+    ensure_public_dir()
 
     # Replace the shipped placeholder cert with a unique per-install one
     # (before nginx is started further below).
