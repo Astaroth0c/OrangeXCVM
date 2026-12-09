@@ -2672,8 +2672,9 @@ if __name__ == "__main__":
     printc('INSTALAÇÃO CONCLUÍDA COM SUCESSO!', col.OKGREEN, 1)
 
     printc(f"Distribution: {dist_info['id']} {dist_info['version']}", col.OKGREEN)
-    printc(f"Panel address: http://{server_ip}:{http_port}/", col.OKBLUE)
-    printc('Use o Código de Acesso do Administrador do arquivo de credenciais para continuar a configuração.', col.OKBLUE)
+    printc(f"Admin panel: http://{server_ip}:{http_port}/{admin_code}", col.OKGREEN)
+    printc('Abra o endereço acima no navegador — o código de acesso já está incluído na URL.', col.OKBLUE)
+    printc('A raiz (/) não serve o painel por segurança; o código também está em /root/credentials.txt.', col.OKBLUE)
     printc(f"Total RAM: {total_ram_mb}MB", col.OKGREEN)
 
     printc('Credenciais foram salvas em:', col.OKBLUE)
