@@ -745,6 +745,11 @@ def install_distribution_binaries(dist_id, version):
             col.OKBLUE,
         )
 
+        # Reinstall over a running panel: os daemons mantêm os binários abertos
+        # e o copy falha com 'Text file busy'. Parar o serviço antes de
+        # substituir os arquivos; o fluxo reinicia tudo no fim da instalação.
+        run_command("systemctl stop xc_vm || true")
+
         # Recursively walk source directory files
         for root, dirs, files in os.walk(source_bin_dir):
             # Calculate relative path from source directory
@@ -766,8 +771,13 @@ def install_distribution_binaries(dist_id, version):
                 # Create directories if needed
                 os.makedirs(os.path.dirname(target_file), exist_ok=True)
 
-                # Copy file (overwriting if exists)
-                shutil.copy2(source_file, target_file)
+                # Copy file (overwriting if exists). Um binário em execução
+                # bloqueia a reescrita in-place ('Text file busy'), então
+                # escrever em um temporário irmão e renomear por cima — o
+                # rename não toca no inode em uso pelo processo.
+                tmp_file = target_file + ".xcvm_tmp"
+                shutil.copy2(source_file, tmp_file)
+                os.replace(tmp_file, target_file)
                 # printc(f"Updated: {target_file}", col.OKBLUE)
 
         printc(f"{display_name} binários atualizados com sucesso", col.OKGREEN)
