@@ -999,7 +999,7 @@ def _restart_xc_vm_service():
 
 
 def wait_mariadb_ready(attempts=45):
-    'Esperar o MariaDB aceitar conexões (socket); diagnosticar com o journal se não subir.'
+    'Esperar o MariaDB aceitar conexões (socket). True quando responder.'
     for _ in range(attempts):
         ret, _, _ = run_command(
             "mysqladmin --silent ping 2>/dev/null || mariadb-admin --silent ping 2>/dev/null",
@@ -1008,20 +1008,65 @@ def wait_mariadb_ready(attempts=45):
         if ret == 0:
             return True
         time.sleep(1)
-
-    printc('MariaDB não respondeu — últimas linhas do journal:', col.WARNING)
-    ret, out, err = run_command("journalctl -u mariadb --no-pager -n 25", capture_output=True)
-    if ret == 0 and out:
-        print(out)
-    else:
-        printc('journalctl indisponível para detalhar a falha do MariaDB', col.WARNING)
     return False
 
 
+def _print_mariadb_diagnostics():
+    'Mostrar journal, error.log, disco e memória — o motivo real da falha.'
+    printc('Diagnóstico do MariaDB — journal:', col.WARNING)
+    ret, out, err = run_command("journalctl -u mariadb --no-pager -n 25", capture_output=True)
+    if ret == 0 and out:
+        print(out)
+    ret, out, err = run_command("tail -n 30 /var/log/mysql/error.log 2>/dev/null", capture_output=True)
+    if ret == 0 and out:
+        printc('/var/log/mysql/error.log (o erro real do mariadbd):', col.WARNING)
+        print(out)
+    ret, out, err = run_command("df -h / /var/lib/mysql 2>/dev/null | tail -2; free -m | head -2", capture_output=True)
+    if ret == 0 and out:
+        printc('Disco e memória:', col.WARNING)
+        print(out)
+
+
 def restart_mariadb_checked():
-    'Reiniciar o MariaDB e esperar o socket responder; sem restart cego.'
+    'Reiniciar o MariaDB: validar a config antes, esperar o socket e recuperar sem galera se preciso.'
+    # Pré-voo: opção desconhecida na config derruba o mariadbd na inicialização.
+    # Validar ANTES do restart — uma config quebrada nunca pode derrubar um
+    # serviço que está rodando.
+    ret_p, out_p, err_p = run_command(
+        "mariadbd --help --verbose 2>&1 | grep -iE 'unknown variable|unknown option' | head -5",
+        capture_output=True,
+    )
+    if ret_p == 0 and out_p:
+        printc('A configuração do MariaDB foi rejeitada — motivo:', col.FAIL)
+        print(out_p)
+        return False
+
     run_command("systemctl restart mariadb || systemctl start mariadb || true")
-    return wait_mariadb_ready()
+    if wait_mariadb_ready():
+        return True
+
+    # O ExecStart do Debian roda galera_recovery antes do mariadbd; quando
+    # essa etapa falha, o systemd recusa iniciar (o clássico status=7/
+    # NOTRUNNING). Em servidor standalone (sem Galera), sobrescrever o
+    # ExecStart sem o recovery é a recuperação documentada.
+    printc('Start falhou — tentando iniciar sem a etapa galera_recovery...', col.OKBLUE)
+    run_command("systemctl stop mariadb || true")
+    override = "/etc/systemd/system/mariadb.service.d/xcvm-standalone.conf"
+    os.makedirs(os.path.dirname(override), exist_ok=True)
+    with io.open(override, "w", encoding="utf-8") as f:
+        f.write(
+            "[Service]\n"
+            "ExecStart=\n"
+            'ExecStart=/bin/sh -c "exec /usr/sbin/mariadbd $MYSQLD_OPTS $_WSREP_NEW_CLUSTER"\n'
+        )
+    run_command("systemctl daemon-reload")
+    run_command("systemctl start mariadb || true")
+    if wait_mariadb_ready():
+        printc('MariaDB recuperado com ExecStart standalone (sem galera_recovery)', col.OKGREEN)
+        return True
+
+    _print_mariadb_diagnostics()
+    return False
 
 
 def generate_self_signed_cert():
@@ -1482,9 +1527,8 @@ def secure_mariadb_installation(root_password, dist_info=None):
 
     if ret != 0:
         printc('Iniciando serviço MariaDB', col.OKBLUE)
-        run_command("systemctl start mariadb || systemctl restart mariadb || true")
-        if not wait_mariadb_ready():
-            printc('MariaDB não pôde ser iniciado — veja o journal acima', col.FAIL)
+        if not restart_mariadb_checked():
+            printc('MariaDB não pôde ser iniciado — veja o diagnóstico acima', col.FAIL)
             sys.exit(1)
 
     # Get MariaDB version to determine syntax
@@ -1601,6 +1645,15 @@ log_error = /var/log/mysql/error.log"""
     if not restart_mariadb_checked():
         printc('Falha ao reiniciar o MariaDB após a configuração de segurança', col.FAIL)
         sys.exit(1)
+
+    # Credenciais para os scripts do Debian: o debian-start roda o
+    # mariadb-upgrade sem senha e falha com Access denied depois que o root
+    # é convertido para senha (erro "FATAL ERROR: Upgrade failed" no journal).
+    # Arquivo 0600, leitura só pelo root.
+    write_secret(
+        "/root/.my.cnf",
+        "[client]\nuser=root\npassword=" + root_password + "\n",
+    )
 
     # Don't create /root/mariadb_root_password.txt, only use /root/credentials.txt
     printc('Reforço de segurança do MariaDB concluído', col.OKGREEN)
