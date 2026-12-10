@@ -1068,6 +1068,36 @@ def restart_mariadb_checked():
     return False
 
 
+def _wait_panel_ready(http_port, attempts=30):
+    'Esperar o serviço xc_vm ativo e o nginx do painel escutando na porta HTTP.'
+    for _ in range(attempts):
+        ret_svc, _, _ = run_command("systemctl is-active xc_vm", capture_output=True)
+        ret_port, _, _ = run_command(
+            f"ss -tln 2>/dev/null | grep -qE ':{http_port}[[:space:]]'",
+            capture_output=True,
+        )
+        if ret_svc == 0 and ret_port == 0:
+            return True
+        time.sleep(1)
+    return False
+
+
+def _print_panel_diagnostics():
+    'Mostrar por que o painel não subiu: journal do serviço e portas abertas.'
+    printc('Diagnóstico do painel — journal do xc_vm:', col.WARNING)
+    ret, out, err = run_command("journalctl -u xc_vm --no-pager -n 30", capture_output=True)
+    if ret == 0 and out:
+        print(out)
+    ret, out, err = run_command(
+        "ss -tlnp 2>/dev/null | grep -E ':(80|443|8080)[[:space:]]' "
+        "|| echo 'nada escutando em 80/443/8080'",
+        capture_output=True,
+    )
+    if ret == 0 and out:
+        printc('Portas escutando:', col.WARNING)
+        print(out)
+
+
 def generate_self_signed_cert():
     """Generate a fresh, per-install self-signed TLS certificate for nginx.
 
@@ -2878,15 +2908,27 @@ if __name__ == "__main__":
 
     time.sleep(3)
 
-    # Final restart
-    run_command("service xc_vm restart")
+    # Final restart — verificado: restart cego aqui deixava install "perfeito"
+    # com a porta 80 recusando conexão (ERR_CONNECTION_REFUSED no navegador).
+    run_command("systemctl restart xc_vm")
+    panel_up = _wait_panel_ready(http_port)
 
     ##################################################
     # FINISHED - SHOW SUMMARY                        #
     ##################################################
 
-    printc("=" * 60, col.OKGREEN)
-    printc('INSTALAÇÃO CONCLUÍDA COM SUCESSO!', col.OKGREEN, 1)
+    if not panel_up:
+        printc("=" * 60, col.FAIL)
+        printc('A INSTALAÇÃO TERMINOU, MAS O PAINEL NÃO ESTÁ NO AR!', col.FAIL, 1)
+        printc('A porta HTTP não respondeu após o restart do serviço. Motivo:', col.FAIL)
+        _print_panel_diagnostics()
+        printc(
+            'Corrigido o motivo acima, rode: systemctl restart xc_vm',
+            col.WARNING,
+        )
+    else:
+        printc("=" * 60, col.OKGREEN)
+        printc('INSTALAÇÃO CONCLUÍDA COM SUCESSO!', col.OKGREEN, 1)
 
     printc(f"Distribution: {dist_info['id']} {dist_info['version']}", col.OKGREEN)
     printc(f"Admin panel: http://{server_ip}:{http_port}/{admin_code}", col.OKGREEN)
