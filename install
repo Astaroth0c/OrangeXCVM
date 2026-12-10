@@ -998,6 +998,32 @@ def _restart_xc_vm_service():
         pass
 
 
+def wait_mariadb_ready(attempts=45):
+    'Esperar o MariaDB aceitar conexões (socket); diagnosticar com o journal se não subir.'
+    for _ in range(attempts):
+        ret, _, _ = run_command(
+            "mysqladmin --silent ping 2>/dev/null || mariadb-admin --silent ping 2>/dev/null",
+            capture_output=True,
+        )
+        if ret == 0:
+            return True
+        time.sleep(1)
+
+    printc('MariaDB não respondeu — últimas linhas do journal:', col.WARNING)
+    ret, out, err = run_command("journalctl -u mariadb --no-pager -n 25", capture_output=True)
+    if ret == 0 and out:
+        print(out)
+    else:
+        printc('journalctl indisponível para detalhar a falha do MariaDB', col.WARNING)
+    return False
+
+
+def restart_mariadb_checked():
+    'Reiniciar o MariaDB e esperar o socket responder; sem restart cego.'
+    run_command("systemctl restart mariadb || systemctl start mariadb || true")
+    return wait_mariadb_ready()
+
+
 def generate_self_signed_cert():
     """Generate a fresh, per-install self-signed TLS certificate for nginx.
 
@@ -1456,8 +1482,10 @@ def secure_mariadb_installation(root_password, dist_info=None):
 
     if ret != 0:
         printc('Iniciando serviço MariaDB', col.OKBLUE)
-        run_command("systemctl start mariadb")
-        time.sleep(5)
+        run_command("systemctl start mariadb || systemctl restart mariadb || true")
+        if not wait_mariadb_ready():
+            printc('MariaDB não pôde ser iniciado — veja o journal acima', col.FAIL)
+            sys.exit(1)
 
     # Get MariaDB version to determine syntax
     printc('Verificando versão MariaDB...', col.OKBLUE)
@@ -1570,8 +1598,9 @@ log_error = /var/log/mysql/error.log"""
     run_command("mkdir -p /var/log/mysql && chown mysql:mysql /var/log/mysql")
 
     # Restart MariaDB
-    run_command("systemctl restart mariadb")
-    time.sleep(3)
+    if not restart_mariadb_checked():
+        printc('Falha ao reiniciar o MariaDB após a configuração de segurança', col.FAIL)
+        sys.exit(1)
 
     # Don't create /root/mariadb_root_password.txt, only use /root/credentials.txt
     printc('Reforço de segurança do MariaDB concluído', col.OKGREEN)
@@ -2344,8 +2373,9 @@ if __name__ == "__main__":
         rFile.write(rMySQLCnf)
 
     # Restart MariaDB
-    run_command("systemctl restart mariadb")
-    time.sleep(5)
+    if not restart_mariadb_checked():
+        printc('Falha ao reiniciar o MariaDB após a configuração de performance', col.FAIL)
+        sys.exit(1)
 
     # Connect to MariaDB and configure databases
     printc('Configurando bancos de dados e usuários', col.OKBLUE)
