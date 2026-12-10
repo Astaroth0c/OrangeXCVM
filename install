@@ -2350,9 +2350,14 @@ if __name__ == "__main__":
     # Connect to MariaDB and configure databases
     printc('Configurando bancos de dados e usuários', col.OKBLUE)
 
-    # Create databases
+    # Recriar os bancos do zero: numa reinstalação o CREATE IF NOT EXISTS
+    # manteria tabelas e dados da instalação anterior e o import do schema
+    # falharia com chave duplicada (ERROR 1062). Instalação = banco novo.
     run_mariadb(
-        "CREATE DATABASE IF NOT EXISTS xc_vm; CREATE DATABASE IF NOT EXISTS xc_vm_migrate;",
+        "DROP DATABASE IF EXISTS xc_vm;"
+        " DROP DATABASE IF EXISTS xc_vm_migrate;"
+        " CREATE DATABASE xc_vm;"
+        " CREATE DATABASE xc_vm_migrate;",
         root_password,
     )
 
@@ -2371,6 +2376,9 @@ if __name__ == "__main__":
     # Localhost grants
     commands_localhost = [
         f"CREATE USER IF NOT EXISTS '{rUsername}'@'localhost' IDENTIFIED BY '{rPassword}';",
+        # Garantia de reinstalação: se o usuário já existir com senha antiga,
+        # o ALTER alinha a senha com a configuração que será escrita agora.
+        f"ALTER USER '{rUsername}'@'localhost' IDENTIFIED BY '{rPassword}';",
         f"GRANT ALL PRIVILEGES ON xc_vm.* TO '{rUsername}'@'localhost';",
         f"GRANT ALL PRIVILEGES ON xc_vm_migrate.* TO '{rUsername}'@'localhost';",
         f"GRANT ALL PRIVILEGES ON mysql.* TO '{rUsername}'@'localhost';",
@@ -2380,6 +2388,7 @@ if __name__ == "__main__":
     # 127.0.0.1 grants (REQUIRED for startup.php)
     commands_127 = [
         f"CREATE USER IF NOT EXISTS '{rUsername}'@'127.0.0.1' IDENTIFIED BY '{rPassword}';",
+        f"ALTER USER '{rUsername}'@'127.0.0.1' IDENTIFIED BY '{rPassword}';",
         f"GRANT ALL PRIVILEGES ON xc_vm.* TO '{rUsername}'@'127.0.0.1';",
         f"GRANT ALL PRIVILEGES ON xc_vm_migrate.* TO '{rUsername}'@'127.0.0.1';",
         f"GRANT ALL PRIVILEGES ON mysql.* TO '{rUsername}'@'127.0.0.1';",
