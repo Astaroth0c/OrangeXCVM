@@ -5,6 +5,7 @@ import getpass
 import io
 import json
 import os
+import re
 import secrets
 import shutil
 import socket
@@ -1068,8 +1069,37 @@ def restart_mariadb_checked():
     return False
 
 
+def _disable_foreign_web_servers():
+    'Desativar servidores web/PHP-FPM da distribuição que roubam a porta HTTP.'
+    run_command(
+        "systemctl disable --now nginx apache2 lighttpd php-fpm php8.4-fpm "
+        "php8.3-fpm php8.2-fpm php8.1-fpm php8.0-fpm php7.4-fpm "
+        "2>/dev/null || true"
+    )
+
+
+def _port_owner_is_our_nginx(http_port):
+    'True quando quem escuta na porta HTTP é o nginx do painel, não outro servidor.'
+    ret, out, _ = run_command(
+        f"ss -tlnp 2>/dev/null | grep -E ':{http_port}[[:space:]]'",
+        capture_output=True,
+    )
+    if ret != 0 or not out:
+        return False
+    for rPid in set(re.findall(r"pid=(\d+)", out)):
+        try:
+            with open(f"/proc/{rPid}/cmdline", "rb") as rFile:
+                rCmdline = rFile.read().decode(errors="replace")
+        except OSError:
+            continue
+        if "/home/xc_vm/bin/nginx/sbin/nginx" in rCmdline:
+            return True
+    return False
+
+
 def _wait_panel_ready(http_port, attempts=30):
-    'Esperar o serviço xc_vm ativo e o nginx do painel escutando na porta HTTP.'
+    'Esperar o serviço xc_vm ativo e o nginx DO PAINEL (não outro servidor) na porta HTTP.'
+    healed = False
     for _ in range(attempts):
         ret_svc, _, _ = run_command("systemctl is-active xc_vm", capture_output=True)
         ret_port, _, _ = run_command(
@@ -1077,7 +1107,21 @@ def _wait_panel_ready(http_port, attempts=30):
             capture_output=True,
         )
         if ret_svc == 0 and ret_port == 0:
-            return True
+            if _port_owner_is_our_nginx(http_port):
+                return True
+            # A porta está ocupada por um servidor estranho (nginx/apache/
+            # php-fpm da distribuição deixado ativo após o install). Correção
+            # autônoma: desativá-lo e devolver a porta ao painel, uma única vez.
+            if not healed:
+                healed = True
+                printc(
+                    'Porta HTTP ocupada por outro servidor da distribuição — '
+                    'desativando-o e devolvendo ao painel...', col.WARNING
+                )
+                _disable_foreign_web_servers()
+                run_command("systemctl restart xc_vm")
+            time.sleep(2)
+            continue
         time.sleep(1)
     return False
 
@@ -1096,6 +1140,16 @@ def _print_panel_diagnostics():
     if ret == 0 and out:
         printc('Portas escutando:', col.WARNING)
         print(out)
+    # Um nginx da distribuição em execução é o motivo clássico de "o painel não
+    # abre": ele toma a porta 80 antes do nginx do painel (caso de Dez/2026).
+    ret_f, out_f, _ = run_command(
+        "ps -eo args | grep -E '^/usr/(sbin|bin)/nginx' | grep -v grep",
+        capture_output=True,
+    )
+    if ret_f == 0 and out_f:
+        printc('Detectado NGINX DO SISTEMA em execução — provavelmente é ele quem está na porta 80.', col.FAIL)
+        printc('Desative-o e reinicie o painel:', col.WARNING)
+        print('  systemctl disable --now nginx && systemctl restart xc_vm')
 
 
 def generate_self_signed_cert():
@@ -2305,9 +2359,19 @@ if __name__ == "__main__":
             printc('Usando repositório MariaDB do sistema', col.WARNING)
 
         # Stop conflicting services
-        printc('Parando serviços conflitantes (Apache/Nginx do sistema)...', col.OKBLUE)
-        run_command("systemctl stop apache2 nginx 2>/dev/null || true")
-        run_command("systemctl disable apache2 nginx 2>/dev/null || true")
+        printc('Parando serviços conflitantes (Apache/Nginx/PHP-FPM do sistema)...', col.OKBLUE)
+        run_command("systemctl stop apache2 nginx lighttpd 2>/dev/null || true")
+        run_command("systemctl disable apache2 nginx lighttpd 2>/dev/null || true")
+        # The distro PHP-FPM is as conflicting as the distro web server: a unit
+        # enabled after the install (a debugging session, another package)
+        # brings back the wrong PHP on the HTTP port — the Dec/2026 case, where
+        # the panel answered through /run/php/php-fpm.sock with foreign
+        # fastcgi params (HTTP 500 with an empty body). disable --now on every
+        # install; src/service evicts them again at every boot.
+        run_command(
+            "systemctl disable --now php-fpm php8.4-fpm php8.3-fpm php8.2-fpm "
+            "php8.1-fpm php8.0-fpm php7.4-fpm 2>/dev/null || true"
+        )
 
         # Remove conflicting packages
         for rPackage in rRemove:
