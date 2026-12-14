@@ -1601,6 +1601,155 @@ def install_mariadb_repo(dist_info):
     return True
 
 
+def _mariadb_root_password_candidates():
+    'Senhas root do MariaDB de reinstalações anteriores (arquivos de credenciais).'
+    import glob
+
+    candidates = []
+    paths = ["/root/credentials.txt", "/root/mariadb_root_password.txt"]
+    paths += sorted(glob.glob("/root/xcvm_backup_*/credentials.old.txt"), reverse=True)
+
+    def add_candidate(value):
+        value = (value or "").strip()
+        if value and value not in candidates:
+            candidates.append(value)
+
+    for path in paths:
+        try:
+            with open(path, "r", encoding="utf-8", errors="replace") as handle:
+                lines = handle.read().splitlines()
+        except OSError:
+            continue
+        for index, line in enumerate(lines):
+            stripped = line.strip()
+            if stripped.startswith("MariaDB Root Password:"):
+                add_candidate(stripped.split(":", 1)[1])
+            elif stripped == "MariaDB Root":
+                # Formato antigo: cabeçalho 'MariaDB Root', depois
+                # 'Username: root' e 'Password: <senha do root>'.
+                for follower in lines[index + 1:index + 4]:
+                    follower = follower.strip()
+                    if follower.startswith("Password:"):
+                        add_candidate(follower.split(":", 1)[1])
+                        break
+    return candidates
+
+
+def _mariadb_auth_works(root_password):
+    'True quando root@localhost aceita a senha (None = socket unix).'
+    try:
+        run_mariadb("SELECT 1;", root_password=root_password)
+        return True
+    except RuntimeError:
+        return False
+
+
+def _mariadb_set_root_password_sql(root_password, is_mariadb_103):
+    if is_mariadb_103:
+        return (
+            "SET PASSWORD FOR 'root'@'localhost' = "
+            f"PASSWORD('{sanitize_password_for_sql(root_password)}');"
+        )
+    return (
+        "ALTER USER 'root'@'localhost' "
+        f"IDENTIFIED BY '{sanitize_password_for_sql(root_password)}';"
+    )
+
+
+def _mariadb_rescue_set_root_password(desired_password, is_mariadb_103):
+    'Última instância: mysqld --skip-grant-tables em socket de resgate, reset do root e restart.'
+    printc('Nenhuma credencial aceita — resgate do MariaDB via skip-grant-tables...', col.WARNING)
+    run_command(
+        "systemctl stop mariadb 2>/dev/null || systemctl stop mysqld 2>/dev/null || true"
+    )
+    run_command(
+        "rm -f /tmp/xcvm-rescue.sock; "
+        "nohup mysqld_safe --skip-grant-tables --skip-networking "
+        "--socket=/tmp/xcvm-rescue.sock >/tmp/xcvm-rescue.log 2>&1 &"
+    )
+    ready = False
+    for _ in range(30):
+        ret, _, _ = run_command(
+            "mariadb-admin --socket=/tmp/xcvm-rescue.sock ping >/dev/null 2>&1"
+            " || mysqladmin --socket=/tmp/xcvm-rescue.sock ping >/dev/null 2>&1",
+            capture_output=True,
+        )
+        if ret == 0:
+            ready = True
+            break
+        time.sleep(1)
+    if not ready:
+        printc('Instância de resgate não subiu — veja /tmp/xcvm-rescue.log', col.FAIL)
+        run_command(
+            "pkill -f 'socket=/tmp/xcvm-rescue.sock' 2>/dev/null; "
+            "systemctl start mariadb 2>/dev/null || true"
+        )
+        return False
+    rescue_sql = (
+        "FLUSH PRIVILEGES;\n"
+        + _mariadb_set_root_password_sql(desired_password, is_mariadb_103)
+        + "\n"
+    )
+    result = subprocess.run(
+        ["mariadb", "--socket", "/tmp/xcvm-rescue.sock", "-u", "root"],
+        input=rescue_sql,
+        text=True,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.PIPE,
+        timeout=60,
+    )
+    # Encerrar a instância de resgate e voltar ao serviço normal.
+    run_command(
+        "mariadb-admin --socket=/tmp/xcvm-rescue.sock -u root "
+        f"--password='{sanitize_password_for_shell(desired_password)}' "
+        "shutdown >/dev/null 2>&1"
+        " || pkill -f 'socket=/tmp/xcvm-rescue.sock' 2>/dev/null || true"
+    )
+    run_command(
+        "sleep 2; systemctl start mariadb 2>/dev/null || systemctl start mysqld 2>/dev/null || true"
+    )
+    wait_mariadb_ready()
+    if result.returncode != 0:
+        printc(
+            'Resgate: o ALTER falhou: ' + ((result.stderr or "").strip() or "sem detalhe"),
+            col.FAIL,
+        )
+        return False
+    return True
+
+
+def ensure_mariadb_root_access(root_password, is_mariadb_103):
+    'Tomar posse do MariaDB em qualquer estado, sem intervenção externa.'
+    # 1. A senha desta instalação já autentica (primeira instalação).
+    if _mariadb_auth_works(root_password):
+        printc('MariaDB: a senha root desta instalação já autentica.', col.OKGREEN)
+        return
+    # 2. Reinstalação: a senha root gravada nas credenciais anteriores ainda vale.
+    for candidate in _mariadb_root_password_candidates():
+        printc('Testando senha root de credenciais anteriores...', col.OKBLUE)
+        if _mariadb_auth_works(candidate):
+            printc('Senha anterior aceita — transferindo posse para a senha nova.', col.OKGREEN)
+            run_mariadb(
+                _mariadb_set_root_password_sql(root_password, is_mariadb_103),
+                root_password=candidate,
+            )
+            run_mariadb("FLUSH PRIVILEGES;", root_password=root_password)
+            return
+    # 3. Debian/Ubuntu: root via unix_socket, sem senha.
+    if _mariadb_auth_works(None):
+        printc('Autenticação via socket disponível — assumindo posse.', col.OKGREEN)
+        run_mariadb(_mariadb_set_root_password_sql(root_password, is_mariadb_103))
+        run_mariadb("FLUSH PRIVILEGES;", root_password=root_password)
+        return
+    # 4. Resgate: skip-grant-tables sempre funciona com acesso root ao filesystem.
+    if _mariadb_rescue_set_root_password(root_password, is_mariadb_103):
+        return
+    raise RuntimeError(
+        'Não foi possível tomar posse do MariaDB '
+        '(socket, credenciais antigas e resgate skip-grant-tables falharam).'
+    )
+
+
 def secure_mariadb_installation(root_password, dist_info=None):
     'Segurar instalação MariaDB com senha root (do script bash)'
     printc('Protegendo instalação MariaDB', col.OKBLUE)
@@ -1685,33 +1834,23 @@ def secure_mariadb_installation(root_password, dist_info=None):
         printc('MariaDB protegido com autenticação por senha', col.OKGREEN)
     else:
         printc('Definindo senha root do MariaDB...', col.OKBLUE)
-        # Try to set password with version-specific syntax
-        if is_mariadb_103:
-            sql = f"SET PASSWORD FOR 'root'@'localhost' = PASSWORD('{root_password}');"
-        else:
-            sql = f"ALTER USER 'root'@'localhost' IDENTIFIED BY '{root_password}';"
-        try:
-            # Primeira instalação: o root ainda autentica via socket unix.
-            run_mariadb(sql)
-        except RuntimeError:
-            # Reinstalação: o root já usa senha desde a 1ª instalação —
-            # autenticar com a senha ATUAL informada no início do instalador.
-            printc(
-                'Autenticação via socket indisponível — usando a senha root atual...',
-                col.OKBLUE,
-            )
-            try:
-                run_mariadb(sql, root_password=root_password)
-            except RuntimeError:
-                printc(
-                    'Não foi possível autenticar no MariaDB nem por socket nem por senha.',
-                    col.FAIL,
-                )
-                printc(
-                    'Na reinstalação, informe a senha root ATUAL do MariaDB — a mesma de /root/credentials.txt.',
-                    col.WARNING,
-                )
-                raise
+        # Tomada de posse automática, sem intervenção externa: a senha desta
+        # instalação → credenciais de reinstalações anteriores → socket unix →
+        # resgate skip-grant-tables. O instalador assume o MariaDB que encontrar.
+        ensure_mariadb_root_access(root_password, is_mariadb_103)
+        # Mesma limpeza de segurança da conversão unix_socket: contas anônimas,
+        # roots remotos e bancos de teste não sobrevivem a uma instalação limpa.
+        cleanup_sql = "\n".join(
+            [
+                "DELETE FROM mysql.user WHERE User='';",
+                "DELETE FROM mysql.user WHERE User='root' AND Host NOT IN ('localhost', '127.0.0.1', '::1');",
+                "DROP DATABASE IF EXISTS test;",
+                "DELETE FROM mysql.db WHERE Db='test\\\\_%';",
+                "FLUSH PRIVILEGES;",
+            ]
+        )
+        run_mariadb(cleanup_sql, root_password=root_password)
+        printc('MariaDB protegido com autenticação por senha', col.OKGREEN)
 
     # Create custom security configuration (like 99-custom.cnf from bash script)
     printc('Criando configuração de segurança personalizada do MariaDB...', col.OKBLUE)

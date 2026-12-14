@@ -50,16 +50,30 @@ sleep 15 || true
 say "[1/7] Backup"
 mkdir -p "$BK" || die "nao consegui criar $BK"
 MYSQL_OK=0
+MYOPT=""
 if mysql -e 'SELECT 1' >/dev/null 2>&1; then
     MYSQL_OK=1
+    echo 'acesso ao MariaDB: socket unix'
+else
+    # Reinstalacao: a senha root da instalacao anterior esta em
+    # /root/credentials.txt ("Password:" logo apos o cabecalho "MariaDB Root").
+    OLDPW=$(grep -m1 -oP '^Password:\s*\K\S+' /root/credentials.txt 2>/dev/null || true)
+    if [ -n "$OLDPW" ] && mysql -u root -p"$OLDPW" -e 'SELECT 1' >/dev/null 2>&1; then
+        MYSQL_OK=1
+        MYOPT="-p$OLDPW"
+        echo 'acesso ao MariaDB: senha das credenciais antigas (/root/credentials.txt)'
+    fi
+fi
+if [ "$MYSQL_OK" = 1 ]; then
     echo 'Despejando todos os bancos (pode levar um minuto)...'
-    mysqldump --all-databases --single-transaction --quick 2>/dev/null \
+    mysqldump $MYOPT --all-databases --single-transaction --quick 2>/dev/null \
         | gzip > "$BK/all_databases.sql.gz" \
-        || die "mysqldump falhou com acesso por socket OK — nao apago dados sem dump. Resolva o dump e rode de novo."
+        || die "mysqldump falhou com acesso OK — nao apago dados sem dump. Resolva o dump e rode de novo."
     [ -s "$BK/all_databases.sql.gz" ] || die "dump do banco veio vazio — abortado por seguranca"
     echo "dump salvo: $(du -h "$BK/all_databases.sql.gz" | cut -f1)"
 else
-    echo 'AVISO: mysql sem acesso por socket — sem dump do banco atual.'
+    echo 'AVISO: sem acesso ao MariaDB (socket e credenciais antigas falharam) — sem dump.'
+    echo 'O instalador vai tomar posse do MariaDB via resgate skip-grant-tables.'
     printf 'Digitar PERDER para continuar mesmo assim e perder o banco atual: '
     read -r ans
     [ "$ans" = "PERDER" ] || die "abortado pelo usuario"
@@ -89,7 +103,7 @@ if [ "$RESUME" = 0 ]; then
     echo "instalacao antiga preservada em: $OLD"
 fi
 if [ "$MYSQL_OK" = 1 ]; then
-    mysql -e "DROP DATABASE IF EXISTS xc_vm;" || die "drop do banco xc_vm falhou"
+    mysql $MYOPT -e "DROP DATABASE IF EXISTS xc_vm;" || die "drop do banco xc_vm falhou"
     echo 'banco xc_vm antigo removido (dump esta no backup)'
 fi
 
