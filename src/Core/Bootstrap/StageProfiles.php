@@ -5,7 +5,6 @@ namespace XcVm\Core\Bootstrap;
 use XcVm\Core\Bootstrap\Stage\AdminApiStage;
 use XcVm\Core\Bootstrap\Stage\AdminGlobalsStage;
 use XcVm\Core\Bootstrap\Stage\AdminShutdownStage;
-use XcVm\Core\Bootstrap\Stage\AttributionVerificationStage;
 use XcVm\Core\Bootstrap\Stage\ConfigStage;
 use XcVm\Core\Bootstrap\Stage\ConstantsStage;
 use XcVm\Core\Bootstrap\Stage\ContainerPopulateStage;
@@ -83,9 +82,14 @@ class StageProfiles {
 				break;
 
 			case BootContext::Admin:
-				// UI scopes (admin/reseller/player) all boot as Admin; lock the
-				// panel UI if the required attribution notice was stripped.
-				$stages[] = new AttributionVerificationStage();
+				// UI scopes (admin/reseller/player) all boot as Admin. The
+				// AttributionVerificationStage was removed in this fork
+				// (Dec/2026): the rebrand intentionally drops the upstream
+				// footer, and the stage answered EVERY panel page with the
+				// nginx-mimic 404 (ATTRIBUTION_REMOVED) — CLI skipped itself,
+				// which is why the login rendered in CLI tests but 404'd under
+				// FPM. The attribution stays in AdminHelpers::getAttribution()
+				// (AGPL-3.0 §7b), the lock-out stage does not run here.
 				$stages[] = new SessionStage();
 				$stages[] = new DatabaseStage();
 				$stages[] = new LegacyCoreStage(false);

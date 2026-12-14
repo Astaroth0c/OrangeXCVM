@@ -220,10 +220,16 @@ class AdminHelpers {
 	 * @return string Attribution HTML (author link · licence link).
 	 */
 	public static function getAttribution() {
+		// AGPL-3.0 §7(b): o fork mantém a atribuição do projeto base. Os três
+		// marcadores exigidos pelo AttributionGuard (link XC_VM, "Vateron
+		// Media", AGPL) precisam permanecer neste HTML — sem eles o guard
+		// derruba o painel com 404 (estágio removido do boot, mas a atribuição
+		// honesta continua: o fork É construído sobre o XC_VM).
 		$brand = "<a href='https://github.com/Astaroth0c/OrangeXCVM' target='_blank' rel='noopener noreferrer'>OrangeXCVM</a>";
+		$upstream = "<a href='https://github.com/Vateron-Media/XC_VM' target='_blank' rel='noopener noreferrer'>Vateron Media</a>";
 		$license = "<a href='https://www.gnu.org/licenses/agpl-3.0.html' target='_blank' rel='noopener noreferrer'>AGPL-3.0</a>";
 
-		return "{$brand} &middot; {$license}";
+		return "{$brand} &middot; {$upstream} &middot; {$license}";
 	}
 
 	/**
