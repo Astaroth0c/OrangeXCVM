@@ -64,12 +64,16 @@ is_running() {
 # Kill the leftovers; the root `sudo` wrappers of run.sh die with their
 # children. Never reached while is_running (a serving panel is never reaped).
 reap_orphans() {
-  pgrep -u xc_vm -f "$SCRIPT/bin/nginx|$SCRIPT/bin/xc_fanout" >/dev/null 2>&1 || return 0
+  pgrep -u xc_vm -f "$SCRIPT/bin/nginx|$SCRIPT/bin/xc_fanout|$SCRIPT/bin/php/etc" >/dev/null 2>&1 || return 0
   is_running && return 0
   echo 'Removing orphaned XC_VM processes...'
   pkill -9 -f "$SCRIPT/bin/xc_fanout/run.sh" 2>/dev/null
   pkill -9 -u xc_vm -f "$SCRIPT/bin/nginx/sbin/nginx" 2>/dev/null
   pkill -9 -u xc_vm -f "$SCRIPT/bin/xc_fanout/xc_fanout" 2>/dev/null
+  # php-fpm pool masters started by hand as root survive the UID kill above and
+  # keep holding the sockets (Dec/2026 case: pool 1 ran as root with a
+  # www-data socket). Match every pool by its config path, any owner.
+  pkill -9 -f "$SCRIPT/bin/php/etc/.*\.conf" 2>/dev/null
   sleep 1
 }
 
@@ -85,6 +89,13 @@ evict_foreign_web() {
     systemctl stop "$unit" 2>/dev/null
     systemctl disable "$unit" 2>/dev/null
   done
+  # A masked unit can still be force-started by hand; as long as the distro
+  # nginx lives, our front never binds the port and the panel stays dark.
+  if pgrep -f '^/usr/sbin/nginx' >/dev/null 2>&1; then
+    echo 'Killing a distro nginx holding the HTTP port...'
+    pkill -f '^/usr/sbin/nginx' 2>/dev/null
+    sleep 1
+  fi
 }
 
 start_http_front() {
