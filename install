@@ -2208,6 +2208,30 @@ def install_deb_packages(dist_info):
     run_command("apt --fix-broken install -y || true")
 
 
+# Non-interactive mode (rebuild.sh, CI): XCVM_AUTO=1 answers every prompt with
+# its safe default instead of reading stdin. A scripted run can never deadlock
+# on a prompt, run out of piped answers, or desync the answer order (Dec/2026
+# rebuild case: an unpredicted prompt ate the piped answers, the run died
+# mid-install and the box was left with nothing listening on the HTTP port).
+XCVM_AUTO = os.environ.get("XCVM_AUTO", "") == "1"
+
+
+def ask(prompt, default=""):
+    'input() that honors XCVM_AUTO'
+    if XCVM_AUTO:
+        print(f'{prompt}{default}  [auto]')
+        return default
+    return input(prompt)
+
+
+def ask_yes_no(prompt, default_yes=True):
+    'Y/N input() that honors XCVM_AUTO'
+    if XCVM_AUTO:
+        print(f'{prompt}{"Y" if default_yes else "N"}  [auto]')
+        return "Y" if default_yes else "N"
+    return input(prompt).strip().upper()
+
+
 if __name__ == "__main__":
     ##################################################
     # START                                          #
@@ -2248,7 +2272,7 @@ if __name__ == "__main__":
             f"Warning: {dist_info['id']} {dist_info['version']} não é oficialmente suportada",
             col.WARNING,
         )
-        response = input('Continuar mesmo assim? (Y/N): ').strip().upper()
+        response = ask_yes_no('Continuar mesmo assim? (Y/N): ')
         if response != "Y":
             sys.exit(1)
         printc('Continuando com a instalação...', col.WARNING)
@@ -2306,9 +2330,13 @@ if __name__ == "__main__":
     print('Por segurança, você deve definir uma senha forte para o root do MariaDB.')
     print('Deixe em branco para gerar uma senha aleatória.')
 
-    root_password = getpass.getpass(
-        'Senha root do MariaDB (ou pressione Enter para gerar): '
-    ).strip()
+    if XCVM_AUTO:
+        root_password = ""
+        printc('Senha root do MariaDB: gerada automaticamente (XCVM_AUTO=1).', col.OKBLUE)
+    else:
+        root_password = getpass.getpass(
+            'Senha root do MariaDB (ou pressione Enter para gerar): '
+        ).strip()
     if not root_password:
         root_password = generate_root_password()
         printc('Senha root gerada; ela será salva no arquivo de credenciais.', col.OKGREEN)
@@ -2327,7 +2355,7 @@ if __name__ == "__main__":
                 f"Warning: Password is only {len(root_password)} caracteres. Mínimo recomendado: 12.",
                 col.WARNING,
             )
-            response = input('Continuar com a senha fornecida? (Y/N): ').strip().upper()
+            response = ask_yes_no('Continuar com a senha fornecida? (Y/N): ')
             if response != "Y":
                 root_password = generate_root_password()
                 printc('Usando uma senha root gerada; ela será salva no arquivo de credenciais.', col.OKGREEN)
@@ -2337,7 +2365,7 @@ if __name__ == "__main__":
     if os.path.exists("/home/xc_vm/"):
         printc('Diretório XC_VM Existe!', col.WARNING)
         while True:
-            rAnswer = input('Continuar e sobrescrever? (Y / N) : ').strip().upper()
+            rAnswer = ask_yes_no('Continuar e sobrescrever? (Y / N) : ')
             if rAnswer in ["Y", "N"]:
                 break
         if rAnswer == "N":
@@ -2655,7 +2683,7 @@ if __name__ == "__main__":
     printc("Enter new port values, or leave empty for defaults", col.OKBLUE)
 
     while True:
-        http_port = input("Porta HTTP (padrão 80): ").strip()
+        http_port = ask("Porta HTTP (padrão 80): ")
         if not http_port:
             http_port = "80"
             break
@@ -2664,7 +2692,7 @@ if __name__ == "__main__":
         printc("Error: port must be a number between 1 and 65535", col.FAIL)
 
     while True:
-        https_port = input("Porta HTTPS (padrão 443): ").strip()
+        https_port = ask("Porta HTTPS (padrão 443): ")
         if not https_port:
             https_port = "443"
             break
@@ -2700,7 +2728,7 @@ if __name__ == "__main__":
     )
     print(" ")
     while True:
-        rAnswer = input('Sobrescrever configuração sysctl? Recomendado! (Y / N): ')
+        rAnswer = ask_yes_no('Sobrescrever configuração sysctl? Recomendado! (Y / N): ')
         if rAnswer.upper() in ["Y", "N"]:
             break
 
