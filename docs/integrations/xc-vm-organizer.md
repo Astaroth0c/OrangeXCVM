@@ -1,25 +1,30 @@
-# Integração com XC_VM Organizer
+# XC_VM Organizer integration
 
-## Papel do painel
+OrangeXCVM is a destination adapter, not the playlist preparation engine. The Organizer owns import, normalization, validation, EPG matching, deduplication and publication manifests.
 
-O XC_VM Organizer é responsável por adquirir, corrigir, validar e versionar listas M3U/XMLTV. O OrangeXCVM recebe apenas o catálogo revisado e aprovado.
+## Existing API findings
 
-## API existente identificada
+Inspected `src/Public/Controllers/Api/AdminApiController.php` and `AdminAPIWrapper.php`. Existing actions include `get_streams`, `get_categories`, `create_category`, `edit_category`, `create_stream`, `edit_stream` and `delete_stream`. The API authenticates an `api_key`, checks token action scope and user-group permissions, and audits non-read actions. `createStream` delegates to `StreamService::process`; `editStream` preserves selected engine-specific fields.
 
-A API administrativa `/panel_api.php` já possui ações relacionadas a catálogo, incluindo `get_streams`, `get_channels`, `get_categories`, `create_category`, `create_stream`, `edit_stream` e ações de exclusão/controle. As ações são sujeitas às permissões do token e ao IP allowlist do endpoint.
+## Why a dedicated integration API is required
 
-O endpoint de reprodução `get.php` / `PlaylistApiController` é somente para gerar/baixar playlists de uma linha autenticada. Ele não é endpoint de ingestão e não deve ser usado pelo Organizer para enviar conteúdo.
+Calling `create_stream` for every imported row is not safe for repeated publication: the existing API does not expose a stable Organizer source identity mapping. Matching only by name or URL is ambiguous, and deleting streams absent from a later source list could remove intentionally retained channels.
 
-## Regras para o adaptador
+## Required implementation
 
-- Usar token administrativo dedicado com permissões mínimas para catálogo.
-- Usar HTTPS, IP permitido e não expor token em logs, URL ou interface de diagnóstico.
-- Descobrir categorias e streams existentes antes de qualquer escrita.
-- Fazer prévia de criação/atualização e não apagar registros ausentes por padrão.
-- Enviar lotes limitados, registrar IDs retornados e retomar sem duplicar.
-- Mapear explicitamente campos M3U para o modelo do painel; não assumir que campos não suportados serão preservados.
-- Testar create/edit e leitura posterior em ambiente de teste antes de habilitar o destino de produção.
+1. Add integration token scope limited to catalog read/write. Do not grant customer, line, server, SQL, or engine-control actions.
+2. Add mapping storage with unique key (integration_id, source_id), mapping to local stream ID.
+3. Add category mapping keyed by stable Organizer category identity.
+4. Add read-only catalog and preview operations.
+5. Add idempotent batch upsert with manifest hash, idempotency key, bounded batch size, and per-item outcomes.
+6. Reuse existing category/stream domain services; do not write directly to SQL tables from the HTTP controller.
+7. Keep deletion/replace as a separate future operation with explicit confirmation and audit event. Never delete by omission from a playlist.
+8. Add migration, rollback, integration tests against disposable MariaDB, and API documentation.
 
-## Limite atual
+## Operational safety
 
-A presença das ações na matriz de permissões não prova, por si só, o contrato completo dos payloads nem a semântica de importação em lote. O adaptador só deve ser liberado depois de verificar o dispatcher, os handlers e os testes correspondentes.
+- HTTPS only; reject invalid TLS.
+- Store integration secrets using existing secure token conventions.
+- Never log tokens or playlist URLs containing embedded credentials.
+- Do not run migrations against production as part of an Organizer publish.
+- Existing administrative API stays backward compatible.
