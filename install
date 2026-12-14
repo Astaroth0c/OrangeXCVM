@@ -1656,65 +1656,48 @@ def _mariadb_set_root_password_sql(root_password, is_mariadb_103):
     )
 
 
-def _mariadb_rescue_set_root_password(desired_password, is_mariadb_103):
-    'Última instância: mysqld --skip-grant-tables em socket de resgate, reset do root e restart.'
-    printc('Nenhuma credencial aceita — resgate do MariaDB via skip-grant-tables...', col.WARNING)
-    run_command(
-        "systemctl stop mariadb 2>/dev/null || systemctl stop mysqld 2>/dev/null || true"
+def _mariadb_full_reset(desired_password, is_mariadb_103):
+    'Reinicialização total: purge do MariaDB + diretório de dados zero + senha nova.'
+    # Autorização do operador para descartar dados (sem backup): nada aqui
+    # preserva o banco antigo. Caminho determinístico — datadir novo sobe com
+    # root via unix_socket e a senha é definida em cima dele.
+    printc(
+        'Reset total do MariaDB: purge + diretório de dados novo (dados descartados)...',
+        col.WARNING,
     )
     run_command(
-        "rm -f /tmp/xcvm-rescue.sock; "
-        "nohup mysqld_safe --skip-grant-tables --skip-networking "
-        "--socket=/tmp/xcvm-rescue.sock >/tmp/xcvm-rescue.log 2>&1 &"
+        "systemctl stop mariadb 2>/dev/null; systemctl stop mysqld 2>/dev/null; "
+        "pkill -x mariadbd 2>/dev/null; pkill -x mysqld 2>/dev/null; true"
     )
-    ready = False
-    for _ in range(30):
-        ret, _, _ = run_command(
-            "mariadb-admin --socket=/tmp/xcvm-rescue.sock ping >/dev/null 2>&1"
-            " || mysqladmin --socket=/tmp/xcvm-rescue.sock ping >/dev/null 2>&1",
-            capture_output=True,
-        )
-        if ret == 0:
-            ready = True
-            break
-        time.sleep(1)
-    if not ready:
-        printc('Instância de resgate não subiu — veja /tmp/xcvm-rescue.log', col.FAIL)
-        run_command(
-            "pkill -f 'socket=/tmp/xcvm-rescue.sock' 2>/dev/null; "
-            "systemctl start mariadb 2>/dev/null || true"
-        )
+    run_command(
+        "DEBIAN_FRONTEND=noninteractive apt-get -y purge mariadb-server "
+        "mariadb-server-core mariadb-client mariadb-client-core mariadb-common "
+        ">/dev/null 2>&1; true"
+    )
+    run_command("rm -rf /var/lib/mysql /etc/mysql /root/.my.cnf; true")
+    ret, _, _ = run_command(
+        "DEBIAN_FRONTEND=noninteractive apt-get -y install mariadb-server mariadb-client",
+        capture_output=True,
+    )
+    if ret != 0:
+        printc('Falha ao reinstalar o MariaDB — veja o output do apt acima', col.FAIL)
         return False
-    rescue_sql = (
-        "FLUSH PRIVILEGES;\n"
-        + _mariadb_set_root_password_sql(desired_password, is_mariadb_103)
-        + "\n"
-    )
-    result = subprocess.run(
-        ["mariadb", "--socket", "/tmp/xcvm-rescue.sock", "-u", "root"],
-        input=rescue_sql,
-        text=True,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.PIPE,
-        timeout=60,
-    )
-    # Encerrar a instância de resgate e voltar ao serviço normal.
     run_command(
-        "mariadb-admin --socket=/tmp/xcvm-rescue.sock -u root "
-        f"--password='{sanitize_password_for_shell(desired_password)}' "
-        "shutdown >/dev/null 2>&1"
-        " || pkill -f 'socket=/tmp/xcvm-rescue.sock' 2>/dev/null || true"
+        "systemctl enable mariadb >/dev/null 2>&1; "
+        "systemctl start mariadb 2>/dev/null || systemctl start mysqld 2>/dev/null || true"
     )
-    run_command(
-        "sleep 2; systemctl start mariadb 2>/dev/null || systemctl start mysqld 2>/dev/null || true"
-    )
-    wait_mariadb_ready()
-    if result.returncode != 0:
-        printc(
-            'Resgate: o ALTER falhou: ' + ((result.stderr or "").strip() or "sem detalhe"),
-            col.FAIL,
-        )
+    if not wait_mariadb_ready(60):
+        _print_mariadb_diagnostics()
         return False
+    if not _mariadb_auth_works(None):
+        printc('MariaDB reinstalado sem autenticação por socket — estado inesperado', col.FAIL)
+        return False
+    run_mariadb(_mariadb_set_root_password_sql(desired_password, is_mariadb_103))
+    run_mariadb("FLUSH PRIVILEGES;", root_password=desired_password)
+    if not _mariadb_auth_works(desired_password):
+        printc('A senha não autenticou após o reset — estado inesperado', col.FAIL)
+        return False
+    printc('MariaDB reinicializado do zero com a senha nova.', col.OKGREEN)
     return True
 
 
@@ -1741,12 +1724,13 @@ def ensure_mariadb_root_access(root_password, is_mariadb_103):
         run_mariadb(_mariadb_set_root_password_sql(root_password, is_mariadb_103))
         run_mariadb("FLUSH PRIVILEGES;", root_password=root_password)
         return
-    # 4. Resgate: skip-grant-tables sempre funciona com acesso root ao filesystem.
-    if _mariadb_rescue_set_root_password(root_password, is_mariadb_103):
+    # 4. Reset total: purge + datadir zero + reinstalação — determinístico,
+    #    com autorização do operador para descartar os dados antigos.
+    if _mariadb_full_reset(root_password, is_mariadb_103):
         return
     raise RuntimeError(
         'Não foi possível tomar posse do MariaDB '
-        '(socket, credenciais antigas e resgate skip-grant-tables falharam).'
+        '(senha nova, credenciais antigas, socket unix e reset total falharam).'
     )
 
 
@@ -1836,7 +1820,8 @@ def secure_mariadb_installation(root_password, dist_info=None):
         printc('Definindo senha root do MariaDB...', col.OKBLUE)
         # Tomada de posse automática, sem intervenção externa: a senha desta
         # instalação → credenciais de reinstalações anteriores → socket unix →
-        # resgate skip-grant-tables. O instalador assume o MariaDB que encontrar.
+        # reset total (purge + datadir novo). O instalador assume o MariaDB
+        # que encontrar e descarta dados antigos conforme autorizado.
         ensure_mariadb_root_access(root_password, is_mariadb_103)
         # Mesma limpeza de segurança da conversão unix_socket: contas anônimas,
         # roots remotos e bancos de teste não sobrevivem a uma instalação limpa.
