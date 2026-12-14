@@ -35,7 +35,14 @@ say() { printf '\n\033[1;34m== %s ==\033[0m\n' "$*"; }
 die() { printf '\n\033[1;31mABORTADO: %s\033[0m\n' "$*" >&2; exit 1; }
 
 [ "$(id -u)" -eq 0 ] || die "rode como root"
-[ -d /home/xc_vm ] || die "/home/xc_vm nao existe — nada a reconstruir aqui."
+RESUME=0
+if [ ! -d /home/xc_vm ]; then
+    ls -1dt /home/xc_vm.old_* >/dev/null 2>&1 \
+        || die "/home/xc_vm nao existe e nenhuma instalacao antiga foi isolada — nada a reconstruir."
+    echo 'RETOMADA: /home/xc_vm ausente — a rodada anterior morreu no meio do rebuild.'
+    echo 'A instalacao antiga e o backup dela ja estao preservados (xc_vm.old_* / xcvm_backup_*).'
+    RESUME=1
+fi
 
 say "JANELA DE ABORTO — 15s para Ctrl+C; apos isso o processo comeca"
 sleep 15 || true
@@ -57,8 +64,8 @@ else
     read -r ans
     [ "$ans" = "PERDER" ] || die "abortado pelo usuario"
 fi
-cp -a /home/xc_vm/config "$BK/config" 2>/dev/null
-cp -a /home/xc_vm/bin/nginx/conf/codes "$BK/nginx_codes" 2>/dev/null
+[ "$RESUME" = 0 ] && cp -a /home/xc_vm/config "$BK/config" 2>/dev/null
+[ "$RESUME" = 0 ] && cp -a /home/xc_vm/bin/nginx/conf/codes "$BK/nginx_codes" 2>/dev/null
 crontab -l > "$BK/crontab.old.txt" 2>/dev/null
 cp -a /home/xc_vm/service "$BK/service.old" 2>/dev/null
 cp -a /etc/systemd/system/xc_vm.service "$BK/xc_vm.service.old" 2>/dev/null
@@ -76,9 +83,11 @@ sleep 2
 pgrep -u xc_vm >/dev/null 2>&1 && { sleep 3; pkill -9 -u xc_vm 2>/dev/null; sleep 1; }
 
 say "[3/7] Isolar a instalacao antiga + banco novo"
-mv /home/xc_vm "$OLD" || die "mv falhou — algum processo ainda segura /home/xc_vm"
-[ -e /home/xc_vm ] && die "/home/xc_vm ainda existe apos o mv — abortado"
-echo "instalacao antiga preservada em: $OLD"
+if [ "$RESUME" = 0 ]; then
+    mv /home/xc_vm "$OLD" || die "mv falhou — algum processo ainda segura /home/xc_vm"
+    [ -e /home/xc_vm ] && die "/home/xc_vm ainda existe apos o mv — abortado"
+    echo "instalacao antiga preservada em: $OLD"
+fi
 if [ "$MYSQL_OK" = 1 ]; then
     mysql -e "DROP DATABASE IF EXISTS xc_vm;" || die "drop do banco xc_vm falhou"
     echo 'banco xc_vm antigo removido (dump esta no backup)'
@@ -91,30 +100,13 @@ git clone --depth 1 "$REPO_URL" /root/OrangeXCVM || die "clone do repositorio fa
 [ -d /root/OrangeXCVM/src ] || die "repo sem src/ — o instalador nao empacotaria a versao nossa"
 
 say "[5/7] Instalador oficial (empacota ./src = OrangeXCVM)"
-# Respostas na ordem do instalador:
-#   [Y] so se a distro nao for oficialmente suportada (pergunta condicional)
-#   [Enter] senha root do MariaDB -> gera uma segura e salva nas credenciais
-#   [Enter] porta HTTP  (padrao 80)
-#   [Enter] porta HTTPS (padrao 443)
-#   [Y] sobrescrever sysctl (recomendado)
-. /etc/os-release 2>/dev/null || true
-SUPPORTED=0
-case "${ID:-}" in
-    ubuntu) case "${VERSION_ID:-}" in 20.04|22.04|24.04) SUPPORTED=1 ;; esac ;;
-    debian) case "${VERSION_ID:-}" in 12|13) SUPPORTED=1 ;; esac ;;
-esac
-ANSWERS=""
-[ "$SUPPORTED" = 1 ] || ANSWERS="${ANSWERS}Y
-"
-ANSWERS="${ANSWERS}
-
-"
-ANSWERS="${ANSWERS}
-"
-ANSWERS="${ANSWERS}Y
-"
+# XCVM_AUTO=1: o instalador responde toda pergunta com o padrao seguro
+# (senha root gerada, portas 80/443, sysctl sobrescrito, seguir mesmo em
+# distro nao listada) — cada resposta aparece no log com a marca [auto].
+# Sem pipe de respostas para desincronizar e matar o rebuild no meio.
+export XCVM_AUTO=1
 cd /root/OrangeXCVM || die "nao entrei em /root/OrangeXCVM"
-printf '%s' "$ANSWERS" | python3 -u ./install 2>&1 | tee "$LOG"
+python3 -u ./install 2>&1 | tee "$LOG"
 RC=${PIPESTATUS[0]}
 [ "$RC" = 0 ] || die "instalador terminou com rc=$RC — o motivo esta no fim de $LOG"
 [ -d /home/xc_vm ] || die "instalador nao criou /home/xc_vm — veja $LOG"
